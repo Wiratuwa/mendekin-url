@@ -1,0 +1,20 @@
+{
+  "name": "mendekin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Mendekin: open-source URL shortener with click counting, built for Netlify.",
+  "repository": { "type": "git", "url": "git+https://github.com/Wiratuwa/mendekin-url.git" },
+  "license": "MIT",
+  "scripts": {
+    "dev": "netlify dev",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "*"
+  },
+  "engines": { "node": ">=20" }
+}

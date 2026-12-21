@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mendekin — shorten a link and count its visits</title>
+<meta name="description" content="Free, open-source URL shortener that counts how many times each short link is used.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eff3f8;--surface:#fff;--ink:#0f1b2d;--muted:#566680;--line:#c9d4e3;--accent:#1f4bff;--accent-ink:#fff;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1424;--surface:#121d33;--ink:#e8eef8;--muted:#8fa0b8;--line:#24324a;--accent:#7c9bff;--accent-ink:#0c1424;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:clamp(2rem,8vw,5rem) 1.25rem 3rem}
+.brand{font:700 1.1rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent);margin:0 0 1.5rem}
+h1{font:700 clamp(2.4rem,9vw,3.6rem)/1.02 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .75rem}
+h2{font:700 1.1rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 .5rem}
+p.lead{color:var(--muted);margin:0 0 2rem;max-width:44ch}
+label{display:block;font-weight:600;font-size:.9rem;margin:0 0 .3rem}
+input{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:.75rem .85rem}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 180px}
+.alias{display:flex;align-items:stretch}
+.alias span{display:flex;align-items:center;padding:0 .7rem;background:var(--bg);border:1.5px solid var(--line);border-right:0;border-radius:8px 0 0 8px;color:var(--muted);font-size:.9rem;white-space:nowrap}
+.alias input{border-radius:0 8px 8px 0}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:.75rem 1.1rem;border:1.5px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button:disabled{opacity:.6;cursor:wait}
+.field{margin-bottom:1rem}
+.error{color:var(--bad);min-height:1.5em;margin:.5rem 0 0;font-size:.95rem}
+#result{margin-top:2.25rem;padding-top:1.5rem;border-top:1.5px solid var(--line)}
+#short{display:block;font:700 clamp(1.6rem,7vw,2.5rem)/1.15 "Bricolage Grotesque",system-ui,sans-serif;color:var(--accent);word-break:break-all;text-decoration:none}
+#short:hover{text-decoration:underline}
+.dest{color:var(--muted);font-size:.9rem;word-break:break-all;margin:.4rem 0 1rem}
+.meta{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.clicks{font-weight:600;margin-right:auto}
+section.lookup{margin-top:3rem;padding-top:1.5rem;border-top:1.5px solid var(--line)}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+footer a{color:inherit}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">Mendekin</p>
+  <h1>Shorten a link.</h1>
+  <p class="lead">Paste a long URL and get a short one. Every visit to the short link is counted.</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="url">Long URL</label>
+      <input id="url" type="url" inputmode="url" placeholder="https://example.com/a/very/long/page" autocomplete="off" required>
+    </div>
+    <div class="row">
+      <div>
+        <label for="alias">Custom alias (optional)</label>
+        <div class="alias"><span id="prefix"></span><input id="alias" placeholder="my-event" autocomplete="off" maxlength="32"></div>
+      </div>
+      <button id="submit" type="submit">Shorten link</button>
+    </div>
+    <p class="error" id="error" role="alert"></p>
+  </form>
+
+  <div id="result" hidden>
+    <a id="short" href="#" target="_blank" rel="noopener"></a>
+    <p class="dest">Goes to <span id="dest"></span></p>
+    <div class="meta">
+      <span class="clicks" id="clicks" aria-live="polite"></span>
+      <button class="ghost" id="refresh" type="button">Refresh count</button>
+      <button id="copy" type="button">Copy link</button>
+    </div>
+  </div>
+
+  <section class="lookup">
+    <h2>Check clicks on a link</h2>
+    <form id="lookup" class="row" novalidate>
+      <div><label for="code">Short link or code</label>
+      <input id="code" placeholder="Paste a short link or code" autocomplete="off"></div>
+      <button class="ghost" type="submit">Check clicks</button>
+    </form>
+    <p class="error" id="lookup-error" role="alert"></p>
+  </section>
+
+  <footer>Open source on <a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a>. Short links never expire.</footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+let current = null;
+$("#prefix").textContent = location.host + "/";
+
+async function api(path, opts) {
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+  return data;
+}
+const plural = (n) => `${n.toLocaleString()} ${n === 1 ? "click" : "clicks"}`;
+
+function show(d) {
+  current = d;
+  $("#short").textContent = d.short_url.replace(/^https?:\/\//, "");
+  $("#short").href = d.short_url;
+  $("#dest").textContent = d.original_url;
+  $("#clicks").textContent = plural(d.click_count);
+  $("#copy").textContent = "Copy link";
+  $("#result").hidden = false;
+}
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#submit");
+  $("#error").textContent = "";
+  btn.disabled = true;
+  try {
+    show(await api("/api/links", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ url: $("#url").value, alias: $("#alias").value }),
+    }));
+  } catch (err) {
+    $("#error").textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$("#copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(current.short_url);
+    $("#copy").textContent = "Copied";
+  } catch {
+    $("#copy").textContent = "Select and copy the link above";
+  }
+});
+
+$("#refresh").addEventListener("click", async () => {
+  try { show(await api(`/api/links/${encodeURIComponent(current.code)}`)); } catch (err) { $("#clicks").textContent = err.message; }
+});
+
+$("#lookup").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#lookup-error").textContent = "";
+  const code = $("#code").value.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
+  if (!code) { $("#lookup-error").textContent = "Paste a short link or code."; return; }
+  try { show(await api(`/api/links/${encodeURIComponent(code)}`)); $("#result").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+  catch (err) { $("#lookup-error").textContent = err.message; }
+});
+</script>
+</body>
+</html>
