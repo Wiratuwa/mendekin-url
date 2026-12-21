@@ -1,12 +1,20 @@
 import { animate } from "./vendor/motion.js";
 import { animate as anime } from "./vendor/anime.js";
 
+import { t, apply, lang, names } from "./i18n.js";
+
 const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = [0.22, 1, 0.36, 1];
 let current = null;
 let shown = 0;
 let copyTimer;
+
+const say = (sel, key) => { const e = $(sel); if (key) { e.dataset.i = key; e.textContent = t(key); } else { delete e.dataset.i; e.textContent = ""; } };
+const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"]];
+const errKey = (err) => ERR.find(([m]) => err.message.includes(m))?.[1] ?? "eGen";
+const num = (n) => n.toLocaleString(lang);
+const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" : "clicks");
 
 $("#prefix").textContent = location.host + "/";
 
@@ -21,9 +29,9 @@ async function api(path, opts) {
 function countTo(n) {
   const el = $("#count");
   const done = () => {
-    el.textContent = n.toLocaleString();
-    $("#unit").textContent = n === 1 ? "click" : "clicks";
-    $("#status").textContent = `${n.toLocaleString()} ${n === 1 ? "click" : "clicks"}`;
+    el.textContent = num(n);
+    $("#unit").textContent = unit(n);
+    $("#status").textContent = `${t("found")}: ${num(n)} ${unit(n)}`;
   };
   if (reduce || n === shown) { shown = n; return done(); }
   const state = { v: shown };
@@ -32,7 +40,7 @@ function countTo(n) {
     v: n,
     duration: 700,
     ease: "outExpo",
-    onUpdate: () => { el.textContent = Math.round(state.v).toLocaleString(); },
+    onUpdate: () => { el.textContent = num(Math.round(state.v)); },
     onComplete: done,
   });
 }
@@ -41,6 +49,7 @@ function show(d) {
   const changed = !current || current.code !== d.code;
   if (changed) shown = 0;
   current = d;
+  $("#empty").hidden = true;
   const url = $("#short");
   url.textContent = d.short_url.replace(/^https?:\/\//, "");
   url.href = d.short_url;
@@ -65,7 +74,7 @@ function swapIcon(done) {
 
 function resetCopy() {
   clearTimeout(copyTimer);
-  $("#copy-label").textContent = "Copy link";
+  say("#copy-label", "copy");
   swapIcon(false);
 }
 
@@ -73,10 +82,10 @@ $("#copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(current.short_url);
   } catch {
-    $("#copy-label").textContent = "Select the link and copy it";
+    say("#copy-label", "copyFail");
     return;
   }
-  $("#copy-label").textContent = "Copied";
+  say("#copy-label", "copied");
   swapIcon(true);
   if (!reduce) animate($("#copy"), { transform: ["scale(1)", "scale(1.05)", "scale(1)"] }, { duration: 0.25 });
   clearTimeout(copyTimer);
@@ -85,7 +94,7 @@ $("#copy").addEventListener("click", async () => {
 
 $("#refresh").addEventListener("click", async () => {
   try { show(await api(`/api/links/${encodeURIComponent(current.code)}`)); }
-  catch (err) { $("#status").textContent = err.message; }
+  catch (err) { $("#status").textContent = t(errKey(err)); }
 });
 
 $("#alias-toggle").addEventListener("click", (e) => {
@@ -99,8 +108,9 @@ $("#alias-toggle").addEventListener("click", (e) => {
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("#submit");
-  $("#error").textContent = "";
+  say("#error");
   btn.disabled = true;
+  say("#submit", "loading");
   try {
     show(await api("/api/links", {
       method: "POST",
@@ -108,21 +118,63 @@ $("#form").addEventListener("submit", async (e) => {
       body: JSON.stringify({ url: $("#url").value, alias: $("#alias").value }),
     }));
   } catch (err) {
-    $("#error").textContent = err.message;
+    say("#error", errKey(err));
   } finally {
     btn.disabled = false;
+    say("#submit", "go");
   }
 });
 
 $("#lookup").addEventListener("submit", async (e) => {
   e.preventDefault();
-  $("#lookup-error").textContent = "";
+  say("#lookup-error");
   const code = $("#code").value.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
-  if (!code) { $("#lookup-error").textContent = "Paste a short link or code."; return; }
+  if (!code) { say("#lookup-error", "eCode"); return; }
+  $("#check").disabled = true;
+  say("#check", "loading");
   try {
     show(await api(`/api/links/${encodeURIComponent(code)}`));
     $("#result").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   } catch (err) {
-    $("#lookup-error").textContent = err.message;
+    say("#lookup-error", errKey(err));
+  } finally {
+    $("#check").disabled = false;
+    say("#check", "check");
   }
 });
+
+// Language menu
+const menu = $("#menu"), langBtn = $("#lang-btn");
+const toggle = (open) => {
+  menu.hidden = !open;
+  langBtn.setAttribute("aria-expanded", String(open));
+  if (open) { if (!reduce) animate(menu, { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.2, ease }); menu.querySelector("[aria-checked=true]").focus(); }
+};
+function setLang(next) {
+  apply(next);
+  $("#flag").className = `flag f-${next}`;
+  $("#abbr").textContent = next.toUpperCase();
+  menu.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.lang === next)));
+  if (current) countTo(current.click_count);
+}
+for (const [code, name] of Object.entries(names)) {
+  const li = document.createElement("li");
+  li.role = "none";
+  li.innerHTML = `<button type="button" role="menuitemradio" lang="${code}"><span class="flag f-${code}"></span>${name}</button>`;
+  li.firstChild.addEventListener("click", () => { setLang(code); toggle(false); langBtn.focus(); });
+  menu.append(li);
+}
+langBtn.addEventListener("click", () => toggle(menu.hidden));
+$(".lang").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { toggle(false); langBtn.focus(); }
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+  e.preventDefault();
+  if (menu.hidden) return toggle(true);
+  const items = [...menu.querySelectorAll("button")];
+  items[(items.indexOf(document.activeElement) + (e.key === "ArrowDown" ? 1 : 5)) % 6].focus();
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".lang")) toggle(false); });
+$(".lang").addEventListener("focusout", (e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) toggle(false); });
+let saved = "id";
+try { saved = localStorage.getItem("mendekin.lang") || "id"; } catch {}
+setLang(names[saved] ? saved : "id");

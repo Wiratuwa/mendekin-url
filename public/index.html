@@ -1,114 +1,97 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mendekin — shorten a link and count its visits</title>
-<meta name="description" content="Free, open-source URL shortener that counts how many times each short link is used.">
-<meta name="theme-color" content="#204654">
-<link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mendekin</title><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
 <style>
-@font-face{font-family:"Familjen Grotesk";font-weight:400;font-display:swap;src:url(fonts/familjen-grotesk-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
-:root{--bg:#204654;--deep:#17353f;--text:#f7f9e1;--mint:#caffa6;--sky:#a9e0f1;--bad:#ffb4a8;color-scheme:dark}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
-.brand{font-weight:700;font-size:1.25rem;color:var(--mint);margin:0 0 clamp(3rem,12vw,7rem)}
-h1{font-weight:700;font-size:clamp(2.75rem,11vw,5.5rem);line-height:.98;letter-spacing:-.025em;margin:0 0 1rem}
-h2{font-weight:700;font-size:1.35rem;margin:0 0 1rem}
-.lead{color:var(--sky);max-width:40ch;margin:0 0 2.25rem}
-label{display:block;font-weight:700;font-size:.95rem;margin:0 0 .35rem}
-input{width:100%;min-height:52px;font:inherit;color:var(--text);background:var(--deep);border:2px solid var(--sky);border-radius:10px;padding:.7rem .9rem}
-input::placeholder{color:var(--sky);opacity:.75}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.row{display:flex;gap:.75rem;flex-wrap:wrap;align-items:flex-end}
-.grow{flex:1 1 260px}
-.btn{min-height:52px;padding:0 1.4rem;font:700 1rem/1 inherit;font-family:inherit;border-radius:10px;border:2px solid var(--mint);background:var(--mint);color:var(--bg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.55rem}
-.btn.ghost{background:transparent;color:var(--text);border-color:var(--sky)}
-.btn:disabled{opacity:.6;cursor:wait}
-.link-btn{background:none;border:0;color:var(--sky);font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:.6rem 0;cursor:pointer}
-#alias-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
-#alias-wrap.open{grid-template-rows:1fr}
-#alias-wrap .inner{overflow:hidden;padding:0 4px}
-#alias-wrap.open .inner{padding:4px 4px 6px}
-.alias{display:flex}
-.alias span{display:flex;align-items:center;padding:0 .8rem;border:2px solid var(--sky);border-right:0;border-radius:10px 0 0 10px;color:var(--sky);white-space:nowrap}
-.alias input{border-radius:0 10px 10px 0}
-.error{color:var(--bad);min-height:1.5em;margin:.4rem 0 0}
-#result{margin-top:3rem;padding-top:2rem;border-top:2px solid rgba(169,224,241,.35)}
-#short{display:block;font-weight:700;font-size:clamp(2rem,9vw,3.75rem);line-height:1.1;letter-spacing:-.02em;color:var(--mint);word-break:break-all;text-decoration:none}
-#short:hover{text-decoration:underline;text-underline-offset:6px}
-.dest{color:var(--sky);word-break:break-all;margin:.5rem 0 1.5rem}
-.meta{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
-.count{margin:0 auto 0 0;font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums}
-.ico{position:relative;width:18px;height:18px;flex:none}
-.ico svg{position:absolute;inset:0}
-#i-check{opacity:0;filter:blur(3px);transform:scale(.6)}
-.lookup{margin-top:3rem;padding-top:2rem;border-top:2px solid rgba(169,224,241,.35)}
-footer{margin-top:3rem;color:var(--sky);font-size:.95rem}
+@font-face{font-family:FG;src:url(fonts/familjen-grotesk-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:FG;font-weight:700;src:url(fonts/familjen-grotesk-latin-700-normal.woff2);font-display:swap}
+:root{--teal:#204654;--lime:#CAFFA6;--sky:#A9E0F1;--paper:#F7F9E1;--bg:var(--paper);--ink:var(--teal);--line:var(--teal);--bad:#8c1d13;--ok:var(--lime);--display:FG,"Hiragino Sans","Noto Sans JP",sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#10262e;--ink:#F7F9E1}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+a{color:inherit}h1,h2,.brand,#short,.count{font-family:var(--display);font-weight:700;margin:0}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(1rem,4vw,3rem)}
+.top{background:var(--teal);color:var(--paper)}
+nav{display:flex;align-items:center;gap:1.25rem;min-height:72px;overflow-wrap:normal}
+.brand{font-size:1.5rem;margin-right:auto;text-decoration:none}
+h1{font-size:clamp(2.75rem,9.5vw,8rem);line-height:.95;padding:clamp(2rem,6vw,4rem) 0 1.5rem;animation:wipe .7s cubic-bezier(.22,1,.36,1) both}
+h1 span{display:block}h1 span:first-child{letter-spacing:.04em}h1 span+span{letter-spacing:-.045em;color:var(--lime)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.lead{max-width:38ch;margin:0 0 0 auto;padding-bottom:2rem;font-size:1.2rem}
+main>.top{padding-bottom:2rem}
+.slab{background:var(--lime);color:var(--teal);padding:clamp(1rem,3vw,2rem)}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}.grow{flex:1 1 240px}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+input{width:100%;min-height:56px;font:inherit;padding:.6rem .9rem;border:2px solid var(--teal);border-radius:2px;background:#fff;color:var(--teal)}
+button{font:inherit;cursor:pointer;min-height:44px;color:inherit;background:none;border:0}
+.btn{min-height:56px;padding:0 1.5rem;border:2px solid var(--teal);border-radius:99px;background:var(--teal);color:var(--paper);font-weight:700;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.6;cursor:wait}.ghost{background:transparent;color:var(--teal)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.link-btn{text-decoration:underline;padding:0}
+#alias-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s}#alias-wrap.open{grid-template-rows:1fr}.inner{overflow:hidden;min-height:0}.open .inner{overflow:visible}
+.alias{display:flex;align-items:center;gap:.4rem}#prefix{max-width:50%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.error{color:var(--bad);font-weight:700;margin:.5rem 0 0}
+#result{border-top:2px solid var(--teal);margin-top:1.5rem;padding-top:1.5rem}
+#short{display:block;font-size:clamp(2rem,6vw,4.5rem);line-height:1.05;letter-spacing:-.03em}
+.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.count{margin-right:auto;font-size:1.5rem}#count{font-size:4.5rem;line-height:1}
+.ico{display:inline-block;position:relative;width:20px;height:20px;vertical-align:-4px}.ico svg{position:absolute;inset:0}#i-check{opacity:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){#alias-wrap{transition:none}}
+.stats{background:var(--sky);color:var(--teal);padding-block:3rem}
+h2{font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.02;letter-spacing:-.02em}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:2rem}
+.how{padding-block:3.5rem}.how p{margin:0 0 1rem;padding-bottom:1rem;border-bottom:2px solid var(--line);font-size:1.25rem}
+footer{background:var(--teal);color:var(--paper);padding-block:2rem}footer .brand{display:block;font-size:clamp(3rem,17vw,13rem);line-height:1}
+.lang{position:relative}.lang>button{display:flex;gap:.5rem;align-items:center;font-weight:700}
+.flag{width:22px;height:15px;flex:none;box-shadow:0 0 0 1px #0004}
+#menu{position:absolute;right:0;top:100%;z-index:5;margin:0;padding:.35rem;list-style:none;width:13rem;background:var(--paper);color:var(--teal);border:2px solid var(--teal)}
+#menu button{display:flex;gap:.7rem;align-items:center;width:100%;padding:0 .6rem;text-align:left}
+#menu button:hover{background:var(--sky)}#menu [aria-checked=true]{background:var(--lime);font-weight:700}
+.f-id{background:linear-gradient(#e70011 50%,#fff 0)}
+.f-en{background:linear-gradient(90deg,#0000 40%,#c8102e 0 60%,#0000 0),linear-gradient(#0000 35%,#c8102e 0 65%,#0000 0),linear-gradient(90deg,#0000 33%,#fff 0 67%,#0000 0),linear-gradient(#0000 25%,#fff 0 75%,#0000 0),#012169}
+.f-ja{background:radial-gradient(circle,#bc002d 35%,#fff 38%)}
+.f-fr{background:linear-gradient(90deg,#002395 33%,#fff 0 66%,#ed2939 0)}
+.f-de{background:linear-gradient(#000 33%,#d00 0 66%,#ffce00 0)}
+.f-es{background:linear-gradient(#aa151b 25%,#f1bf00 0 75%,#aa151b 0)}
+:lang(ja) h1{font-size:clamp(2.25rem,7.5vw,6rem);line-height:1.2}:lang(ja) h1 span{letter-spacing:0;word-break:auto-phrase}
+@media(max-width:720px){.split{grid-template-columns:1fr}nav{gap:.75rem}.nav-how{display:none}.row>.btn{width:100%}.lead{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body data-home>
+<header class="top"><div class="wrap">
+  <nav data-a="navL"><a class="brand" href="/">Mendekin</a><a class="nav-how" href="#how" data-i="howH"></a><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a>
+    <div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div>
+  </nav>
+  <h1><span data-i="h1a"></span> <span data-i="h1b"></span></h1>
+  <p class="lead" data-i="lead"></p>
+</div></header>
 <main>
-  <p class="brand">Mendekin</p>
-  <h1>Shorten a link.</h1>
-  <p class="lead">Paste a long URL and get a short one. Every visit to the short link is counted.</p>
-
+<div class="top"><div class="wrap"><div class="slab">
   <form id="form" novalidate>
-    <div class="row">
-      <div class="grow">
-        <label for="url">Long URL</label>
-        <input id="url" type="url" inputmode="url" placeholder="https://example.com/a/very/long/page" autocomplete="off" required>
-      </div>
-      <button class="btn" id="submit" type="submit">Shorten link</button>
-    </div>
-    <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap">Add a custom alias</button>
-    <div id="alias-wrap">
-      <div class="inner" inert>
-        <label for="alias">Custom alias</label>
-        <div class="alias"><span id="prefix"></span><input id="alias" placeholder="my-event" autocomplete="off" maxlength="32"></div>
-      </div>
-    </div>
+    <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn" id="submit" type="submit" data-i="go"></button></div>
+    <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd"></button>
+    <div id="alias-wrap"><div class="inner" inert><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div></div></div>
     <p class="error" id="error" role="alert"></p>
   </form>
-
   <div id="result" hidden>
     <a id="short" href="#" target="_blank" rel="noopener"></a>
-    <p class="dest">Goes to <span id="dest"></span></p>
+    <p><span data-i="goes"></span> <span id="dest"></span></p>
     <div class="meta">
-      <p class="count"><span id="count">0</span> <span id="unit">clicks</span></p>
-      <p class="sr" id="status" aria-live="polite"></p>
-      <button class="btn ghost" id="refresh" type="button">Refresh count</button>
-      <button class="btn" id="copy" type="button">
-        <span class="ico">
-          <svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-          <svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        </span>
-        <span id="copy-label">Copy link</span>
-      </button>
+      <p class="count"><span id="count">0</span> <span id="unit"></span></p><p class="sr" id="status" aria-live="polite"></p>
+      <button class="btn ghost" id="refresh" type="button" data-i="refresh"></button>
+      <button class="btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> <span id="copy-label" data-i="copy"></span></button>
     </div>
   </div>
-
-  <section class="lookup">
-    <h2>Check clicks on a link</h2>
-    <form id="lookup" novalidate>
-      <div class="row">
-        <div class="grow">
-          <label for="code">Short link or code</label>
-          <input id="code" placeholder="Paste a short link or code" autocomplete="off">
-        </div>
-        <button class="btn ghost" type="submit">Check clicks</button>
-      </div>
-      <p class="error" id="lookup-error" role="alert"></p>
-    </form>
-  </section>
-
-  <footer>Free and open source on <a href="https://github.com/Wiratuwa/mendekin-url" style="color:inherit">GitHub</a>. Short links never expire.</footer>
+</div></div></div>
+<section class="stats"><div class="wrap split">
+  <h2 data-i="checkH"></h2>
+  <form id="lookup" novalidate><div class="row"><div class="grow"><label for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn" id="check" type="submit" data-i="check"></button></div>
+    <p id="empty" data-i="empty"></p><p class="error" id="lookup-error" role="alert"></p></form>
+</div></section>
+<section class="wrap split how" id="how"><h2 data-i="howH"></h2><div><p data-i="how1"></p><p data-i="how2"></p><p data-i="how3"></p></div></section>
 </main>
+<footer><div class="wrap"><span data-i="foot"></span> <a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><span class="brand" aria-hidden="true">Mendekin</span></div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>

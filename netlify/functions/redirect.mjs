@@ -3,8 +3,8 @@ import { CODE_PATTERN } from "../../src/lib/links.mjs";
 
 const notFound = () =>
   new Response(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Link not found</title>
-<body style="font-family:system-ui;max-width:32rem;margin:4rem auto;padding:0 1rem"><h1>Link not found</h1><p>This short link doesn't exist. <a href="/">Create a new one</a>.</p></body>`,
+    `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · 404</title>
+<body style="font-family:system-ui;background:#204654;color:#F7F9E1;max-width:32rem;margin:4rem auto;padding:0 1rem"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><p><a style="color:#CAFFA6" href="/" data-i="nfA">Buat link baru</a></p><script type="module">import{apply}from"/i18n.js";apply()</script></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8" } },
   );
 
