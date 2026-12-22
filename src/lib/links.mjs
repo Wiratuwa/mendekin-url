@@ -3,7 +3,7 @@ export const CODE_LENGTH = 7;
 export const MAX_URL_LENGTH = 2048;
 export const CODE_PATTERN = /^[A-Za-z0-9_-]{3,32}$/;
 
-const RESERVED = new Set(["api", "index.html", "favicon.ico", "robots.txt", "stats", "admin"]);
+const RESERVED = new Set(["api", "index.html", "favicon.ico", "robots.txt", "stats", "admin", "privacy", "terms"]);
 
 /** Random base62 code. Rejects biased bytes so every character is equally likely. */
 export function generateCode(length = CODE_LENGTH) {

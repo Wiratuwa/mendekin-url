@@ -40,4 +40,7 @@ export default async (req) => {
   return json({ error: "Could not generate a unique code. Try again." }, 503);
 };
 
-export const config = { path: "/api/links" };
+export const config = {
+  path: "/api/links",
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
+};

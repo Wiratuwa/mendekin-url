@@ -8,7 +8,7 @@ export default async (req, context) => {
   if (!CODE_PATTERN.test(code)) return json({ error: "Link not found." }, 404);
 
   const rows = await db()`
-    SELECT code, original_url, click_count, created_at FROM links WHERE code = ${code}`;
+    SELECT code, original_url, click_count, created_at FROM links WHERE code = ${code} AND NOT disabled`;
   if (!rows.length) return json({ error: "Link not found." }, 404);
   return json(linkResponse(rows[0], new URL(req.url).origin));
 };

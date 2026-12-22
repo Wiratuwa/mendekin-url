@@ -45,6 +45,37 @@ function countTo(n) {
   });
 }
 
+let mode = "link", svg = "";
+function drawQr() {
+  $("#qr").hidden = mode !== "qr" || !current;
+  if (!current) return;
+  const qr = window.qrcode(0, "M");
+  qr.addData(current.short_url);
+  qr.make();
+  svg = qr.createSvgTag({ cellSize: 8, margin: 32, scalable: true });
+  $("#qr-img").innerHTML = svg;
+}
+const save = (href) => Object.assign(document.createElement("a"), { href, download: `mendekin-${current.code}.${href.startsWith("data:image/png") ? "png" : "svg"}` }).click();
+const svgUrl = () => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="1024" height="1024" '));
+$("#svg").addEventListener("click", () => save(svgUrl()));
+$("#png").addEventListener("click", () => {
+  const img = new Image();
+  img.onload = () => {
+    const c = Object.assign(document.createElement("canvas"), { width: 1024, height: 1024 });
+    c.getContext("2d").drawImage(img, 0, 0, 1024, 1024);
+    save(c.toDataURL("image/png"));
+  };
+  img.src = svgUrl();
+});
+document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
+  mode = btn.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  drawQr();
+  if (current && mode === "qr" && !reduce) animate($("#qr"), { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] }, { duration: 0.45, ease });
+}));
+
+new IntersectionObserver(([e]) => { $("#start").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#form"));
+
 function show(d) {
   const changed = !current || current.code !== d.code;
   if (changed) shown = 0;
@@ -56,6 +87,8 @@ function show(d) {
   $("#dest").textContent = d.original_url;
   resetCopy();
   $("#result").hidden = false;
+  drawQr();
+  if (changed && !reduce) animate($("#result"), { opacity: [0, 1], clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.6, ease });
   // Mask wipe reveals the new link.
   if (changed && !reduce) {
     animate(url, { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, { duration: 0.55, ease });
@@ -178,3 +211,10 @@ $(".lang").addEventListener("focusout", (e) => { if (e.relatedTarget && !e.curre
 let saved = "id";
 try { saved = localStorage.getItem("mendekin.lang") || "id"; } catch {}
 setLang(names[saved] ? saved : "id");
+
+// Star count comes from our own function; it stays hidden if unavailable.
+fetch("/api/stars").then((r) => (r.ok ? r.json() : null)).then((d) => {
+  if (!Number.isInteger(d?.stars)) return;
+  $("#stars").textContent = num(d.stars);
+  $("#star-wrap").hidden = false;
+}).catch(() => {});
