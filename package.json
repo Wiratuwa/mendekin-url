@@ -4,7 +4,10 @@
   "private": true,
   "type": "module",
   "description": "Mendekin: open-source URL shortener on Cloudflare Workers, Static Assets and Neon Postgres.",
-  "repository": { "type": "git", "url": "git+https://github.com/Wiratuwa/mendekin-url.git" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wiratuwa/mendekin-url.git"
+  },
   "license": "MIT",
   "scripts": {
     "dev": "npx wrangler@4 dev",
@@ -15,7 +18,9 @@
     "@neondatabase/serverless": "^1.0.0"
   },
   "devDependencies": {
-    "netlify-cli": "*"
+    "wrangler": "^4.177.0"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
