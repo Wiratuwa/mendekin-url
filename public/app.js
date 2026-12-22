@@ -19,8 +19,11 @@ const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" :
 
 $("#prefix").textContent = location.host + "/";
 
+// Keeps the spinner on screen long enough to be seen.
+const pause = () => new Promise((done) => setTimeout(done, 450));
+
 async function api(path, opts) {
-  const res = await fetch(path, opts);
+  const [res] = await Promise.all([fetch(path, opts), pause()]);
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
   return data;
@@ -58,8 +61,14 @@ function drawQr() {
 }
 const save = (href) => Object.assign(document.createElement("a"), { href, download: `mendekin-${current.code}.${href.startsWith("data:image/png") ? "png" : "svg"}` }).click();
 const svgUrl = () => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg width="1024" height="1024" '));
-$("#svg").addEventListener("click", () => save(svgUrl()));
-$("#png").addEventListener("click", () => {
+async function download(btn, run) {
+  busy(btn, true);
+  await pause();
+  run();
+  busy(btn, false);
+}
+$("#svg").addEventListener("click", (e) => download(e.currentTarget, () => save(svgUrl())));
+const savePng = () => {
   const img = new Image();
   img.onload = () => {
     const c = Object.assign(document.createElement("canvas"), { width: 1024, height: 1024 });
@@ -67,7 +76,8 @@ $("#png").addEventListener("click", () => {
     save(c.toDataURL("image/png"));
   };
   img.src = svgUrl();
-});
+};
+$("#png").addEventListener("click", (e) => download(e.currentTarget, savePng));
 document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
   mode = btn.dataset.mode;
   document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -89,7 +99,8 @@ function show(d) {
   resetCopy();
   $("#result").hidden = false;
   drawQr();
-  if (changed && !reduce) animate($("#result"), { opacity: [0, 1], clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.6, ease });
+  if (changed && !reduce) animate($("#result"), { opacity: [0, 1], clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.6, ease })
+    .then(() => { $("#result").style.clipPath = ""; });
   // Mask wipe reveals the new link.
   if (changed && !reduce) {
     animate(url, { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, { duration: 0.55, ease });
@@ -112,16 +123,18 @@ function resetCopy() {
   swapIcon(false);
 }
 
-$("#copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(current.short_url);
-  } catch {
-    say("#copy-label", "copyFail");
-    return;
-  }
+$("#copy").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  clearTimeout(copyTimer);
+  busy(btn, true);
+  say("#copy-label", "loading");
+  // Write first: the clipboard needs the click that is still fresh.
+  const written = navigator.clipboard.writeText(current.short_url).then(() => true, () => false);
+  const [ok] = await Promise.all([written, pause()]);
+  busy(btn, false);
+  if (!ok) { say("#copy-label", "copyFail"); return; }
   say("#copy-label", "copied");
   swapIcon(true);
-  if (!reduce) animate($("#copy"), { transform: ["scale(1)", "scale(1.05)", "scale(1)"] }, { duration: 0.25 });
   clearTimeout(copyTimer);
   copyTimer = setTimeout(resetCopy, 1800);
 });
