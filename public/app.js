@@ -1,7 +1,8 @@
 import { animate } from "./vendor/motion.js";
 import { animate as anime } from "./vendor/anime.js";
 
-import { t, apply, lang, names } from "./i18n.js";
+import { t, apply, lang, names, dict } from "./i18n.js";
+import { busy } from "./busy.js";
 
 const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -125,9 +126,13 @@ $("#copy").addEventListener("click", async () => {
   copyTimer = setTimeout(resetCopy, 1800);
 });
 
-$("#refresh").addEventListener("click", async () => {
+$("#refresh").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  busy(btn, true);
   try { show(await api(`/api/links/${encodeURIComponent(current.code)}`)); }
   catch (err) { $("#status").textContent = t(errKey(err)); }
+  finally { btn.disabled = false; busy(btn, false); }
 });
 
 $("#alias-toggle").addEventListener("click", (e) => {
@@ -135,7 +140,16 @@ $("#alias-toggle").addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-expanded", String(open));
   $("#alias-wrap").classList.toggle("open", open);
   $("#alias-wrap .inner").inert = !open;
-  if (open) $("#alias").focus();
+  // The first screen grows by the panel height, and the window scrolls along with it.
+  const sheet = $(".sheet.first"), from = sheet.offsetHeight, top = scrollY;
+  sheet.style.setProperty("--grow", open ? `${$("#alias-wrap .inner").scrollHeight}px` : "0px");
+  const end = performance.now() + 400;
+  const follow = (now) => {
+    scrollTo({ top: top + sheet.offsetHeight - from, behavior: "instant" });
+    if (now < end) requestAnimationFrame(follow);
+  };
+  requestAnimationFrame(follow);
+  if (open) $("#alias").focus({ preventScroll: true });
 });
 
 $("#form").addEventListener("submit", async (e) => {
@@ -143,6 +157,7 @@ $("#form").addEventListener("submit", async (e) => {
   const btn = $("#submit");
   say("#error");
   btn.disabled = true;
+  busy(btn, true);
   say("#submit", "loading");
   try {
     show(await api("/api/links", {
@@ -154,6 +169,7 @@ $("#form").addEventListener("submit", async (e) => {
     say("#error", errKey(err));
   } finally {
     btn.disabled = false;
+    busy(btn, false);
     say("#submit", "go");
   }
 });
@@ -164,6 +180,7 @@ $("#lookup").addEventListener("submit", async (e) => {
   const code = $("#code").value.trim().replace(/[?#].*$/, "").replace(/\/+$/, "").split("/").pop();
   if (!code) { say("#lookup-error", "eCode"); return; }
   $("#check").disabled = true;
+  busy($("#check"), true);
   say("#check", "loading");
   try {
     show(await api(`/api/links/${encodeURIComponent(code)}`));
@@ -172,6 +189,7 @@ $("#lookup").addEventListener("submit", async (e) => {
     say("#lookup-error", errKey(err));
   } finally {
     $("#check").disabled = false;
+    busy($("#check"), false);
     say("#check", "check");
   }
 });
@@ -183,12 +201,33 @@ const toggle = (open) => {
   langBtn.setAttribute("aria-expanded", String(open));
   if (open) { if (!reduce) animate(menu, { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.2, ease }); menu.querySelector("[aria-checked=true]").focus(); }
 };
+// Two headline lines, same size in every language: fit the longest one, capped by screen height.
+function fit() {
+  const h = $("h1");
+  const probe = document.createElement("span");
+  probe.style.cssText = "position:absolute;visibility:hidden;font-size:100px";
+  h.append(probe);
+  const width = (d) => ((probe.textContent = d.h1b), probe.offsetWidth);
+  const latin = Math.max(...Object.entries(dict).filter(([code]) => code !== "ja").map(([, d]) => width(d)));
+  const japanese = width(dict.ja);
+  probe.remove();
+  const cap = innerWidth > 820 ? innerHeight * (innerHeight > 860 ? 0.14 : 0.13) : 240;
+  let size = Math.min(cap, (98 * h.clientWidth) / latin);
+  // Japanese glyphs are full-width and look larger, so they get a slightly smaller size.
+  if (document.documentElement.lang === "ja") size = Math.min(size * 0.85, (98 * h.clientWidth) / japanese);
+  h.style.fontSize = `${size}px`;
+}
+addEventListener("resize", fit);
+document.fonts.ready.then(fit);
+document.fonts.addEventListener("loadingdone", fit);
+
 function setLang(next) {
   apply(next);
   $("#flag").className = `flag f-${next}`;
   $("#abbr").textContent = next.toUpperCase();
   menu.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.lang === next)));
   if (current) countTo(current.click_count);
+  fit();
 }
 for (const [code, name] of Object.entries(names)) {
   const li = document.createElement("li");

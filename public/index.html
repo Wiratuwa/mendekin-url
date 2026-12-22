@@ -4,83 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mendekin</title><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:PJS;src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
-:root{--ink:#0B2E33;--muted:#466367;--bg:#F4FAF9;--surface:#fff;--soft:#DDF1EC;--line:#BFDFD8;--brand:#126B6F;--on:#fff;--bad:#9d2015;--e:cubic-bezier(.22,1,.36,1);color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--ink:#E7F5F2;--muted:#A5C6C1;--bg:#071F23;--surface:#0D2D32;--soft:#0F363B;--line:#24565B;--brand:#5CC8B8;--on:#062225;--bad:#ffb4a9;color-scheme:dark}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-html{scroll-behavior:smooth}[id]{scroll-margin-top:96px}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 PJS,"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow-wrap:anywhere}
-a{color:inherit}h1,h2,.brand,#short,.count{font-weight:800;margin:0;letter-spacing:-.025em}
-.wrap{max-width:1120px;margin:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
-.bar{position:sticky;top:0;z-index:6;background:var(--bg);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:.6rem;min-height:76px;overflow-wrap:normal}
-.brand{display:flex;align-items:center;gap:.6rem;font-size:1.35rem;margin-right:auto;text-decoration:none}.brand img{width:32px;height:32px}
-.chip,.lang>button,.link-btn{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font-weight:600;font-size:.95rem;text-decoration:none;transition:background .25s var(--e),border-color .25s var(--e),transform .25s var(--e)}
-.chip:hover,.lang>button:hover,.link-btn:hover{background:var(--soft);border-color:var(--brand)}
-.icon{width:18px;height:18px;flex:none;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}.gh{--i:url(vendor/mark-github-16.svg)}.star{--i:url(vendor/star-16.svg);width:15px;height:15px}
-#star-wrap{display:inline-flex;align-items:center;gap:.3rem;padding-left:.6rem;border-left:1px solid var(--line)}
-.hero{text-align:center}.hero h1{font-size:clamp(2.25rem,5.6vw,4.25rem);line-height:1.1;padding:clamp(1.75rem,6vw,5rem) 0 1rem;animation:wipe .9s var(--e) both}h1 span{display:block}h1 span+span{color:var(--brand)}
-@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.lead{color:var(--muted);max-width:44ch;margin:0 auto;padding-bottom:clamp(1.5rem,4vw,3rem);font-size:1.125rem}
-.slab{background:var(--surface);max-width:820px;margin:0 auto clamp(4rem,9vw,7rem);padding:clamp(1.25rem,4vw,2.5rem);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px -32px #0b2e3340}
-.tabs{display:grid;grid-template-columns:1fr 1fr;position:relative;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:1.75rem}
-.tabs::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);border-radius:10px;background:var(--surface);transition:transform .4s var(--e)}.tabs:has([data-mode=qr][aria-pressed=true])::before{transform:translateX(100%)}
-.tabs button{position:relative;font-weight:600}
-input,button{font:inherit}button{cursor:pointer;min-height:44px;color:inherit;background:none;border:0}
-label{display:block;font-weight:600;font-size:.95rem;margin-bottom:.5rem}
-input{width:100%;min-height:56px;padding:.6rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);transition:border-color .25s var(--e),box-shadow .25s var(--e)}
-input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px var(--soft)}
-:focus-visible:not(input){outline:3px solid var(--brand);outline-offset:2px}
-.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}.grow{flex:1 1 240px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:56px;padding:0 1.5rem;border:1px solid var(--brand);border-radius:12px;background:var(--brand);color:var(--on);font-weight:600;transition:transform .25s var(--e),filter .25s var(--e)}
-.btn:hover{filter:brightness(1.12);transform:translateY(-2px)}.btn:active,.chip:active,.link-btn:active,.lang>button:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:wait}.ghost{background:transparent;color:var(--ink)}.ghost:hover{background:var(--soft);filter:none}
-.link-btn{margin-top:1rem}
-#alias-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--e)}#alias-wrap.open{grid-template-rows:1fr}.inner{overflow:hidden;min-height:0;padding-inline:4px}.inner label{margin-top:1.25rem}.open .inner{overflow:visible}
-.alias{display:flex;align-items:center;gap:.5rem}#prefix{max-width:50%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted)}
-.error{color:var(--bad);font-weight:600;margin:.5rem 0 0}
-#result{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1.5rem}
-#short{display:block;font-size:clamp(1.75rem,5vw,3rem);line-height:1.2;color:var(--brand);text-decoration:none}
-.meta{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}.count{margin-right:auto;font-size:1.25rem}#count{font-size:3.5rem;line-height:1}
-.ico{display:inline-block;position:relative;width:20px;height:20px}.ico svg{position:absolute;inset:0}#i-check{opacity:0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#qr{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-bottom:1.5rem}#qr-img{width:180px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}#qr-img svg{display:block;width:100%;height:auto}
-.stats{background:var(--soft);padding-block:clamp(4rem,9vw,7rem)}
-h2{font-size:clamp(1.875rem,3.6vw,2.75rem);line-height:1.15}
-.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,5rem)}
-.how{padding-block:clamp(4rem,9vw,7rem)}.how p{margin:0 0 1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--line);font-size:1.2rem}
-footer{background:#0B2E33;color:#E7F5F2;padding-block:4rem 2rem}
-.cols{display:flex;flex-wrap:wrap;gap:2rem 5rem;margin-bottom:3rem}.cols div{display:flex;flex-direction:column;align-items:flex-start}.cols a{min-height:44px;display:flex;align-items:center}
-footer .brand{font-size:clamp(3rem,13vw,9rem);line-height:1.1;color:#9FDDD1}
-.lang{position:relative}.flag{width:22px;height:15px;flex:none;box-shadow:0 0 0 1px #0004}
-#menu{position:absolute;right:0;top:calc(100% + 8px);z-index:7;margin:0;padding:.4rem;list-style:none;width:13.5rem;background:var(--surface);border:1px solid var(--line);border-radius:14px}
-#menu button{display:flex;gap:.7rem;align-items:center;width:100%;padding:0 .6rem;border-radius:8px;text-align:left;transition:background .2s var(--e)}
-#menu button:hover{background:var(--soft)}#menu [aria-checked=true]{background:var(--soft);font-weight:700}
-.start{position:fixed;right:1rem;bottom:1rem;z-index:6;text-decoration:none}
-:lang(ja) h1 span{letter-spacing:0;word-break:auto-phrase}:lang(ja) .hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.3}
-@media(max-width:720px){.split{grid-template-columns:1fr}.nav-how,.gh-text{display:none}.chip{padding:0 .7rem}.row>.btn{width:100%}.brand{font-size:1.15rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
-.f-id{background:linear-gradient(#e70011 50%,#fff 0)}
-.f-en{background:linear-gradient(90deg,#0000 40%,#c8102e 0 60%,#0000 0),linear-gradient(#0000 35%,#c8102e 0 65%,#0000 0),linear-gradient(90deg,#0000 33%,#fff 0 67%,#0000 0),linear-gradient(#0000 25%,#fff 0 75%,#0000 0),#012169}
-.f-ja{background:radial-gradient(circle,#bc002d 35%,#fff 38%)}
-.f-fr{background:linear-gradient(90deg,#002395 33%,#fff 0 66%,#ed2939 0)}
-.f-de{background:linear-gradient(#000 33%,#d00 0 66%,#ffce00 0)}
-.f-es{background:linear-gradient(#aa151b 25%,#f1bf00 0 75%,#aa151b 0)}
-.agree{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1.5rem 0 0;color:var(--muted);font-size:.9rem}
-</style>
+<script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
 </head>
 <body data-home>
-<header class="top bar"><div class="wrap">
-  <nav data-a="navL"><a class="brand" href="/"><img src="logo.svg" alt="">Mendekin</a><a class="chip nav-how" href="#how" data-i="howH"></a><a class="chip" href="https://github.com/Wiratuwa/mendekin-url" aria-label="GitHub"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars"></span></span></a>
-    <div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div>
-  </nav>
-</div></header>
-<div class="top hero"><div class="wrap">
-  <h1><span data-i="h1a"></span> <span data-i="h1b"></span></h1>
-  <p class="lead" data-i="lead"></p>
-</div></div>
 <main>
-<div class="top"><div class="wrap"><div class="slab">
+<div class="sheet first"><header class="top"><div class="wrap"><nav data-a="navL"><div class="pills"><a class="chip" href="#how" data-i="howH"></a></div><a class="brand" href="/">Mendekin</a><div class="pills r"><a class="chip" href="https://github.com/Wiratuwa/mendekin-url" aria-label="GitHub"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars"></span></span></a><div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div></nav></div></header>
+<div class="wrap hero"><div><h1><span data-i="h1a"></span> <span data-i="h1b"></span></h1></div><div class="art"><img class="mascot" src="/mascot.webp" width="900" height="692" alt=""></div></div>
+<div class="wrap form-wrap"><div class="slab">
   <form id="form" novalidate>
     <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button></div>
     <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn" id="submit" type="submit" data-i="go"></button></div>
@@ -99,13 +29,16 @@ footer .brand{font-size:clamp(3rem,13vw,9rem);line-height:1.1;color:#9FDDD1}
       <button class="btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> <span id="copy-label" data-i="copy"></span></button>
     </div>
   </div>
-</div></div></div>
-<section class="stats"><div class="wrap split">
-  <h2 data-i="checkH"></h2>
+</div></div>
+<div class="tick" aria-hidden="true"><div><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span></div></div></div>
+<p class="bang" data-i="bang"></p>
+<div class="tick" aria-hidden="true"><div><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span></div></div>
+<section class="stats"><h2><span data-i="checkH"></span></h2>
   <form id="lookup" novalidate><div class="row"><div class="grow"><label for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn" id="check" type="submit" data-i="check"></button></div>
     <p id="empty" data-i="empty"></p><p class="error" id="lookup-error" role="alert"></p></form>
-</div></section>
-<section class="wrap split how" id="how"><h2 data-i="howH"></h2><div><p data-i="how1"></p><p data-i="how2"></p><p data-i="how3"></p></div></section>
+</section>
+<div class="dots"></div>
+<section class="sheet how" id="how"><h2><span data-i="howH"></span></h2><div class="stickers"><p class="sticker" data-i="how1"></p><p class="sticker" data-i="how2"></p><p class="sticker" data-i="how3"></p></div></section>
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><b data-i="prod"></b><a href="#form" data-i="tabL"></a><a href="#lookup" data-i="checkH"></a><a href="#how" data-i="howH"></a></div>
