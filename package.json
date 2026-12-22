@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Mendekin: open-source URL shortener with click counting, built for Netlify.",
+  "description": "Mendekin: open-source URL shortener on Cloudflare Workers, Static Assets and Neon Postgres.",
   "repository": { "type": "git", "url": "git+https://github.com/Wiratuwa/mendekin-url.git" },
   "license": "MIT",
   "scripts": {
-    "dev": "netlify dev",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy",
     "test": "node --test"
   },
   "dependencies": {
