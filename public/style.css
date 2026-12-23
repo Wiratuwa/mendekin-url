@@ -114,9 +114,6 @@ body>.sheet,main>.sheet:first-child{margin-top:clamp(.5rem,2vw,1.5rem)}
 .chip{white-space:nowrap}
 @media(max-width:400px){.pills{gap:4px;padding:4px}.chip,.lang>button{padding:0 .55rem}.theme{width:52px}.theme[aria-checked=true] span{transform:translateX(12px)}}
 @media(max-height:720px){.sheet.first>.hero{padding-top:.5rem}}
-/* liquid theme change */
-::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-::view-transition-group(root){animation-duration:1.1s}
 /* vintage: sign-painter headline, postmark, shop awning, ticket stub for stars */
 .hero h1{--shade:var(--acc);text-shadow:.035em .035em 0 var(--shade),.065em .065em 0 #000}
 :root[data-theme=dark] .hero h1{--shade:var(--pri)}
@@ -146,3 +143,26 @@ footer{padding-top:0}footer::before{content:"";display:block;height:30px;margin-
 .obj.r{left:auto;right:4%;rotate:11deg;top:55%}
 .docs .obj{top:9rem}.docs .obj.r{top:28rem}
 @media(max-width:1149px){.form-wrap .obj,.docs .obj{display:none}.stats,.how{text-align:center}.stats form,.stats #empty{text-align:left}.stats .obj,.how .obj{position:static;display:inline-block;width:76px;margin:2rem 1rem 0}}
+/* phone and tablet */
+.how-mascot,#gh-slot{display:none}
+@media(max-width:1023px){
+.hero{grid-template-columns:minmax(0,1fr)}.hero .art{display:none}
+.how-mascot{display:block;width:min(70%,260px);height:auto;margin:2rem auto 0}
+.hero h1{font-size:clamp(2.25rem,10vw,5.75rem)}:lang(ja) .hero h1{font-size:clamp(1.6rem,7.5vw,4.5rem)}
+.form-wrap .slab{border:0;box-shadow:none;padding:0;background:none}
+#submit{background:var(--acc);color:#000}#submit::before{background:var(--pri)}
+#alias-toggle{background:none;color:var(--head);border:2px solid var(--head)}#alias-toggle::before{display:none}
+body[data-home] nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+body[data-home] nav .brand{order:-1;margin-right:auto;font-size:2rem}
+body[data-home] .pills{padding:0;border:0;background:none;gap:8px}
+}
+@media(min-width:600px) and (max-width:1023px){.slab .row>.btn{width:auto}}
+@media(max-width:599px){
+body[data-home] .pills:not(.r){display:none}
+#gh-slot{display:flex;justify-content:center;margin-top:1.5rem}
+#gh-slot .chip{color:var(--head);border-color:var(--head)}
+#gh-slot .gh-text{position:static!important;width:auto;height:auto;clip-path:none}
+}
+/* liquid theme change */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(root){animation-duration:1.1s}

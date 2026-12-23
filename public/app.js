@@ -19,6 +19,14 @@ const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" :
 
 $("#prefix").textContent = location.host + "/";
 
+// Phones: the GitHub star button lives under "How it works" to free up the header.
+const phone = matchMedia("(max-width:599px)");
+const gh = $(".gh-btn");
+const ghHome = gh?.parentElement;
+const placeGh = () => { if (gh) phone.matches ? $("#gh-slot").append(gh) : ghHome.prepend(gh); };
+phone.addEventListener("change", placeGh);
+placeGh();
+
 // Keeps the spinner on screen long enough to be seen.
 const pause = () => new Promise((done) => setTimeout(done, 450));
 
