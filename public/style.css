@@ -166,3 +166,9 @@ body[data-home] .pills:not(.r){display:none}
 /* liquid theme change */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-group(root){animation-duration:1.1s}
+/* phone and tablet: header has no blue pill, so controls take the heading colour; svh stays put when the address bar hides */
+@media(max-width:1023px){
+.sheet.first{min-height:calc(100svh - 2*clamp(.5rem,2vw,1.5rem) + var(--grow,0px))}
+body[data-home] .top .chip,body[data-home] .top .lang>button,body[data-home] .top .theme{color:var(--head);border-color:var(--head)}
+body[data-home] .top .chip:hover,body[data-home] .top .lang>button:hover{color:#23409A;border-color:var(--k)}
+}
