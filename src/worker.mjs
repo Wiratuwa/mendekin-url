@@ -42,7 +42,7 @@ function linkResponse(row, origin) {
 
 function notFound(method = "GET") {
   const html = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · 404</title>
-<script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><div class="sheet nf"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a></div><script type="module">import{apply}from"/i18n.js";apply()</script></body></html>`;
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><div class="sheet nf"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a></div><script type="module">import{apply}from"/i18n.js";apply()</script></body></html>`;
   return new Response(method === "HEAD" ? null : html, {
     status: 404,
     headers: {
@@ -146,21 +146,20 @@ async function redirect(request, env, code) {
   });
 }
 
-async function stars() {
-  const response = await fetch("https://api.github.com/repos/Wiratuwa/mendekin-url", {
-    headers: {
-      accept: "application/vnd.github+json",
-      "user-agent": "mendekin",
-    },
-  });
-  if (!response.ok) return new Response(null, { status: 502 });
+// Kept in memory per isolate so visitors' polling does not exhaust GitHub's rate limit.
+let starCache = { at: 0, value: null };
 
-  const data = await response.json();
-  return json(
-    { stars: data.stargazers_count },
-    200,
-    { "cache-control": "public, max-age=3600, s-maxage=3600" },
-  );
+async function stars(env) {
+  const ttl = env.GITHUB_TOKEN ? 30_000 : 300_000;
+  if (Date.now() - starCache.at > ttl) {
+    starCache.at = Date.now();
+    const headers = { accept: "application/vnd.github+json", "user-agent": "mendekin" };
+    if (env.GITHUB_TOKEN) headers.authorization = `Bearer ${env.GITHUB_TOKEN}`;
+    const response = await fetch("https://api.github.com/repos/Wiratuwa/mendekin-url", { headers }).catch(() => null);
+    if (response?.ok) starCache.value = (await response.json()).stargazers_count;
+  }
+  if (starCache.value === null) return new Response(null, { status: 502 });
+  return json({ stars: starCache.value });
 }
 
 export default {
@@ -178,7 +177,7 @@ export default {
         if (request.method !== "GET") {
           return json({ error: "Method not allowed." }, 405, { allow: "GET" });
         }
-        return await stars();
+        return await stars(env);
       }
       if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
 

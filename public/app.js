@@ -105,6 +105,9 @@ function show(d) {
   if (changed && !reduce) {
     animate(url, { clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"] }, { duration: 0.55, ease });
   }
+  // Postmark carries the link's creation date and lands like a rubber stamp.
+  $("#pm-date").textContent = d.created_at ? new Date(d.created_at).toLocaleDateString(lang, { day: "2-digit", month: "2-digit", year: "numeric" }) : "";
+  if (changed && !reduce) animate($("#postmark"), { transform: ["rotate(-12deg) scale(1.7)", "rotate(-12deg) scale(1)"] }, { duration: 0.25, delay: 0.5, ease });
   countTo(d.click_count);
 }
 
@@ -264,9 +267,20 @@ let saved = "id";
 try { saved = localStorage.getItem("mendekin.lang") || "id"; } catch {}
 setLang(names[saved] ? saved : "id");
 
-// Star count comes from our own function; it stays hidden if unavailable.
-fetch("/api/stars").then((r) => (r.ok ? r.json() : null)).then((d) => {
-  if (!Number.isInteger(d?.stars)) return;
-  $("#stars").textContent = num(d.stars);
-  $("#star-wrap").hidden = false;
-}).catch(() => {});
+// Star count is polled through our Worker, only while the tab is visible.
+async function loadStars() {
+  if (document.hidden) return;
+  try {
+    const res = await fetch("/api/stars");
+    if (!res.ok) return;
+    const { stars } = await res.json();
+    if (!Number.isInteger(stars)) return;
+    const el = $("#stars"), wrap = $("#star-wrap"), next = num(stars);
+    if (el.textContent && el.textContent !== next && !reduce) animate(wrap, { transform: ["scale(1.2)", "scale(1)"] }, { duration: 0.25, ease });
+    el.textContent = next;
+    wrap.hidden = false;
+  } catch {}
+}
+loadStars();
+setInterval(loadStars, 60000);
+document.addEventListener("visibilitychange", loadStars);
