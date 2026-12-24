@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · Developers</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"></head>
+<body><main class="sheet doc">
+<p><a href="/">Back to Mendekin</a></p>
+<h1>Developers</h1>
+<article><h2>API key</h2><p>A key is shown once. Keep it on your server, never in browser code.</p>
+<button class="btn" id="make" type="button">Create API key</button>
+<label for="key">Your API key</label><input id="key" autocomplete="off" spellcheck="false">
+<button class="btn" id="revoke" type="button">Revoke key</button></article>
+<article><h2>Webhooks</h2><p>Events: <code>link.created</code> and <code>link.clicked</code>. When you add a URL, it receives <code>{"event":"ping","challenge":"…"}</code> and must reply with the challenge. Each request is signed: <code>x-mendekin-signature: sha256=HMAC_SHA256(secret, body)</code>.</p>
+<label for="hook">Endpoint URL</label><input id="hook" type="url" placeholder="https://example.com/hook">
+<button class="btn" id="add" type="button">Add webhook</button> <button class="btn" id="list" type="button">List webhooks</button>
+<label for="hook-id">Webhook ID to remove</label><input id="hook-id" inputmode="numeric">
+<button class="btn" id="remove" type="button">Remove webhook</button></article>
+<output id="out" aria-live="polite"></output>
+<article><h2>Endpoints</h2><p>Send <code>Authorization: Bearer YOUR_KEY</code>. Limits: 60 requests per minute per key, 10 new links per minute per IP.</p>
+<pre>POST   /api/v1/links         {"url", "alias", "expires_in": "1d|7d|30d", "password", "hide_preview"}
+GET    /api/v1/links         your latest 50 links
+GET    /api/v1/links/:code
+DELETE /api/v1/links/:code   turns the link off
+POST   /api/v1/webhooks      {"url"}
+GET    /api/v1/webhooks
+DELETE /api/v1/webhooks/:id
+DELETE /api/v1/keys          revokes the key</pre>
+<pre>curl -X POST https://mendekin.my.id/api/v1/links \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com"}'</pre></article>
+</main><script type="module" src="/developers.js"></script></body></html>

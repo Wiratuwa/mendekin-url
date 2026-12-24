@@ -12,7 +12,7 @@ let shown = 0;
 let copyTimer;
 
 const say = (sel, key) => { const e = $(sel); if (key) { e.dataset.i = key; e.textContent = t(key); } else { delete e.dataset.i; e.textContent = ""; } };
-const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"]];
+const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["Wrong password","eWrong"],["Password must","ePass"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"]];
 const errKey = (err) => ERR.find(([m]) => err.message.includes(m))?.[1] ?? "eGen";
 const num = (n) => n.toLocaleString(lang);
 const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" : "clicks");
@@ -89,6 +89,10 @@ $("#png").addEventListener("click", (e) => download(e.currentTarget, savePng));
 document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
   mode = btn.dataset.mode;
   document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  const many = mode === "bulk";
+  $("#bulk-wrap").hidden = !many;
+  $(".grow").hidden = many;
+  $("#single").hidden = many;
   drawQr();
   if (current && mode === "qr" && !reduce) animate($("#qr"), { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] }, { duration: 0.45, ease });
 }));
@@ -103,7 +107,7 @@ function show(d) {
   const url = $("#short");
   url.textContent = d.short_url.replace(/^https?:\/\//, "");
   url.href = d.short_url;
-  $("#dest").textContent = d.original_url;
+  $("#dest").textContent = d.original_url ?? t("locked");
   resetCopy();
   $("#result").hidden = false;
   drawQr();
@@ -180,16 +184,21 @@ $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const btn = $("#submit");
   say("#error");
+  const options = { expires_in: $("#expiry").value, hide_preview: $("#hide").checked };
+  const create = (body) => api("/api/links", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, ...options }) });
   btn.disabled = true;
   busy(btn, true);
   say("#submit", "loading");
   try {
     $("#alias").value = $("#alias").value.trim().replace(/\s+/g, "-");
-    show(await api("/api/links", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ url: $("#url").value, alias: $("#alias").value }),
-    }));
+    if (mode === "bulk") {
+      // One request per line, so the normal rate limit (10 per minute) still applies.
+      const lines = $("#bulk").value.split("\n").map((l) => l.trim()).filter(Boolean).slice(0, 10);
+      if (!lines.length) throw new Error("Enter a URL");
+      const out = [];
+      for (const url of lines) out.push(await create({ url }).then((d) => d.short_url, (err) => `${url} : ${t(errKey(err))}`));
+      $("#bulk").value = out.join("\n");
+    } else show(await create({ url: $("#url").value, alias: $("#alias").value, password: $("#password").value }));
   } catch (err) {
     say("#error", errKey(err));
   } finally {
@@ -248,6 +257,7 @@ document.fonts.addEventListener("loadingdone", fit);
 
 function setLang(next) {
   apply(next);
+  document.querySelectorAll("[data-days]").forEach((o) => (o.textContent = new Intl.NumberFormat(next, { style: "unit", unit: "day", unitDisplay: "long" }).format(o.dataset.days)));
   $("#flag").className = `flag f-${next}`;
   $("#abbr").textContent = next.toUpperCase();
   menu.querySelectorAll("button").forEach((b) => b.setAttribute("aria-checked", String(b.lang === next)));
@@ -293,3 +303,11 @@ async function loadStars() {
 loadStars();
 setInterval(loadStars, 60000);
 document.addEventListener("visibilitychange", loadStars);
+
+$("#report").addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  const res = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: current.code }) });
+  $("#status").textContent = btn.textContent = t(res.ok ? "repDone" : "eGen");
+  setTimeout(() => { btn.disabled = false; say("#report", "repL"); }, 2500);
+});

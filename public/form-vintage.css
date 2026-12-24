@@ -31,3 +31,10 @@
 @media(max-width:599px){.slab #alias-toggle{width:100%;margin-top:1rem}.slab #prefix{max-width:62%;padding:0 .5rem 0 .8rem;font-size:.95rem}.slab .alias input{padding-inline:.6rem}}
 /* short desktop screens: keep header, headline, card and marquee on the first screen */
 @media(min-width:821px) and (max-height:760px){.form-wrap .slab{margin-bottom:1.25rem;padding-bottom:.9rem}.slab .tabs{margin-bottom:.4rem}.slab label{font-size:1.2rem;margin-bottom:.25rem}.slab input,.slab .row>.btn{min-height:46px}.slab #alias-toggle{margin-top:.5rem}.slab .agree{margin-top:.6rem;padding-top:.6rem}}
+/* link options and bulk */
+.slab select,.slab textarea{width:100%;min-height:50px;padding:.6rem 1.25rem;border:3px solid var(--k);border-radius:99px;background:#fff;color:#0A0A0A;font:inherit}
+.slab textarea{border-radius:18px;resize:vertical;margin-bottom:.75rem}
+.slab .inner label{margin-top:.9rem}
+.slab label.check{display:flex;align-items:center;gap:.6rem;min-height:44px;font:700 1rem HG,system-ui,sans-serif}
+.slab .check input{width:24px;min-height:24px;height:24px;flex:none;box-shadow:none}
+@media(max-width:420px){.slab .tabs button{padding:0 .7rem;font-size:1.15rem}}

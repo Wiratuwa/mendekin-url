@@ -13,10 +13,11 @@
 <div class="wrap hero"><div><h1><span data-i="h1a"></span> <span data-i="h1b"></span></h1></div><div class="art"><img class="mascot" src="/mascot.webp" width="900" height="692" alt=""></div></div>
 <div class="wrap form-wrap"><img class="obj l" src="/objects/scissors.svg" width="120" height="120" alt=""><img class="obj r" src="/objects/envelope.svg" width="120" height="120" alt=""><div class="slab">
   <form id="form" novalidate>
-    <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button></div>
+    <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button><button type="button" data-mode="bulk" aria-pressed="false" data-i="tabB"></button></div>
+    <div id="bulk-wrap" hidden><label for="bulk" data-i="bulkL"></label><textarea id="bulk" rows="4"></textarea></div>
     <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn" id="submit" type="submit" data-i="go"></button></div>
     <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd"></button>
-    <div id="alias-wrap"><div class="inner" inert><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote"></small></div></div>
+    <div id="alias-wrap"><div class="inner" inert><div id="single"><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote"></small><label for="password" data-i="passL"></label><input id="password" type="password" maxlength="64" autocomplete="new-password"></div><label for="expiry" data-i="expL"></label><select id="expiry"><option value="" data-i="exp0"></option><option value="1d" data-days="1"></option><option value="7d" data-days="7"></option><option value="30d" data-days="30"></option></select><label class="check"><input id="hide" type="checkbox"> <span data-i="hideL"></span></label></div></div>
     <p class="error" id="error" role="alert"></p>
     <p class="agree"><span data-i="agree"></span> <a class="chip" href="terms.html" data-i="terms"></a></p>
   </form>
@@ -28,6 +29,7 @@
     <div class="meta">
       <p class="count"><span id="count">0</span> <span id="unit"></span></p><p class="sr" id="status" aria-live="polite"></p>
       <button class="btn ghost" id="refresh" type="button" data-i="refresh"></button>
+      <button class="btn ghost" id="report" type="button" data-i="repL"></button>
       <button class="btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> <span id="copy-label" data-i="copy"></span></button>
     </div>
   </div>
@@ -40,7 +42,7 @@
     <p id="empty" data-i="empty"></p><p class="error" id="lookup-error" role="alert"></p></form><img class="obj l" src="/objects/cassette.svg" width="120" height="120" alt=""><img class="obj r" src="/objects/hourglass.svg" width="120" height="120" alt="">
 </section>
 <div class="dots"></div>
-<section class="sheet how" id="how"><h2><span data-i="howH"></span></h2><div class="stickers"><p class="sticker" data-i="how1"></p><p class="sticker" data-i="how2"></p><p class="sticker" data-i="how3"></p></div><img class="how-mascot" src="/mascot.webp" width="900" height="692" alt="" loading="lazy"><div id="gh-slot"></div><img class="obj r" src="/objects/phone.svg" width="120" height="120" alt=""></section>
+<section class="sheet how" id="how"><h2><span data-i="howH"></span></h2><div class="stickers"><p class="sticker" data-i="how1"></p><p class="sticker" data-i="how2"></p><p class="sticker" data-i="how3"></p></div><a class="btn dev-cta" href="/developers.html">Are you a developer?</a><img class="how-mascot" src="/mascot.webp" width="900" height="692" alt="" loading="lazy"><div id="gh-slot"></div><img class="obj r" src="/objects/phone.svg" width="120" height="120" alt=""></section>
 </main>
 <footer><div class="wrap"><div class="cols">
 <div><b data-i="prod"></b><a href="#form" data-i="tabL"></a><a href="#lookup" data-i="checkH"></a><a href="#how" data-i="howH"></a></div>

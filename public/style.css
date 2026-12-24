@@ -173,3 +173,7 @@ body[data-home] .top .chip,body[data-home] .top .lang>button,body[data-home] .to
 body[data-home] .top .chip:hover,body[data-home] .top .lang>button:hover{color:#23409A;border-color:var(--k)}
 }
 .alias-note{display:block;margin-top:.5rem;font-size:.85rem}
+/* developers */
+.dev-cta{display:flex;width:fit-content;margin:2rem auto 0}
+.doc pre{overflow-x:auto;padding:1rem;border:3px solid var(--k);border-radius:16px;background:var(--field);font-size:.85rem}
+.doc input{margin:.5rem 0}.doc output{display:block;margin-top:.75rem;font-weight:700;white-space:pre-wrap}

@@ -5,10 +5,14 @@ import {
   normalizeAlias, validateAlias,
   validateUrl,
 } from "./lib/links.mjs";
+import { hashPassword, verifyPassword } from "./lib/password.mjs";
+import { api, notify } from "./lib/api.mjs";
 import { isUnsafe } from "./lib/safe.mjs";
 import { SECURITY_HEADERS } from "./lib/headers.mjs";
 
 const MAX_BODY = 8192;
+const EXPIRY = { "": null, "1d": 1, "7d": 7, "30d": 30 };
+const PREVIEW_BOTS = /^WhatsApp\/|Discordbot|facebookexternalhit|Facebot|meta-externalagent|TelegramBot|Twitterbot|Slackbot|LinkedInBot/i;
 const OWN_HOSTS = ["mendekin.my.id", "www.mendekin.my.id", "mendekin.wiratetualoysius.workers.dev"];
 // Event name and Cloudflare ray id only: no IP, URL or token.
 const suspicious = (event, request) => console.warn(JSON.stringify({ event, ray: request.headers.get("cf-ray") }));
@@ -41,17 +45,19 @@ function linkResponse(row, origin) {
   return {
     code: row.code,
     short_url: `${origin}/${row.code}`,
-    original_url: row.original_url,
+    original_url: row.protected === true ? null : row.original_url,
+    protected: row.protected === true,
+    expires_at: row.expires_at ?? null,
     click_count: Number(row.click_count ?? 0),
     created_at: row.created_at,
   };
 }
 
-function notFound(method = "GET") {
-  const html = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · 404</title>
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><main class="sheet nf"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a></main><script type="module" src="/404.js"></script></body></html>`;
+function page(method, status, body, script) {
+  const html = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><main class="sheet nf">${body}</main><script type="module" src="${script}"></script></body></html>`;
   return new Response(method === "HEAD" ? null : html, {
-    status: 404,
+    status,
     headers: {
       "content-type": "text/html; charset=utf-8",
       "cache-control": "no-store",
@@ -61,7 +67,46 @@ function notFound(method = "GET") {
   });
 }
 
-async function createLink(request, env) {
+const notFound = (method = "GET", key = "eNotFound", status = 404) =>
+  page(method, status, `<h1 data-i="${key}">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a>`, "/404.js");
+
+const unlockPage = (method) =>
+  page(method, 200, `<h1 data-i="unlockH"></h1><form id="unlock"><label for="pw" data-i="passL"></label><input id="pw" type="password" maxlength="64" required><p class="error" id="error" role="alert"></p><button class="btn" data-i="unlockB"></button></form>`, "/unlock.js");
+
+const previewCard = (origin) =>
+  new Response(`<!doctype html><meta charset="utf-8"><title>Link pendek Mendekin</title><meta property="og:title" content="Link pendek Mendekin"><meta property="og:image" content="${origin}/apple-touch-icon.png">`, {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  });
+
+const isJson = (request) => request.headers.get("content-type")?.toLowerCase().startsWith("application/json");
+
+async function limited(limiter, key) {
+  return limiter ? !(await limiter.limit({ key })).success : false;
+}
+
+async function unlock(request, env, code, later) {
+  if (request.method !== "POST" || !isJson(request)) return json({ error: "Method not allowed." }, 405);
+  if (await limited(env.UNLOCK_LIMITER, `${request.headers.get("CF-Connecting-IP")}:${code}`)) return json({ error: "Too many requests." }, 429);
+  const { password } = await request.json().catch(() => ({}));
+  const sql = db(env);
+  const [row] = await sql`SELECT original_url, password_hash, api_key_id FROM links WHERE code = ${code} AND NOT disabled AND (expires_at IS NULL OR expires_at > now())`;
+  if (!row?.password_hash) return json({ error: "Link not found." }, 404);
+  if (typeof password !== "string" || password.length > 64 || !(await verifyPassword(password, row.password_hash))) return json({ error: "Wrong password." }, 403);
+  await sql`UPDATE links SET click_count = click_count + 1 WHERE code = ${code}`;
+  await later(notify(env, sql, row.api_key_id, { event: "link.clicked", code }));
+  return json({ url: row.original_url });
+}
+
+async function report(request, env) {
+  if (request.method !== "POST" || !isJson(request)) return json({ error: "Method not allowed." }, 405);
+  if (await limited(env.REPORT_LIMITER, request.headers.get("CF-Connecting-IP") || "unknown")) return json({ error: "Too many requests." }, 429);
+  const { code } = await request.json().catch(() => ({}));
+  if (!CODE_PATTERN.test(code ?? "")) return json({ error: "Link not found." }, 404);
+  await db(env)`INSERT INTO reports (code) SELECT code FROM links WHERE code = ${code}`;
+  return json({ ok: true }, 202);
+}
+
+async function createLink(request, env, keyId = null) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed." }, 405, { allow: "POST" });
   }
@@ -95,6 +140,13 @@ async function createLink(request, env) {
   if (!check.ok) suspicious("url_rejected", request);
   if (!check.ok) return json({ error: check.error }, 400);
 
+  const days = EXPIRY[body?.expires_in ?? ""];
+  if (days === undefined) return json({ error: "Invalid expiry." }, 400);
+  const password = body?.password || "";
+  if (password && (typeof password !== "string" || password.length < 4 || password.length > 64)) return json({ error: "Password must be 4 to 64 characters." }, 400);
+  const hash = password ? await hashPassword(password) : null;
+  const hide = body?.hide_preview === true;
+
   const sql = db(env);
   const alias = typeof body?.alias === "string" ? normalizeAlias(body.alias) : "";
 
@@ -104,9 +156,10 @@ async function createLink(request, env) {
     if (!problem && (await isUnsafe(check.url, env.SAFE_BROWSING_KEY))) return unsafe(request);
 
     const rows = await sql`
-      INSERT INTO links (code, original_url) VALUES (${alias}, ${check.url})
+      INSERT INTO links (code, original_url, expires_at, password_hash, hide_preview, api_key_id)
+      VALUES (${alias}, ${check.url}, now() + make_interval(days => ${days}::int), ${hash}, ${hide}, ${keyId})
       ON CONFLICT (code) DO NOTHING
-      RETURNING code, original_url, click_count, created_at
+      RETURNING code, original_url, click_count, created_at, expires_at, password_hash IS NOT NULL AS protected
     `;
     if (!rows.length) return json({ error: "That alias is already taken." }, 409);
     return json(linkResponse(rows[0], origin), 201);
@@ -116,9 +169,10 @@ async function createLink(request, env) {
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const rows = await sql`
-      INSERT INTO links (code, original_url) VALUES (${generateCode()}, ${check.url})
+      INSERT INTO links (code, original_url, expires_at, password_hash, hide_preview, api_key_id)
+      VALUES (${generateCode()}, ${check.url}, now() + make_interval(days => ${days}::int), ${hash}, ${hide}, ${keyId})
       ON CONFLICT (code) DO NOTHING
-      RETURNING code, original_url, click_count, created_at
+      RETURNING code, original_url, click_count, created_at, expires_at, password_hash IS NOT NULL AS protected
     `;
     if (rows.length) return json(linkResponse(rows[0], origin), 201);
   }
@@ -146,16 +200,16 @@ async function getLink(request, env, code) {
   }
 
   const rows = await db(env)`
-    SELECT code, original_url, click_count, created_at
+    SELECT code, original_url, click_count, created_at, expires_at, password_hash IS NOT NULL AS protected
     FROM links
-    WHERE code = ${code} AND NOT disabled
+    WHERE code = ${code} AND NOT disabled AND (expires_at IS NULL OR expires_at > now())
   `;
   if (!rows.length) return json({ error: "Link not found." }, 404);
 
   return json(linkResponse(rows[0], new URL(request.url).origin));
 }
 
-async function redirect(request, env, code) {
+async function redirect(request, env, code, later) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed.", {
       status: 405,
@@ -165,20 +219,23 @@ async function redirect(request, env, code) {
   if (!CODE_PATTERN.test(code)) return notFound(request.method);
 
   const sql = db(env);
-  const rows = request.method === "HEAD"
-    ? await sql`SELECT original_url FROM links WHERE code = ${code} AND NOT disabled`
-    : await sql`UPDATE links SET click_count = click_count + 1 WHERE code = ${code} AND NOT disabled RETURNING original_url`;
+  const bot = PREVIEW_BOTS.test(request.headers.get("user-agent") ?? "");
+  const go = (location) => new Response(null, { status: 302, headers: { location, "cache-control": "no-store", "x-content-type-options": "nosniff" } });
 
-  if (!rows.length) return notFound(request.method);
-
-  return new Response(null, {
-    status: 302,
-    headers: {
-      location: rows[0].original_url,
-      "cache-control": "no-store",
-      "x-content-type-options": "nosniff",
-    },
-  });
+  // Only people count as clicks, not preview bots or HEAD checks.
+  if (!bot && request.method === "GET") {
+    const [hit] = await sql`UPDATE links SET click_count = click_count + 1 WHERE code = ${code} AND NOT disabled AND password_hash IS NULL AND (expires_at IS NULL OR expires_at > now()) RETURNING original_url, api_key_id`;
+    if (hit) {
+      if (hit.api_key_id) await later(notify(env, sql, hit.api_key_id, { event: "link.clicked", code }));
+      return go(hit.original_url);
+    }
+  }
+  const [row] = await sql`SELECT original_url, hide_preview, password_hash IS NOT NULL AS protected, COALESCE(expires_at <= now(), false) AS expired FROM links WHERE code = ${code} AND NOT disabled`;
+  if (!row) return notFound(request.method);
+  if (row.expired === true) return notFound(request.method, "eExpired", 410);
+  if (bot && (row.hide_preview === true || row.protected === true)) return previewCard(new URL(request.url).origin);
+  if (row.protected === true) return unlockPage(request.method);
+  return go(row.original_url);
 }
 
 // Kept in memory per isolate so visitors' polling does not exhaust GitHub's rate limit.
@@ -197,12 +254,15 @@ async function stars(env) {
   return json({ stars: starCache.value });
 }
 
-async function route(request, env) {
+async function route(request, env, later) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     try {
       if (path === "/api/links") return await createLink(request, env);
+      if (path === "/api/report") return await report(request, env);
+      const locked = path.match(/^\/api\/links\/([A-Za-z0-9_-]{3,32})\/unlock$/);
+      if (locked) return await unlock(request, env, locked[1], later);
       if (path.startsWith("/api/links/")) {
         let code = "";
         try {
@@ -216,6 +276,7 @@ async function route(request, env) {
         }
         return await stars(env);
       }
+      if (path.startsWith("/api/v1/")) return await api(request, env, { sql: db(env), create: createLink, later });
       if (path.startsWith("/api/")) return json({ error: "Not found." }, 404);
 
       const match = path.match(/^\/([^/]+)\/?$/);
@@ -226,7 +287,7 @@ async function route(request, env) {
         } catch {
           return notFound(request.method);
         }
-        return await redirect(request, env, code);
+        return await redirect(request, env, code, later);
       }
 
       return notFound(request.method);
@@ -243,8 +304,13 @@ async function route(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
-    const response = await route(request, env);
+  async fetch(request, env, ctx) {
+    // Webhooks are sent after the response, so visitors never wait for them.
+    const later = (job) => {
+      const safe = job.catch(() => console.warn(JSON.stringify({ event: "webhook_failed" })));
+      return ctx?.waitUntil ? ctx.waitUntil(safe) : safe;
+    };
+    const response = await route(request, env, later);
     const secured = new Response(response.body, response);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
     return secured;
