@@ -2,9 +2,16 @@ import { neon } from "@neondatabase/serverless";
 import {
   CODE_PATTERN,
   generateCode,
-  validateAlias,
+  normalizeAlias, validateAlias,
   validateUrl,
 } from "./lib/links.mjs";
+import { isUnsafe } from "./lib/safe.mjs";
+import { SECURITY_HEADERS } from "./lib/headers.mjs";
+
+const MAX_BODY = 8192;
+const OWN_HOSTS = ["mendekin.my.id", "www.mendekin.my.id", "mendekin.wiratetualoysius.workers.dev"];
+// Event name and Cloudflare ray id only: no IP, URL or token.
+const suspicious = (event, request) => console.warn(JSON.stringify({ event, ray: request.headers.get("cf-ray") }));
 
 let sqlClient;
 let sqlConnectionString;
@@ -42,7 +49,7 @@ function linkResponse(row, origin) {
 
 function notFound(method = "GET") {
   const html = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · 404</title>
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><div class="sheet nf"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a></div><script type="module">import{apply}from"/i18n.js";apply()</script></body></html>`;
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><main class="sheet nf"><h1 data-i="eNotFound">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a></main><script type="module" src="/404.js"></script></body></html>`;
   return new Response(method === "HEAD" ? null : html, {
     status: 404,
     headers: {
@@ -62,26 +69,39 @@ async function createLink(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (env.CREATE_LINK_LIMITER) {
     const { success } = await env.CREATE_LINK_LIMITER.limit({ key: ip });
-    if (!success) return json({ error: "Too many requests. Try again in a minute." }, 429);
+    if (!success) {
+      suspicious("create_rate_limited", request);
+      return json({ error: "Too many requests. Try again in a minute." }, 429);
+    }
   }
+
+  // A JSON content type forces a CORS preflight, so other sites cannot post from a visitor's browser.
+  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+    return json({ error: "Content-Type must be application/json." }, 415);
+  }
+  if (Number(request.headers.get("content-length")) > MAX_BODY) return json({ error: "Request body too large." }, 413);
+  const text = await request.text();
+  if (text.length > MAX_BODY) return json({ error: "Request body too large." }, 413);
 
   let body;
   try {
-    body = await request.json();
+    body = JSON.parse(text);
   } catch {
     return json({ error: "Request body must be JSON." }, 400);
   }
 
   const { origin, host } = new URL(request.url);
-  const check = validateUrl(body?.url, host);
+  const check = validateUrl(body?.url, [host, ...OWN_HOSTS]);
+  if (!check.ok) suspicious("url_rejected", request);
   if (!check.ok) return json({ error: check.error }, 400);
 
   const sql = db(env);
-  const alias = typeof body?.alias === "string" ? body.alias.trim() : "";
+  const alias = typeof body?.alias === "string" ? normalizeAlias(body.alias) : "";
 
   if (alias) {
     const problem = validateAlias(alias);
     if (problem) return json({ error: problem }, 400);
+    if (!problem && (await isUnsafe(check.url, env.SAFE_BROWSING_KEY))) return unsafe(request);
 
     const rows = await sql`
       INSERT INTO links (code, original_url) VALUES (${alias}, ${check.url})
@@ -91,6 +111,8 @@ async function createLink(request, env) {
     if (!rows.length) return json({ error: "That alias is already taken." }, 409);
     return json(linkResponse(rows[0], origin), 201);
   }
+
+  if (!alias && (await isUnsafe(check.url, env.SAFE_BROWSING_KEY))) return unsafe(request);
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const rows = await sql`
@@ -104,11 +126,24 @@ async function createLink(request, env) {
   return json({ error: "Could not generate a unique code. Try again." }, 503);
 }
 
+function unsafe(request) {
+  suspicious("unsafe_url", request);
+  return json({ error: "That link is flagged as unsafe." }, 422);
+}
+
 async function getLink(request, env, code) {
   if (request.method !== "GET") {
     return json({ error: "Method not allowed." }, 405, { allow: "GET" });
   }
   if (!CODE_PATTERN.test(code)) return json({ error: "Link not found." }, 404);
+  // Slows down guessing of aliases.
+  if (env.LOOKUP_LIMITER) {
+    const { success } = await env.LOOKUP_LIMITER.limit({ key: request.headers.get("CF-Connecting-IP") || "unknown" });
+    if (!success) {
+      suspicious("lookup_rate_limited", request);
+      return json({ error: "Too many requests. Try again in a minute." }, 429);
+    }
+  }
 
   const rows = await db(env)`
     SELECT code, original_url, click_count, created_at
@@ -162,15 +197,17 @@ async function stars(env) {
   return json({ stars: starCache.value });
 }
 
-export default {
-  async fetch(request, env) {
+async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
 
     try {
       if (path === "/api/links") return await createLink(request, env);
       if (path.startsWith("/api/links/")) {
-        const code = decodeURIComponent(path.slice("/api/links/".length));
+        let code = "";
+        try {
+          code = decodeURIComponent(path.slice("/api/links/".length));
+        } catch {}
         return await getLink(request, env, code);
       }
       if (path === "/api/stars") {
@@ -194,7 +231,7 @@ export default {
 
       return notFound(request.method);
     } catch (error) {
-      console.error("Mendekin Worker error:", error);
+      console.error("Mendekin Worker error:", String(error?.stack || error).replace(/postgres(ql)?:\/\/\S+/gi, "postgres://***"));
       if (path.startsWith("/api/")) {
         return json({ error: "Service temporarily unavailable." }, 503);
       }
@@ -203,5 +240,13 @@ export default {
         headers: { "cache-control": "no-store" },
       });
     }
+}
+
+export default {
+  async fetch(request, env) {
+    const response = await route(request, env);
+    const secured = new Response(response.body, response);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) secured.headers.set(name, value);
+    return secured;
   },
 };

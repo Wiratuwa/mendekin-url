@@ -5,6 +5,7 @@
 <title>Mendekin</title><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/form-vintage.css">
 </head>
 <body data-home>
 <main>
@@ -15,7 +16,7 @@
     <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button></div>
     <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn" id="submit" type="submit" data-i="go"></button></div>
     <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd"></button>
-    <div id="alias-wrap"><div class="inner" inert><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div></div></div>
+    <div id="alias-wrap"><div class="inner" inert><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote"></small></div></div>
     <p class="error" id="error" role="alert"></p>
     <p class="agree"><span data-i="agree"></span> <a class="chip" href="terms.html" data-i="terms"></a></p>
   </form>

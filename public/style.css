@@ -172,3 +172,4 @@ body[data-home] .pills:not(.r){display:none}
 body[data-home] .top .chip,body[data-home] .top .lang>button,body[data-home] .top .theme{color:var(--head);border-color:var(--head)}
 body[data-home] .top .chip:hover,body[data-home] .top .lang>button:hover{color:#23409A;border-color:var(--k)}
 }
+.alias-note{display:block;margin-top:.5rem;font-size:.85rem}

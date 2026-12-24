@@ -8,7 +8,9 @@
     "directory": "./public",
     "not_found_handling": "none"
   },
+  "observability": { "enabled": true },
   "ratelimits": [
+    { "name": "LOOKUP_LIMITER", "namespace_id": "1002", "simple": { "limit": 60, "period": 60 } },
     {
       "name": "CREATE_LINK_LIMITER",
       "namespace_id": "1001",

@@ -18,6 +18,10 @@ export function generateCode(length = CODE_LENGTH) {
 }
 
 /** Returns { ok: true, url } with a normalized URL, or { ok: false, error }. */
+const SHORTENERS = new Set(["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "s.id", "rebrand.ly", "ow.ly", "shorturl.at", "buff.ly", "tiny.cc", "t.ly", "rb.gy"]);
+
+export const normalizeAlias = (alias) => alias.trim().replace(/\s+/g, "-");
+
 export function validateUrl(input, ownHost) {
   if (typeof input !== "string" || !input.trim()) return { ok: false, error: "Enter a URL to shorten." };
   const raw = input.trim();
@@ -31,7 +35,14 @@ export function validateUrl(input, ownHost) {
   if (url.protocol !== "http:" && url.protocol !== "https:") {
     return { ok: false, error: "Only http:// and https:// links can be shortened." };
   }
-  if (ownHost && url.host.toLowerCase() === ownHost.toLowerCase()) {
+  const name = url.hostname.replace(/\.$/, "").replace(/^www\./, "");
+  if (name.startsWith("[") || /^[\d.]+$/.test(name) || !name.includes(".")) {
+    return { ok: false, error: "That is a blocked address: IP addresses and local hosts are not accepted." };
+  }
+  if (SHORTENERS.has(name)) return { ok: false, error: "Shortening another short link is not accepted." };
+  if (url.username || url.password) return { ok: false, error: "Not a valid URL: remove the username and password." };
+  const bare = (h) => String(h).toLowerCase().replace(/\.(?=:|$)/, "");
+  if ([].concat(ownHost ?? []).some((own) => bare(own) === bare(url.host))) {
     return { ok: false, error: "This link already points to this site." };
   }
   return { ok: true, url: url.href };

@@ -12,7 +12,7 @@ let shown = 0;
 let copyTimer;
 
 const say = (sel, key) => { const e = $(sel); if (key) { e.dataset.i = key; e.textContent = t(key); } else { delete e.dataset.i; e.textContent = ""; } };
-const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"]];
+const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"]];
 const errKey = (err) => ERR.find(([m]) => err.message.includes(m))?.[1] ?? "eGen";
 const num = (n) => n.toLocaleString(lang);
 const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" : "clicks");
@@ -184,6 +184,7 @@ $("#form").addEventListener("submit", async (e) => {
   busy(btn, true);
   say("#submit", "loading");
   try {
+    $("#alias").value = $("#alias").value.trim().replace(/\s+/g, "-");
     show(await api("/api/links", {
       method: "POST",
       headers: { "content-type": "application/json" },

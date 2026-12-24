@@ -1,3 +1,4 @@
 # Neon pooled PostgreSQL connection string for local Wrangler development.
 DATABASE_URL=postgres://user:password@host/dbname?sslmode=require
 GITHUB_TOKEN=
+SAFE_BROWSING_KEY=
