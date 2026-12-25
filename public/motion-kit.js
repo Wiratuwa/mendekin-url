@@ -199,7 +199,7 @@ export function initMotion() {
     revealEls.forEach((el) => io.observe(el));
   }
 
-  const loopEls = document.querySelectorAll(".tick, .marquee-lights, .obj-float, .mascot-breathe");
+  const loopEls = document.querySelectorAll(".tick, .marquee-lights, .obj-float, .mascot-breathe, .trust-objects");
   if (loopEls.length && "IntersectionObserver" in window) {
     const lio = new IntersectionObserver((entries) => {
       for (const e of entries) e.target.classList.toggle("is-paused", !e.isIntersecting);

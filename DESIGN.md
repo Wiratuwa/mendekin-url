@@ -15,25 +15,27 @@ Vintage enamel sign & postal ephemera identity for the open-source URL shortener
 | `--head` | `#23409A` | `#FFC94D` | Display & section heading ink |
 | `--bad` | `#9D2015` | `#FFB4A9` | Error stamp & destructive actions |
 
-Alternating vintage dot-textured grounds keep vertical pacing dense and lively (no plain flat voids): sheet (`radial-gradient` fine dots) → single-line caveman marquee lights (deep navy + gold dots) → check clicks (yellow + blue dots) → compact interactive `#how` workbench (sheet, no scroll trap) → 2-col stickers & aside (blue + gold dots) → 2-col safe/private `.dash-list.m-rows` (sheet) → 2-col developer preview (deep navy + gold dots) → open source (yellow + blue dots) → scalloped footer (blue).
+Alternating vintage grainy wave-gradient grounds (`public/grain.png` film noise + organic `radial-gradient` / `linear-gradient` washes in Mendekin's blue/navy/mustard/periwinkle palette with warm amber undertones) replace flat solid fills and low-opacity dot grids.
 
-## Typography
+## Typography & Copy
 
 All fonts are self-hosted in `public/fonts/` (SIL OFL 1.1):
 - **Londrina Solid (`LS`)**: display headings, tabs, labels, buttons, ticker, brand wordmark.
 - **Damion (`DM`)**: tilted script section headings (`h2`, `.script`).
 - **Hanken Grotesk (`HG`)**: body text (`1.125rem/1.55`), inputs, forms, documentation.
 
-Numbers in counters use `font-variant-numeric: tabular-nums`.
+Copy stays concise and to-the-point across all 6 languages (no filler subtexts). Japanese (`:lang(ja)`) headings switch to upright clean weight/line-height. Numbers in counters use `font-variant-numeric: tabular-nums`.
 
-## Shapes & Signature Components
+## Shapes, Objects & Cursors
 
 - **3px solid `#000` structural borders**, pill buttons (`99px`), dotted offset button shadows, `32px` rounded sheets.
 - **`.slab`**: blue enamel form card with inner `2px solid #FFC94D` pinstripe and raised tab pill on the top edge.
 - **`.postcard`**: result card with perforated top border, rubber postmark (`#postmark`), locked-width copy button, and lookup-only destructive report row (`#report-row`).
-- **`.marquee-lights`**: statement band framed by alternating dotted bulb borders.
-- **`.sticker-sheet`**: varied vintage sticker shapes (starburst, pill, ticket stub) with slight `-3deg` to `+3deg` tilts.
-- **`.dash-list`**: cardless rows separated by `2px dashed` rules (trust points & developer endpoints).
+- **`.marquee-lights`**: single-line caveman statement band framed by alternating dotted bulb borders.
+- **`.sticker-sheet`**: bold subtext-free stickers using stroked starburst SVGs (`burst-yellow.svg`, `burst-white.svg`), pill, and dashed ticket silhouettes.
+- **`.trust-objects`**: 4 unique continuously animated inline SVG objects (magnifying lens, speed gauge, blinking double eyes, archive pocket) running independently of scroll.
+- **Custom SVG cursors**: `public/cursors/cursor.svg` (mustard/blue arrow) and `public/cursors/pointer.svg` (white cartoon glove hand).
+- **`.dash-list`**: cardless rows separated by `2px dashed` rules (developer endpoints).
 - **Ticket-stub badges**: alias prefix (`#prefix`), GitHub star tag, and HTTP method badges (`GET`, `POST`, `DELETE`).
 
 ## Motion Grammar (No React)

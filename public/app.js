@@ -108,7 +108,7 @@ function show(d, { fromLookup = false } = {}) {
   if (changed) { shown = 0; resetReport(); }
   current = d;
   lastRefresh = Date.now();
-  $("#empty").hidden = true;
+  if ($("#empty")) $("#empty").hidden = true;
   $("#report-row").hidden = !fromLookup;
   const url = $("#short");
   url.textContent = d.short_url.replace(/^https?:\/\//, "");
