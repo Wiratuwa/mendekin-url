@@ -1,0 +1,107 @@
+/* Developer page styles: matches vintage sheet + blue enamel slab from form-vintage.css. */
+.dev-doc{max-width:56rem}
+.dev-intro{text-align:center;max-width:54ch;margin:0 auto 1.75rem;font-size:1.15rem}
+.quickstart{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem 1.5rem;list-style:none;margin:0 0 2.75rem;padding:1.25rem 0;border-block:2px dashed var(--head);counter-reset:qs}
+.quickstart li{counter-increment:qs;display:flex;gap:.75rem;align-items:flex-start}
+.quickstart li::before{content:counter(qs);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--k);background:var(--acc);color:#000;font:400 1.2rem/1 LS,system-ui,sans-serif}
+.quickstart b{display:block;font-family:LS,system-ui,sans-serif;font-weight:400;font-size:1.3rem;line-height:1.2;color:var(--head)}
+.quickstart span{display:block;font-size:.95rem;margin-top:.2rem}
+
+/* Interactive enamel panel */
+.dev-panel{margin:0 auto 2.5rem}
+.dev-panel .slab{max-width:100%;margin:2.25rem auto 0;padding:0 clamp(1.1rem,3.5vw,2.25rem) 1.75rem}
+.dev-panel .panel-body{position:relative;z-index:1}
+.dev-panel .slab label{margin-top:.75rem}
+.dev-panel .slab .hint{color:var(--light);font-size:.95rem;margin:0 0 1rem}
+.dev-panel .slab .fine{color:var(--light);font-size:.875rem;margin:1rem 0 0;padding-top:.85rem;border-top:2px dashed var(--acc)}
+.key-field{display:flex;gap:.5rem;align-items:stretch}
+.key-field input{flex:1 1 auto;min-width:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.95rem}
+.icon-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-width:44px;min-height:48px;padding:0 1rem;border:3px solid var(--k);border-radius:99px;background:#fff;color:#0A0A0A;font-weight:700;font-size:.95rem;white-space:nowrap}
+.icon-btn:hover{background:var(--acc);color:#000}
+.icon-btn[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--acc)}
+.icon-btn svg{flex:none}
+.key-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.1rem}
+.key-actions .btn{min-height:48px;padding:0 1.4rem}
+.key-actions .btn.danger{margin-left:auto}
+.dev-panel .btn.danger{background:#fff;color:#9D2015;border-color:#9D2015}
+.dev-panel .btn.danger:hover{background:#fff4f2}
+.dev-panel .btn.danger[data-armed=true]{background:#9D2015;color:#fff}
+
+/* One-time secret / key notice */
+.once-box{margin:1rem 0 0;padding:.85rem 1rem;border:3px solid var(--k);border-radius:16px;background:var(--acc);color:#000;font-size:.95rem;font-weight:600}
+.once-box p{margin:0}
+.once-secret{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.6rem}
+.once-secret code{flex:1 1 200px;min-width:0;padding:.45rem .7rem;border:2px solid var(--k);border-radius:10px;background:#fff;color:#0A0A0A;font-size:.85rem;overflow-x:auto;white-space:nowrap}
+.once-secret .icon-btn{min-height:44px;padding:0 .9rem}
+
+/* Inline feedback + stamp error */
+.panel-msg{margin:.85rem 0 0;font-weight:700;font-size:.95rem;color:var(--light)}
+.panel-msg:empty{display:none}
+.dev-panel .error:empty{display:none}
+.dev-panel .error:not(:empty){display:table;max-width:100%;margin:1rem 0 0;padding:.5rem 1rem;text-align:center;text-wrap:balance;font:400 1.25rem/1.25 LS,system-ui,sans-serif;background:#fff;color:#9D2015;border:6px double #9D2015;border-radius:12px;outline:3px solid var(--k);rotate:-1deg;animation:stamp .2s var(--e)}
+
+/* Webhooks list */
+.hook-need{padding:.5rem 0;color:var(--light)}
+.hook-need p{margin:0 0 1rem}
+.hook-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:1.25rem 0 .6rem;padding-top:.9rem;border-top:2px dashed var(--acc)}
+.hook-head strong{font:400 1.25rem/1.2 LS,system-ui,sans-serif;color:#fff}
+.hook-head .icon-btn{min-height:44px;padding:0 .9rem;font-size:.9rem}
+.hook-list{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.hook-item{display:flex;flex-wrap:wrap;gap:.6rem .75rem;align-items:center;justify-content:space-between;padding:.65rem .85rem;border:2px solid var(--k);border-radius:14px;background:var(--deep);color:#fff}
+.hook-meta{flex:1 1 200px;min-width:0;display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center}
+.hook-id{display:inline-block;padding:.15rem .5rem;border-radius:6px;background:var(--acc);color:#000;font:700 .8rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+.hook-url{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88rem;overflow-wrap:anywhere}
+.hook-item .btn.danger{min-height:44px;padding:0 1rem;font-size:.92rem}
+.hook-empty{color:var(--light);font-size:.95rem;margin:.25rem 0 0;padding:.75rem 0}
+
+/* Sections below panel: no card wrappers */
+.dev-sec{padding:2rem 0;border-top:2px dashed var(--head)}
+.dev-sec h3{font:400 2rem/1.2 LS,system-ui,sans-serif;color:var(--head);margin:0 0 .6rem}
+.dev-sec>p{margin:.4rem 0 1rem}
+.ep-list{list-style:none;margin:1rem 0 0;padding:0}
+.ep-item{padding:1rem 0;border-bottom:2px dashed var(--head)}
+.ep-item:last-child{border-bottom:0}
+.ep-top{display:flex;flex-wrap:wrap;gap:.55rem .75rem;align-items:center}
+.method{display:inline-block;min-width:4.6rem;padding:.2rem .65rem;text-align:center;font:400 1.05rem/1.2 LS,system-ui,sans-serif;letter-spacing:.03em;border:2px solid var(--k);border-right:3px dashed var(--k);border-radius:8px 3px 3px 8px}
+.m-get{background:#D8E8FF;color:#0E2C6E}
+.m-post{background:#FFC94D;color:#000}
+.m-delete{background:#FFE2DE;color:#8E1A11}
+.ep-path{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;font-size:.98rem;overflow-wrap:anywhere}
+.ep-desc{margin:.4rem 0 0;font-size:.98rem}
+.ep-ex{margin-top:.55rem}
+.ep-ex summary{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border:2px solid var(--head);border-radius:99px;font-weight:700;font-size:.9rem;color:var(--head);cursor:pointer;list-style:none}
+.ep-ex summary::-webkit-details-marker{display:none}
+.ep-ex summary:hover,.ep-ex[open] summary{background:var(--acc);color:#000;border-color:var(--k)}
+
+/* Code blocks scroll inside their own container */
+.code-box{position:relative;margin-top:.65rem;border:3px solid var(--k);border-radius:16px;background:var(--field);color:var(--ink);overflow:hidden}
+.code-box pre{margin:0;padding:1rem 1rem 1rem;padding-right:5.75rem;overflow-x:auto;font:500 .84rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.copy-code{position:absolute;top:.5rem;right:.5rem;min-height:44px;padding:0 .85rem;border:2px solid var(--k);border-radius:99px;background:var(--acc);color:#000;font:700 .82rem/1 HG,system-ui,sans-serif;cursor:pointer}
+.copy-code:hover{background:#ffe08a}
+.copy-code[data-done=true]{background:var(--pri);color:#fff}
+
+/* Inline code */
+.dev-doc :not(pre)>code{padding:.1rem .35rem;border-radius:6px;background:var(--field);border:1px solid #0003;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.88em}
+.dev-panel :not(pre)>code{background:var(--deep);border-color:#fff3;color:#fff}
+.once-box :not(pre)>code{background:#fff;border-color:#0004;color:#000}
+
+/* Limits list */
+.limits-list{margin:.5rem 0 0;padding-left:1.25rem;display:grid;gap:.4rem}
+
+/* Error table */
+.tbl-wrap{overflow-x:auto;border:3px solid var(--k);border-radius:16px;background:var(--field)}
+.err-tbl{width:100%;min-width:440px;border-collapse:collapse;font-size:.95rem}
+.err-tbl th,.err-tbl td{padding:.65rem .85rem;text-align:left;border-bottom:1px dashed #0003}
+:root[data-theme=dark] .err-tbl th,:root[data-theme=dark] .err-tbl td{border-bottom-color:#fff3}
+.err-tbl th{background:var(--pri);color:#fff;font:400 1.15rem/1.2 LS,system-ui,sans-serif}
+.err-tbl tr:last-child td{border-bottom:0}
+.err-tbl td:first-child{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:700;white-space:nowrap}
+
+@media(max-width:599px){
+  .key-field{flex-wrap:wrap}
+  .key-field input{flex-basis:100%}
+  .key-actions .btn{flex:1 1 auto}
+  .key-actions .btn.danger{margin-left:0}
+  .code-box pre{padding-top:3.6rem;padding-right:1rem}
+  .dev-panel .slab{padding-inline:1rem}
+}

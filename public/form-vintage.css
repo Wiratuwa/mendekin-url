@@ -19,7 +19,7 @@
 .slab #prefix{display:block;align-self:stretch;max-width:55%;padding:0 .8rem 0 1.1rem;line-height:50px;font-weight:700;background:var(--acc);color:#000;border-right:3px dashed var(--k);border-radius:99px 0 0 99px}
 .slab .alias input{border:0;box-shadow:none;background:none;min-height:50px;padding-inline:.8rem}
 .slab .alias input:focus-visible{outline:0}
-.slab .alias~*{color:var(--light);font-size:.9rem;margin:.6rem 0 0}
+.slab .alias-note{color:var(--light);font-size:.9rem;margin:.6rem 0 0}
 /* error: rubber stamp */
 .slab .error:empty{display:none}
 .slab .error:not(:empty){display:table;max-width:100%;margin:1.1rem auto 0;padding:.5rem 1.1rem;text-align:center;text-wrap:balance;font:400 1.35rem/1.25 LS,"Noto Sans JP",system-ui,sans-serif;background:#fff;color:var(--bad);border:6px double var(--bad);border-radius:12px;outline:3px solid var(--k);rotate:-1.5deg;animation:stamp .2s var(--e)}
@@ -35,6 +35,12 @@
 .slab select,.slab textarea{width:100%;min-height:50px;padding:.6rem 1.25rem;border:3px solid var(--k);border-radius:99px;background:#fff;color:#0A0A0A;font:inherit}
 .slab textarea{border-radius:18px;resize:vertical;margin-bottom:.75rem}
 .slab .inner label{margin-top:.9rem}
+.slab .opt-pair{display:grid;grid-template-columns:1fr;gap:0 1rem}
+@media(min-width:600px){.slab .opt-pair{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+.slab .report-row{border-top-color:var(--acc)}
+.slab .btn.danger{background:#fff;color:#9D2015;border-color:#9D2015}
+.slab .btn.danger:hover{background:#fff4f2}
+.slab .btn.danger[data-armed=true]{background:#9D2015;color:#fff}
 .slab label.check{display:flex;align-items:center;gap:.6rem;min-height:44px;font:700 1rem HG,system-ui,sans-serif}
 .slab .check input{width:24px;min-height:24px;height:24px;flex:none;box-shadow:none}
 @media(max-width:420px){.slab .tabs button{padding:0 .7rem;font-size:1.15rem}}

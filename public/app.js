@@ -10,9 +10,12 @@ const ease = [0.22, 1, 0.36, 1];
 let current = null;
 let shown = 0;
 let copyTimer;
+let reportTimer;
+let lastRefresh = 0;
+let optsAbort;
 
 const say = (sel, key) => { const e = $(sel); if (key) { e.dataset.i = key; e.textContent = t(key); } else { delete e.dataset.i; e.textContent = ""; } };
-const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["Wrong password","eWrong"],["Password must","ePass"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"]];
+const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["Wrong password","eWrong"],["Password must","ePass"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"],["Too many requests","eRate"]];
 const errKey = (err) => ERR.find(([m]) => err.message.includes(m))?.[1] ?? "eGen";
 const num = (n) => n.toLocaleString(lang);
 const unit = (n) => t(new Intl.PluralRules(lang).select(n) === "one" ? "click" : "clicks");
@@ -92,18 +95,29 @@ document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("
   const many = mode === "bulk";
   $("#bulk-wrap").hidden = !many;
   $(".grow").hidden = many;
-  $("#single").hidden = many;
+  document.querySelectorAll("[data-single]").forEach((el) => (el.hidden = many));
   drawQr();
   if (current && mode === "qr" && !reduce) animate($("#qr"), { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] }, { duration: 0.45, ease });
 }));
 
 new IntersectionObserver(([e]) => { $("#start").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#form"));
 
-function show(d) {
+function resetReport() {
+  clearTimeout(reportTimer);
+  const btn = $("#report");
+  delete btn.dataset.armed;
+  btn.disabled = false;
+  busy(btn, false);
+  say("#report-label", "repL");
+}
+
+function show(d, { fromLookup = false } = {}) {
   const changed = !current || current.code !== d.code;
-  if (changed) shown = 0;
+  if (changed) { shown = 0; resetReport(); }
   current = d;
+  lastRefresh = Date.now();
   $("#empty").hidden = true;
+  $("#report-row").hidden = !fromLookup;
   const url = $("#short");
   url.textContent = d.short_url.replace(/^https?:\/\//, "");
   url.href = d.short_url;
@@ -134,50 +148,62 @@ function swapIcon(done) {
 
 function resetCopy() {
   clearTimeout(copyTimer);
+  $("#copy-note").hidden = true;
+  $("#copy-note").textContent = "";
   say("#copy-label", "copy");
   swapIcon(false);
 }
 
-$("#copy").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
+$("#copy").addEventListener("click", async () => {
   clearTimeout(copyTimer);
-  busy(btn, true);
-  say("#copy-label", "loading");
-  // Write first: the clipboard needs the click that is still fresh.
-  const written = navigator.clipboard.writeText(current.short_url).then(() => true, () => false);
-  const [ok] = await Promise.all([written, pause()]);
-  busy(btn, false);
-  if (!ok) { say("#copy-label", "copyFail"); return; }
+  const ok = await navigator.clipboard.writeText(current.short_url).then(() => true, () => false);
+  if (!ok) {
+    $("#copy-note").textContent = t("copyFail");
+    $("#copy-note").hidden = false;
+    return;
+  }
+  $("#copy-note").hidden = true;
   say("#copy-label", "copied");
   swapIcon(true);
-  clearTimeout(copyTimer);
   copyTimer = setTimeout(resetCopy, 1800);
 });
 
-$("#refresh").addEventListener("click", async (e) => {
-  const btn = e.currentTarget;
-  btn.disabled = true;
-  busy(btn, true);
-  try { show(await api(`/api/links/${encodeURIComponent(current.code)}`)); }
-  catch (err) { $("#status").textContent = t(errKey(err)); }
-  finally { btn.disabled = false; busy(btn, false); }
-});
+async function refreshCount() {
+  if (document.hidden || !current || Date.now() - lastRefresh < 5000) return;
+  const code = current.code;
+  lastRefresh = Date.now();
+  try {
+    const res = await fetch(`/api/links/${encodeURIComponent(code)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (current?.code !== code || typeof data.click_count !== "number") return;
+    if (data.click_count !== current.click_count) {
+      current.click_count = data.click_count;
+      countTo(data.click_count);
+    }
+  } catch {}
+}
+document.addEventListener("visibilitychange", refreshCount);
 
 $("#alias-toggle").addEventListener("click", (e) => {
+  const wrap = $("#alias-wrap");
   const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
   e.currentTarget.setAttribute("aria-expanded", String(open));
-  $("#alias-wrap").classList.toggle("open", open);
+  wrap.classList.toggle("open", open);
   $("#alias-wrap .inner").inert = !open;
-  // The first screen grows by the panel height, and the window scrolls along with it.
-  const sheet = $(".sheet.first"), from = sheet.offsetHeight, top = scrollY;
-  sheet.style.setProperty("--grow", open ? `${$("#alias-wrap .inner").scrollHeight}px` : "0px");
-  const end = performance.now() + 400;
-  const follow = (now) => {
-    scrollTo({ top: top + sheet.offsetHeight - from, behavior: "instant" });
-    if (now < end) requestAnimationFrame(follow);
+  optsAbort?.abort();
+  optsAbort = null;
+  if (!open) return;
+  const target = mode === "bulk" ? "#expiry" : "#alias";
+  $(target).focus({ preventScroll: true });
+  const scrollIn = () => {
+    if (wrap.classList.contains("open")) wrap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   };
-  requestAnimationFrame(follow);
-  if (open) $("#alias").focus({ preventScroll: true });
+  if (reduce) return scrollIn();
+  optsAbort = new AbortController();
+  wrap.addEventListener("transitionend", (ev) => {
+    if (ev.target === wrap && ev.propertyName === "grid-template-rows") scrollIn();
+  }, { signal: optsAbort.signal });
 });
 
 $("#form").addEventListener("submit", async (e) => {
@@ -217,7 +243,7 @@ $("#lookup").addEventListener("submit", async (e) => {
   busy($("#check"), true);
   say("#check", "loading");
   try {
-    show(await api(`/api/links/${encodeURIComponent(code)}`));
+    show(await api(`/api/links/${encodeURIComponent(code)}`), { fromLookup: true });
     $("#result").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   } catch (err) {
     say("#lookup-error", errKey(err));
@@ -306,8 +332,34 @@ document.addEventListener("visibilitychange", loadStars);
 
 $("#report").addEventListener("click", async (e) => {
   const btn = e.currentTarget;
+  if (!current) return;
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = "true";
+    say("#report-label", "repConfirm");
+    clearTimeout(reportTimer);
+    reportTimer = setTimeout(resetReport, 4000);
+    return;
+  }
+  clearTimeout(reportTimer);
+  delete btn.dataset.armed;
   btn.disabled = true;
-  const res = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: current.code }) });
-  $("#status").textContent = btn.textContent = t(res.ok ? "repDone" : "eGen");
-  setTimeout(() => { btn.disabled = false; say("#report", "repL"); }, 2500);
+  busy(btn, true);
+  try {
+    const res = await fetch("/api/report", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ code: current.code }) });
+    if (res.ok) {
+      say("#report-label", "repDone");
+      $("#status").textContent = t("repDone");
+      return;
+    }
+    const key = res.status === 429 ? "eRate" : "eGen";
+    $("#status").textContent = t(key);
+    btn.disabled = false;
+    say("#report-label", "repL");
+  } catch {
+    $("#status").textContent = t("eGen");
+    btn.disabled = false;
+    say("#report-label", "repL");
+  } finally {
+    busy(btn, false);
+  }
 });

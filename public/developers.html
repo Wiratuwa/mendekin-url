@@ -1,29 +1,228 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · Developers</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"></head>
-<body><main class="sheet doc">
-<p><a href="/">Back to Mendekin</a></p>
-<h1>Developers</h1>
-<article><h2>API key</h2><p>A key is shown once. Keep it on your server, never in browser code.</p>
-<button class="btn" id="make" type="button">Create API key</button>
-<label for="key">Your API key</label><input id="key" autocomplete="off" spellcheck="false">
-<button class="btn" id="revoke" type="button">Revoke key</button></article>
-<article><h2>Webhooks</h2><p>Events: <code>link.created</code> and <code>link.clicked</code>. When you add a URL, it receives <code>{"event":"ping","challenge":"…"}</code> and must reply with the challenge. Each request is signed: <code>x-mendekin-signature: sha256=HMAC_SHA256(secret, body)</code>.</p>
-<label for="hook">Endpoint URL</label><input id="hook" type="url" placeholder="https://example.com/hook">
-<button class="btn" id="add" type="button">Add webhook</button> <button class="btn" id="list" type="button">List webhooks</button>
-<label for="hook-id">Webhook ID to remove</label><input id="hook-id" inputmode="numeric">
-<button class="btn" id="remove" type="button">Remove webhook</button></article>
-<output id="out" aria-live="polite"></output>
-<article><h2>Endpoints</h2><p>Send <code>Authorization: Bearer YOUR_KEY</code>. Limits: 60 requests per minute per key, 10 new links per minute per IP.</p>
-<pre>POST   /api/v1/links         {"url", "alias", "expires_in": "1d|7d|30d", "password", "hide_preview"}
-GET    /api/v1/links         your latest 50 links
-GET    /api/v1/links/:code
-DELETE /api/v1/links/:code   turns the link off
-POST   /api/v1/webhooks      {"url"}
-GET    /api/v1/webhooks
-DELETE /api/v1/webhooks/:id
-DELETE /api/v1/keys          revokes the key</pre>
-<pre>curl -X POST https://mendekin.my.id/api/v1/links \
-  -H "Authorization: Bearer YOUR_KEY" \
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mendekin · Developers</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/form-vintage.css">
+<link rel="stylesheet" href="/developers.css">
+</head>
+<body>
+<div class="sheet">
+<header class="top"><div class="wrap"><nav>
+  <div class="pills"><a class="chip" href="/">Home</a></div>
+  <a class="brand" href="/">Mendekin</a>
+  <div class="pills r"><button class="chip" type="button" data-l="id">ID</button><button class="chip" type="button" data-l="en">EN</button><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div>
+</nav></div></header>
+
+<main class="docs">
+  <img class="obj l" src="/objects/envelope.svg" width="120" height="120" alt="">
+  <img class="obj r" src="/objects/scissors.svg" width="120" height="120" alt="">
+  <section class="doc dev-doc">
+    <h1 class="script"><span data-d="h1">Developers</span></h1>
+    <p class="dev-intro" data-d="intro"></p>
+
+    <ol class="quickstart" aria-label="Quickstart">
+      <li><div><b data-d="qs1t"></b><span data-d="qs1d"></span></div></li>
+      <li><div><b data-d="qs2t"></b><span data-d="qs2d"></span></div></li>
+      <li><div><b data-d="qs3t"></b><span data-d="qs3d"></span></div></li>
+    </ol>
+
+    <div class="form-wrap dev-panel">
+      <div class="slab">
+        <div class="panel-body">
+          <div class="tabs">
+            <button type="button" data-dev-tab="key" aria-pressed="true" data-d="tabKey"></button>
+            <button type="button" data-dev-tab="webhooks" aria-pressed="false" data-d="tabHooks"></button>
+          </div>
+
+          <div id="panel-key">
+            <p class="hint" id="key-empty" data-d="keyEmpty"></p>
+            <label for="key" data-d="keyLabel"></label>
+            <div class="key-field">
+              <input id="key" type="password" autocomplete="off" spellcheck="false" data-dp="keyPh">
+              <button class="icon-btn" id="key-eye" type="button" aria-pressed="false" data-d="show"></button>
+              <button class="icon-btn" id="key-copy" type="button" hidden>
+                <span class="copy-stack">
+                  <span class="copy-ghost" aria-hidden="true" data-d="copy"></span>
+                  <span class="copy-ghost" aria-hidden="true" data-d="copied"></span>
+                  <span id="key-copy-label" data-d="copy"></span>
+                </span>
+              </button>
+            </div>
+            <div class="once-box" id="key-once" hidden>
+              <p data-d="keyOnce"></p>
+            </div>
+            <div class="key-actions">
+              <button class="btn" id="make" type="button" data-d="makeBtn"></button>
+              <button class="btn danger" id="revoke" type="button" hidden data-d="revokeBtn"></button>
+            </div>
+            <p class="panel-msg" id="key-msg" role="status" aria-live="polite"></p>
+            <p class="error" id="key-err" role="alert"></p>
+            <p class="fine" data-d="keyNoStore"></p>
+          </div>
+
+          <div id="panel-hooks" hidden>
+            <div class="hook-need" id="hooks-need-key">
+              <p data-d="hooksNeedKey"></p>
+              <button class="btn" id="go-key" type="button" data-d="goKeyTab"></button>
+            </div>
+            <div id="hooks-body" hidden>
+              <form id="hook-form" novalidate>
+                <label for="hook" data-d="hookUrlL"></label>
+                <div class="row">
+                  <div class="grow"><input id="hook" type="url" placeholder="https://example.com/hook" autocomplete="off"></div>
+                  <button class="btn" id="hook-add" type="submit" data-d="hookAddBtn"></button>
+                </div>
+              </form>
+              <div class="once-box" id="hook-secret-box" hidden>
+                <p data-d="secretOnce"></p>
+                <div class="once-secret">
+                  <code id="hook-secret"></code>
+                  <button class="icon-btn" id="secret-copy" type="button">
+                    <span class="copy-stack">
+                      <span class="copy-ghost" aria-hidden="true" data-d="copy"></span>
+                      <span class="copy-ghost" aria-hidden="true" data-d="copied"></span>
+                      <span id="secret-copy-label" data-d="copy"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+              <p class="panel-msg" id="hook-msg" role="status" aria-live="polite"></p>
+              <p class="error" id="hook-err" role="alert"></p>
+              <div class="hook-head">
+                <strong data-d="hooksListH"></strong>
+                <button class="icon-btn" id="hook-refresh" type="button" data-d="reload"></button>
+              </div>
+              <ul class="hook-list" id="hook-list"></ul>
+              <p class="hook-empty" id="hook-empty" hidden data-d="hooksEmpty"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="dev-sec">
+      <h3 aria-level="2" data-d="epH"></h3>
+      <p data-d="epIntro"></p>
+      <ul class="ep-list">
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/keys</code></div>
+          <p class="ep-desc" data-d="epKeysPost"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/keys</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/keys</code></div>
+          <p class="ep-desc" data-d="epKeysDel"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/keys \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/links</code></div>
+          <p class="ep-desc" data-d="epLinksPost"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/links \
+  -H "Authorization: Bearer mk_YOUR_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url":"https://example.com"}'</pre></article>
-</main><script type="module" src="/developers.js"></script></body></html>
+  -d '{"url":"https://example.com/long-page","alias":"my-link","expires_in":"7d"}'</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/links</code></div>
+          <p class="ep-desc" data-d="epLinksGet"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/links \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/links/:code</code></div>
+          <p class="ep-desc" data-d="epLinkOne"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/links/my-link \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/links/:code</code></div>
+          <p class="ep-desc" data-d="epLinkDel"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/links/my-link \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/webhooks</code></div>
+          <p class="ep-desc" data-d="epHooksPost"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/webhooks \
+  -H "Authorization: Bearer mk_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://your-site.example/webhook"}'</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/webhooks</code></div>
+          <p class="ep-desc" data-d="epHooksGet"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/webhooks \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+        <li class="ep-item">
+          <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/webhooks/:id</code></div>
+          <p class="ep-desc" data-d="epHooksDel"></p>
+          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/webhooks/1 \
+  -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dev-sec">
+      <h3 aria-level="2" data-d="sigH"></h3>
+      <p data-d="sigChallenge"></p>
+      <p data-d="sigVerify"></p>
+      <div class="code-box">
+        <button type="button" class="copy-code" data-d="copy"></button>
+        <pre><code>import { createHmac, timingSafeEqual } from "node:crypto";
+
+function verifySignature(rawBody, header, secret) {
+  const expected = "sha256=" + createHmac("sha256", secret).update(rawBody).digest("hex");
+  const a = Buffer.from(header ?? "");
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="dev-sec">
+      <h3 aria-level="2" data-d="limH"></h3>
+      <ul class="limits-list">
+        <li data-d="lim1"></li>
+        <li data-d="lim2"></li>
+        <li data-d="lim3"></li>
+        <li data-d="lim4"></li>
+      </ul>
+    </section>
+
+    <section class="dev-sec">
+      <h3 aria-level="2" data-d="errH"></h3>
+      <div class="tbl-wrap">
+        <table class="err-tbl">
+          <thead><tr><th data-d="errCode"></th><th data-d="errMean"></th></tr></thead>
+          <tbody>
+            <tr><td>400</td><td data-d="e400"></td></tr>
+            <tr><td>401</td><td data-d="e401"></td></tr>
+            <tr><td>404</td><td data-d="e404"></td></tr>
+            <tr><td>409</td><td data-d="e409"></td></tr>
+            <tr><td>413</td><td data-d="e413"></td></tr>
+            <tr><td>415</td><td data-d="e415"></td></tr>
+            <tr><td>422</td><td data-d="e422"></td></tr>
+            <tr><td>429</td><td data-d="e429"></td></tr>
+            <tr><td>503</td><td data-d="e503"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </section>
+</main>
+</div>
+<div class="dots"></div>
+<footer><div class="wrap"><div class="cols">
+<div><b data-i="prod"></b><a href="/#form" data-i="tabL"></a><a href="/#lookup" data-i="checkH"></a><a href="/#how" data-i="howH"></a></div>
+<div><b data-i="proj"></b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a><a href="/developers.html">Are you a developer?</a></div>
+<div><b data-i="legal"></b><a href="privacy.html" data-i="privacy"></a><a href="terms.html" data-i="terms"></a></div></div>
+<span class="brand" aria-hidden="true">Mendekin</span></div></footer>
+<script type="module" src="/developers.js"></script>
+</body>
+</html>

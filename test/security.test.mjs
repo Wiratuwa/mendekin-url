@@ -63,3 +63,14 @@ test("security headers on Worker and static responses; no inline script", async 
   assert.ok(readFileSync("public/_headers", "utf8").includes(csp));
   assert.ok(!/<script(?![^>]*src=)/.test(await res.text()));
 });
+test("public HTML has no inline script or style, and footer links to developers", () => {
+  for (const name of ["index.html", "privacy.html", "terms.html", "developers.html"]) {
+    const html = readFileSync(`public/${name}`, "utf8");
+    assert.ok(!/<script(?![^>]*src=)/.test(html), `inline script in ${name}`);
+    assert.ok(!/\sstyle\s*=/.test(html), `inline style in ${name}`);
+    assert.match(html, /<footer>[\s\S]*href="\/developers\.html"[\s\S]*<\/footer>/, `footer developer link missing in ${name}`);
+  }
+  const index = readFileSync("public/index.html", "utf8");
+  assert.ok(!index.includes("dev-cta"), "old dev-cta button should be removed");
+  assert.ok(!index.includes('id="refresh"'), "refresh button should be removed");
+});
