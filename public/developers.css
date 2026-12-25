@@ -109,7 +109,7 @@
 }
 
 /* Color-blocked bands placed after .dev-sec h3 so contrast always holds in light & dark mode */
-.dev-band-yellow{--head:var(--pri);--ink:#0A0A0A;--field:#fff;background:var(--acc);color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
+.dev-band-yellow{--head:var(--pri);--ink:#0A0A0A;--field:#fff;background-color:var(--acc);color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
 .dev-band-yellow .dev-sec h3{color:var(--pri)}
 .dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
 .dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}

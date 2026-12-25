@@ -193,6 +193,40 @@ function initMagnetic() {
   });
 }
 
+function initMascotCycle() {
+  if (reduce) return;
+  document.querySelectorAll("[data-mascot-cycle]").forEach((wrap) => {
+    const poses = [...wrap.querySelectorAll(".oss-pose")];
+    if (poses.length < 2) return;
+    let idx = Math.max(0, poses.findIndex((p) => p.classList.contains("is-active")));
+    let timer = 0;
+    const swap = () => {
+      if (document.hidden) return;
+      poses[idx].classList.remove("is-active");
+      idx = (idx + 1) % poses.length;
+      poses[idx].classList.add("is-active");
+    };
+    const start = () => {
+      if (!timer && !document.hidden) timer = setInterval(swap, 3200);
+    };
+    const stop = () => {
+      if (timer) { clearInterval(timer); timer = 0; }
+    };
+    if ("IntersectionObserver" in window) {
+      let visible = false;
+      const io = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) start(); else stop();
+      }, { threshold: 0.2 });
+      io.observe(wrap);
+      document.addEventListener("visibilitychange", () => (visible && !document.hidden ? start() : stop()));
+    } else {
+      start();
+      document.addEventListener("visibilitychange", () => (!document.hidden ? start() : stop()));
+    }
+  });
+}
+
 export function initMotion() {
   document.addEventListener("visibilitychange", () => {
     document.documentElement.classList.toggle("doc-hidden", document.hidden);
@@ -233,5 +267,6 @@ export function initMotion() {
   }
 
   initMagnetic();
+  initMascotCycle();
   setupStage();
 }
