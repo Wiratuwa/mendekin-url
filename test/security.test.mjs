@@ -76,7 +76,7 @@ test("public HTML has no inline script or style, and footer links to developers"
   assert.ok(!existsSync("public/vendor/anime.js"), "anime.js should be removed");
   assert.ok(existsSync("public/motion-kit.js"), "motion-kit.js should exist");
   assert.ok(existsSync("DESIGN.md"), "DESIGN.md should exist");
-  assert.ok(existsSync("public/grain.png"), "grain.png should exist");
+  assert.ok(!existsSync("public/grain.png"), "grain.png should be removed");
   assert.ok(existsSync("public/cursors/cursor.svg"), "cursor.svg should exist");
   assert.ok(existsSync("public/cursors/pointer.svg"), "pointer.svg should exist");
 });

@@ -15,7 +15,7 @@ Vintage enamel sign & postal ephemera identity for the open-source URL shortener
 | `--head` | `#23409A` | `#FFC94D` | Display & section heading ink |
 | `--bad` | `#9D2015` | `#FFB4A9` | Error stamp & destructive actions |
 
-Alternating vintage grainy wave-gradient grounds (`public/grain.png` film noise + organic `radial-gradient` / `linear-gradient` washes in Mendekin's blue/navy/mustard/periwinkle palette with warm amber undertones) replace flat solid fills and low-opacity dot grids.
+Clean solid vintage color blocks in Mendekin's enamel palette (sheet → blue marquee lights → yellow check clicks → sheet `#how` workbench → blue stickers → sheet `#trust` animated objects → deep navy dev preview → yellow open source → scalloped blue footer), with no grain or dot-grid textures on surfaces. Structural dots appear only in the `.dots` divider band and the hero mascot backdrop.
 
 ## Typography & Copy
 

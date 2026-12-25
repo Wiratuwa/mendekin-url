@@ -1,26 +1,17 @@
 /* Developer page styles: matches vintage sheet + blue enamel slab from form-vintage.css. */
 .dev-doc{max-width:56rem}
-.dev-intro{text-align:center;max-width:54ch;margin:0 auto 1.75rem;font-size:1.15rem}
+.dev-intro{text-align:center;max-width:54ch;margin:0 auto 1.75rem;font-size:1.15rem;font-weight:500}
 .quickstart{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem 1.5rem;list-style:none;margin:0 0 2.75rem;padding:1.25rem 0;border-block:2px dashed var(--head);counter-reset:qs}
 .quickstart li{counter-increment:qs;display:flex;gap:.75rem;align-items:flex-start}
 .quickstart li::before{content:counter(qs);flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--k);background:var(--acc);color:#000;font:400 1.2rem/1 LS,system-ui,sans-serif}
 .quickstart b{display:block;font-family:LS,system-ui,sans-serif;font-weight:400;font-size:1.3rem;line-height:1.2;color:var(--head)}
-.quickstart span{display:block;font-size:.95rem;margin-top:.2rem}
+.quickstart span{display:block;font-size:.95rem;font-weight:500;margin-top:.2rem}
 
 /* Interactive enamel panel */
 .dev-panel{margin:0 auto 2.5rem}
 .dev-panel .slab{max-width:100%;margin:2.25rem auto 0;padding:0 clamp(1.1rem,3.5vw,2.25rem) 1.75rem}
-.dev-inner{margin:0 auto;padding-block:2.25rem}
+.dev-inner{margin:0 auto;padding-block:clamp(2.5rem,5vw,3.75rem)}
 .dev-sec.no-top{border-top:0;padding-top:0}
-.dev-band-yellow{background-color:var(--acc);background-image:var(--bg-yellow);background-size:140px 140px,cover,cover,cover;color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
-.dev-band-yellow h3{color:var(--pri)}
-.dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
-.dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}
-.dev-band-deep{background-color:var(--deep);background-image:var(--bg-deep);background-size:140px 140px,cover,cover,cover,cover;color:#E3E8F4}
-.dev-band-deep h3{color:var(--acc)}
-.dev-band-deep .dev-sec{border-top-color:var(--acc)}
-.dev-band-deep .tbl-wrap{background:#091233;color:#E3E8F4}
-.dev-band-deep .err-tbl th,.dev-band-deep .err-tbl td{border-bottom-color:#fff3}
 .dev-panel .panel-body{position:relative;z-index:1}
 .dev-panel .slab label{margin-top:.75rem}
 .dev-panel .slab .hint{color:var(--light);font-size:.95rem;margin:0 0 1rem}
@@ -116,3 +107,14 @@
   .code-box pre{padding-top:3.6rem;padding-right:1rem}
   .dev-panel .slab{padding-inline:1rem}
 }
+
+/* Color-blocked bands placed after .dev-sec h3 so contrast always holds in light & dark mode */
+.dev-band-yellow{--head:var(--pri);--ink:#0A0A0A;--field:#fff;background:var(--acc);color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
+.dev-band-yellow .dev-sec h3{color:var(--pri)}
+.dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
+.dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}
+.dev-band-deep{--head:var(--acc);--ink:#E3E8F4;--field:#091233;background:var(--deep);color:#E3E8F4}
+.dev-band-deep .dev-sec{border-top-color:var(--acc)}
+.dev-band-deep .dev-sec h3{color:var(--acc)}
+.dev-band-deep .tbl-wrap{background:#091233;color:#E3E8F4}
+.dev-band-deep .err-tbl th,.dev-band-deep .err-tbl td{border-bottom-color:#fff3}

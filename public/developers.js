@@ -208,7 +208,6 @@ const setMsg = (slot, el, keyOrText, isRaw = false) => {
 
 function syncKeyUI() {
   const hasKey = Boolean(keyInput.value.trim());
-  $("#key-empty").hidden = hasKey;
   keyCopy.hidden = !hasKey;
   revokeBtn.hidden = !hasKey;
   $("#hooks-need-key").hidden = hasKey;
