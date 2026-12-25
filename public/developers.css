@@ -113,7 +113,7 @@
 .dev-band-yellow .dev-sec h3{color:var(--pri)}
 .dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
 .dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}
-.dev-band-deep{--head:var(--acc);--ink:#E3E8F4;--field:#091233;background:var(--deep);color:#E3E8F4}
+.dev-band-deep{--head:var(--acc);--ink:#E3E8F4;--field:#091233;background-color:var(--deep);color:#E3E8F4}
 .dev-band-deep .dev-sec{border-top-color:var(--acc)}
 .dev-band-deep .dev-sec h3{color:var(--acc)}
 .dev-band-deep .tbl-wrap{background:#091233;color:#E3E8F4}

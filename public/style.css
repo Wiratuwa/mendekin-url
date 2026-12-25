@@ -404,3 +404,68 @@ html.m-live [data-enter="settle"].is-entered{opacity:1;transform:none;transition
 /* decorative objects stay clear of content on 1280px doc pages */
 @media(max-width:1319px){.docs .obj{display:none}}
 @media(min-width:1320px){.docs .obj{width:clamp(74px,7vw,108px);left:1.5%}.docs .obj.r{left:auto;right:1.5%}}
+
+/* =====================================================================
+   Reusable Visual Enhancement Utilities (selective, low-weight, CSP-safe)
+   1. Gradient Mesh  2. Ambient Glow  3. Magnetic  4. Halftone
+   5. Floating Sparkles  6. Hand-drawn Doodles
+   ===================================================================== */
+
+/* 1. Gradient Mesh */
+.fx-mesh-hero{background:radial-gradient(ellipse 62% 54% at 86% 16%,rgba(255,201,77,.24),#0000 68%),radial-gradient(ellipse 56% 52% at 10% 82%,rgba(35,64,154,.12),#0000 68%),var(--sheet)}
+:root[data-theme=dark] .fx-mesh-hero{background:radial-gradient(ellipse 58% 54% at 84% 18%,rgba(255,201,77,.14),#0000 65%),radial-gradient(ellipse 64% 58% at 16% 24%,rgba(56,98,218,.34),#0000 70%),var(--sheet)}
+.fx-mesh-deep{background:radial-gradient(ellipse 60% 62% at 84% 20%,rgba(255,201,77,.14),#0000 66%),radial-gradient(ellipse 64% 64% at 14% 82%,rgba(44,82,196,.46),#0000 70%),var(--deep)}
+
+/* 2. Ambient Glow */
+.fx-glow-wrap{position:relative}
+.fx-glow-wrap::before{content:"";position:absolute;inset:-28px -16px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 64% 52% at 50% 52%,rgba(255,201,77,.22),rgba(35,64,154,.08) 56%,#0000 74%)}
+.fx-glow-wrap>*{position:relative;z-index:1}
+.fx-glow-card{box-shadow:8px 8px 0 var(--acc),8px 8px 0 3px var(--k),0 18px 42px -14px rgba(255,201,77,.28)}
+.fx-glow-btn{transition:filter .24s var(--m-out),transform .24s var(--m-out)}
+.fx-glow-btn:hover,.fx-glow-btn:focus-visible{filter:drop-shadow(0 0 12px rgba(255,201,77,.38))}
+
+/* 3. Magnetic Interaction (desktop fine pointer only via JS) */
+.btn[data-magnetic]{position:relative;isolation:isolate}
+.btn[data-magnetic]::before{z-index:-2}
+.btn[data-magnetic]::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:var(--pri);pointer-events:none}
+.slab .btn[data-magnetic]::after,.dev-band-btn[data-magnetic]::after{background:var(--acc)}
+.btn.ghost[data-magnetic]::after{background:#fff}
+.btn.start[data-magnetic]::after{background:var(--pri)}
+[data-magnetic].mag-settle{transition:transform .42s cubic-bezier(.22,1.35,.36,1)}
+@media(prefers-reduced-motion:reduce){[data-magnetic]{transform:none!important;transition:none!important}}
+
+/* 4. Halftone Patterns (corner-masked, behind content) */
+.fx-halftone{position:relative;overflow:hidden}
+.fx-halftone::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle,var(--ht-c,rgba(255,201,77,.22)) 1.8px,#0000 2px) 0 0/12px 12px;-webkit-mask-image:radial-gradient(ellipse 42% 48% at 4% 8%,#000,#0000 74%),radial-gradient(ellipse 40% 48% at 96% 92%,#000,#0000 74%);mask-image:radial-gradient(ellipse 42% 48% at 4% 8%,#000,#0000 74%),radial-gradient(ellipse 40% 48% at 96% 92%,#000,#0000 74%)}
+.fx-halftone>*{position:relative;z-index:1}
+.fx-halftone.stage-view{overflow:hidden}
+.fx-halftone.stage-view>.ex-badge{position:absolute;z-index:3}
+.fx-halftone-dark{--ht-c:rgba(35,64,154,.17)}
+footer{position:relative;overflow:hidden}
+.fx-ht-layer{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(255,201,77,.16) 1.7px,#0000 2px) 0 0/13px 13px;-webkit-mask-image:radial-gradient(ellipse 38% 55% at 96% 88%,#000,#0000 72%),radial-gradient(ellipse 30% 45% at 4% 30%,#000,#0000 72%);mask-image:radial-gradient(ellipse 38% 55% at 96% 88%,#000,#0000 72%),radial-gradient(ellipse 30% 45% at 4% 30%,#000,#0000 72%)}
+footer>.wrap{position:relative;z-index:1}
+
+/* 5. Floating Sparkles (sparse, non-interactive, paused off-screen) */
+.hero{position:relative}
+.fx-sparkles{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.fx-sp{position:absolute;pointer-events:none;animation:sp-float 6.8s ease-in-out infinite}
+.fx-sp.s1{top:14%;right:6%;width:22px;height:22px}
+.fx-sp.s2{bottom:18%;right:26%;width:16px;height:16px;animation-duration:8.2s;animation-delay:-2.4s}
+.fx-sp.s3{top:26%;left:4%;width:18px;height:18px;animation-duration:7.4s;animation-delay:-4.1s}
+.fx-sp.o1{top:16%;left:4%;width:22px;height:22px}
+.fx-sp.o2{bottom:16%;right:24%;width:18px;height:18px;animation-duration:8s;animation-delay:-3s}
+@keyframes sp-float{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-8px) rotate(12deg) scale(1.06)}}
+.fx-sparkles.is-paused .fx-sp,.doc-hidden .fx-sp{animation-play-state:paused!important}
+@media(max-width:599px){.fx-sparkles.hide-sm{display:none}}
+
+/* 6. Hand-drawn Doodles (editorial annotations) */
+.doodle{pointer-events:none;user-select:none;display:block}
+.doodle-underline{width:clamp(130px,20vw,210px);height:auto;margin:.35rem 0 0}
+.doodle-underline.centered{margin-inline:auto}
+.doodle-pointer{position:absolute;right:max(4%,calc(50% - 470px));top:2.2rem;width:78px;height:auto;pointer-events:none}
+.doodle-burst-row{display:flex;align-items:center;gap:.85rem;justify-content:center;margin-top:1.15rem}
+@media(min-width:960px){.doodle-burst-row{justify-content:flex-start}.doodle-burst-row .feat-obj{margin:0}}
+.doodle-burst{width:42px;height:42px;flex:none}
+.footer-brand-row{display:flex;align-items:center;justify-content:center;gap:.75rem}
+.footer-doodle{width:38px;height:38px;flex:none;rotate:-8deg}
+@media(max-width:1023px){.doodle-pointer{display:none}}

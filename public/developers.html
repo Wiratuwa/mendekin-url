@@ -22,6 +22,7 @@
   <img class="obj r" src="/objects/scissors.svg" width="120" height="120" alt="">
   <section class="doc dev-doc">
     <h1 class="script"><span data-d="h1">Developers</span></h1>
+    <svg class="doodle doodle-underline centered" viewBox="0 0 210 18" fill="none" aria-hidden="true"><path d="M4 11c38-6 84-6 128-2 26 2 52 2 74-3" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/></svg>
     <p class="dev-intro" data-d="intro"></p>
 
     <ol class="quickstart" aria-label="Quickstart">
@@ -30,7 +31,7 @@
       <li><div><b data-d="qs3t"></b><span data-d="qs3d"></span></div></li>
     </ol>
 
-    <div class="form-wrap dev-panel">
+    <div class="form-wrap dev-panel fx-glow-wrap">
       <div class="slab">
         <div class="panel-body">
           <div class="tabs">
@@ -55,7 +56,7 @@
               <p data-d="keyOnce"></p>
             </div>
             <div class="key-actions">
-              <button class="btn" id="make" type="button" data-d="makeBtn"></button>
+              <button class="btn fx-glow-btn" id="make" type="button" data-magnetic data-d="makeBtn"></button>
               <button class="btn danger" id="revoke" type="button" hidden data-d="revokeBtn"></button>
             </div>
             <p class="panel-msg" id="key-msg" role="status" aria-live="polite"></p>
@@ -66,14 +67,14 @@
           <div id="panel-hooks" hidden>
             <div class="hook-need" id="hooks-need-key">
               <p data-d="hooksNeedKey"></p>
-              <button class="btn" id="go-key" type="button" data-d="goKeyTab"></button>
+              <button class="btn fx-glow-btn" id="go-key" type="button" data-magnetic data-d="goKeyTab"></button>
             </div>
             <div id="hooks-body" hidden>
               <form id="hook-form" novalidate>
                 <label for="hook" data-d="hookUrlL"></label>
                 <div class="row">
                   <div class="grow"><input id="hook" type="url" placeholder="https://example.com/hook" autocomplete="off"></div>
-                  <button class="btn" id="hook-add" type="submit" data-d="hookAddBtn"></button>
+                  <button class="btn fx-glow-btn" id="hook-add" type="submit" data-magnetic data-d="hookAddBtn"></button>
                 </div>
               </form>
               <div class="once-box" id="hook-secret-box" hidden>
@@ -170,7 +171,7 @@
 </main>
 </div>
 
-<section class="dev-band-yellow">
+<section class="dev-band-yellow fx-halftone fx-halftone-dark">
   <div class="wrap dev-doc dev-inner">
     <section class="dev-sec no-top">
       <h3 aria-level="2" data-d="sigH"></h3>
@@ -191,7 +192,7 @@ function verifySignature(rawBody, header, secret) {
   </div>
 </section>
 
-<section class="dev-band-deep">
+<section class="dev-band-deep fx-mesh-deep">
   <div class="wrap dev-doc dev-inner">
     <section class="dev-sec no-top">
       <h3 aria-level="2" data-d="limH"></h3>

@@ -49,6 +49,18 @@ Copy stays concise and to-the-point across all 6 languages (no filler subtexts).
 - Every ambient loop pauses off-screen and in background tabs.
 - `prefers-reduced-motion: reduce`, no-JS, and print always show the final settled layout immediately.
 
+## Visual Enhancements (Selective `.fx-*` Utilities)
+
+Applied selectively to keep hierarchy clean (never stacked everywhere):
+1. **Gradient Mesh (`.fx-mesh-hero`, `.fx-mesh-deep`):** soft organic elliptical washes on Hero sheet, `#dev-preview`, and `.dev-band-deep`.
+2. **Ambient Glow (`.fx-glow-wrap`, `.fx-glow-card`, `.fx-glow-btn`):** warm, low-intensity yellow halos around main `.slab` / `.dev-panel`, `.stage-view`, `#dev-curl` box, and primary CTAs.
+3. **Magnetic Interaction (`[data-magnetic]`):** subtle cursor-pull (max `6px × 5px`, spring settle) on desktop fine pointers only; disabled on touch and `prefers-reduced-motion`.
+4. **Halftone Patterns (`.fx-halftone`, `.fx-halftone-dark`, `.fx-ht-layer`):** corner-masked vintage print dots on `.stage-view`, `#features`, `.dev-band-yellow`, and `footer`.
+5. **Floating Sparkles (`.fx-sparkles`, `.fx-sp`):** sparse slow-floating brand-color stars in Hero and `#opensource`, paused off-screen and when tab is hidden.
+6. **Hand-drawn Doodles (`.doodle-*`):** editorial squiggle underlines, pointer arrow on `#lookup`, small burst near `stamp.svg`, and minimal footer marks.
+
+All decorative layers are `pointer-events: none` and `aria-hidden="true"`.
+
 ## Hard Rules
 
 - Strict CSP (`default-src 'self'; script-src 'self'`): zero inline `<script>` or `style="..."` attributes in HTML or Worker-rendered pages.
