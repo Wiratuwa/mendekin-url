@@ -1,5 +1,6 @@
 import { busy } from "./busy.js";
 import { apply } from "./i18n.js";
+import { initMotion, slideTabPill } from "./motion-kit.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -502,3 +503,5 @@ document.querySelectorAll(".code-box .copy-code").forEach((btn) => {
 });
 
 syncKeyUI();
+slideTabPill(document.querySelector(".tabs"));
+initMotion();

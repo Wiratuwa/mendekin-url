@@ -10,6 +10,17 @@
 /* Interactive enamel panel */
 .dev-panel{margin:0 auto 2.5rem}
 .dev-panel .slab{max-width:100%;margin:2.25rem auto 0;padding:0 clamp(1.1rem,3.5vw,2.25rem) 1.75rem}
+.dev-inner{margin:0 auto;padding-block:2.25rem}
+.dev-sec.no-top{border-top:0;padding-top:0}
+.dev-band-yellow{background:var(--acc);color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
+.dev-band-yellow h3{color:var(--pri)}
+.dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
+.dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}
+.dev-band-deep{background:var(--deep);color:#E3E8F4}
+.dev-band-deep h3{color:var(--acc)}
+.dev-band-deep .dev-sec{border-top-color:var(--acc)}
+.dev-band-deep .tbl-wrap{background:#091233;color:#E3E8F4}
+.dev-band-deep .err-tbl th,.dev-band-deep .err-tbl td{border-bottom-color:#fff3}
 .dev-panel .panel-body{position:relative;z-index:1}
 .dev-panel .slab label{margin-top:.75rem}
 .dev-panel .slab .hint{color:var(--light);font-size:.95rem;margin:0 0 1rem}

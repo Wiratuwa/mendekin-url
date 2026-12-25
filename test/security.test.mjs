@@ -1,7 +1,7 @@
 // Runs the real Worker and Neon driver; only the network call to the database is faked.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import worker from "../src/worker.mjs";
 
 const env = { DATABASE_URL: "postgres://u:p@db.example.test/x" };
@@ -73,4 +73,13 @@ test("public HTML has no inline script or style, and footer links to developers"
   const index = readFileSync("public/index.html", "utf8");
   assert.ok(!index.includes("dev-cta"), "old dev-cta button should be removed");
   assert.ok(!index.includes('id="refresh"'), "refresh button should be removed");
+  assert.ok(!existsSync("public/vendor/anime.js"), "anime.js should be removed");
+  assert.ok(existsSync("public/motion-kit.js"), "motion-kit.js should exist");
+  assert.ok(existsSync("DESIGN.md"), "DESIGN.md should exist");
+});
+test("worker-rendered 404 page has no inline script or style", async () => {
+  const html = await (await call("/nope/nope")).text();
+  assert.ok(!/<script(?![^>]*src=)/.test(html));
+  assert.ok(!/\sstyle\s*=/.test(html));
+  assert.ok(html.includes("mascot-stamp.webp"));
 });

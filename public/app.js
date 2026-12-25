@@ -1,11 +1,10 @@
 import { animate } from "./vendor/motion.js";
-import { animate as anime } from "./vendor/anime.js";
+import { countTo as animateCount, flyEnvelope, initMotion, reduce, slideTabPill } from "./motion-kit.js";
 
 import { t, apply, lang, names, dict } from "./i18n.js";
 import { busy } from "./busy.js";
 
 const $ = (s) => document.querySelector(s);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ease = [0.22, 1, 0.36, 1];
 let current = null;
 let shown = 0;
@@ -40,24 +39,17 @@ async function api(path, opts) {
   return data;
 }
 
-// Click count ticks up with Anime.js. Screen readers get the final number once.
+// Click count ticks up smoothly via rAF (no anime.js). Screen readers get the final number once.
 function countTo(n) {
   const el = $("#count");
   const done = () => {
-    el.textContent = num(n);
     $("#unit").textContent = unit(n);
     $("#status").textContent = `${t("found")}: ${num(n)} ${unit(n)}`;
   };
-  if (reduce || n === shown) { shown = n; return done(); }
-  const state = { v: shown };
+  const from = shown;
   shown = n;
-  anime(state, {
-    v: n,
-    duration: 700,
-    ease: "outExpo",
-    onUpdate: () => { el.textContent = num(Math.round(state.v)); },
-    onComplete: done,
-  });
+  $("#unit").textContent = unit(n);
+  animateCount(el, from, n, { duration: 700, format: num, onDone: done });
 }
 
 let mode = "link", svg = "";
@@ -97,7 +89,7 @@ document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("
   $(".grow").hidden = many;
   document.querySelectorAll("[data-single]").forEach((el) => (el.hidden = many));
   drawQr();
-  if (current && mode === "qr" && !reduce) animate($("#qr"), { opacity: [0, 1], transform: ["scale(0.96)", "scale(1)"] }, { duration: 0.45, ease });
+  if (current && mode === "qr" && !reduce) animate($("#qr-img"), { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.4, ease });
 }));
 
 new IntersectionObserver(([e]) => { $("#start").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#form"));
@@ -224,7 +216,10 @@ $("#form").addEventListener("submit", async (e) => {
       const out = [];
       for (const url of lines) out.push(await create({ url }).then((d) => d.short_url, (err) => `${url} : ${t(errKey(err))}`));
       $("#bulk").value = out.join("\n");
-    } else show(await create({ url: $("#url").value, alias: $("#alias").value, password: $("#password").value }));
+    } else {
+      show(await create({ url: $("#url").value, alias: $("#alias").value, password: $("#password").value }));
+      flyEnvelope(btn, $("#result"));
+    }
   } catch (err) {
     say("#error", errKey(err));
   } finally {
@@ -324,11 +319,36 @@ async function loadStars() {
     if (el.textContent && el.textContent !== next && !reduce) animate(wrap, { transform: ["scale(1.2)", "scale(1)"] }, { duration: 0.25, ease });
     el.textContent = next;
     wrap.hidden = false;
+    const ossEl = $("#oss-stars"), ossWrap = $("#oss-star-wrap");
+    if (ossEl && ossWrap) {
+      ossEl.dataset.target = String(stars);
+      ossEl.textContent = next;
+      ossWrap.hidden = false;
+    }
   } catch {}
 }
 loadStars();
 setInterval(loadStars, 60000);
 document.addEventListener("visibilitychange", loadStars);
+
+// Developer preview curl copy button
+let devCopyTimer;
+$("#dev-copy")?.addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  const code = $("#dev-curl")?.textContent ?? "";
+  const ok = await navigator.clipboard.writeText(code).then(() => true, () => false);
+  if (!ok) return;
+  clearTimeout(devCopyTimer);
+  say("#dev-copy-label", "copied");
+  btn.dataset.done = "true";
+  devCopyTimer = setTimeout(() => {
+    delete btn.dataset.done;
+    say("#dev-copy-label", "copyCode");
+  }, 1600);
+});
+
+slideTabPill($(".tabs"));
+initMotion();
 
 $("#report").addEventListener("click", async (e) => {
   const btn = e.currentTarget;

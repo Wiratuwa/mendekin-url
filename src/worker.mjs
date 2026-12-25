@@ -68,10 +68,10 @@ function page(method, status, body, script) {
 }
 
 const notFound = (method = "GET", key = "eNotFound", status = 404) =>
-  page(method, status, `<h1 data-i="${key}">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a>`, "/404.js");
+  page(method, status, `<img class="nf-mascot" src="/mascot-stamp.webp" width="180" height="180" alt=""><span class="nf-stamp" aria-hidden="true">${status}</span><h1 data-i="${key}">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a>`, "/404.js");
 
 const unlockPage = (method) =>
-  page(method, 200, `<h1 data-i="unlockH"></h1><form id="unlock"><label for="pw" data-i="passL"></label><input id="pw" type="password" maxlength="64" required><p class="error" id="error" role="alert"></p><button class="btn" data-i="unlockB"></button></form>`, "/unlock.js");
+  page(method, 200, `<img class="nf-mascot" src="/mascot-stamp.webp" width="180" height="180" alt=""><span class="nf-stamp" data-i="stLocked" aria-hidden="true">KUNCI</span><h1 data-i="unlockH"></h1><form id="unlock"><label for="pw" data-i="passL"></label><input id="pw" type="password" maxlength="64" required><p class="error" id="error" role="alert"></p><button class="btn" data-i="unlockB"></button></form>`, "/unlock.js");
 
 const previewCard = (origin) =>
   new Response(`<!doctype html><meta charset="utf-8"><title>Link pendek Mendekin</title><meta property="og:title" content="Link pendek Mendekin"><meta property="og:image" content="${origin}/apple-touch-icon.png">`, {

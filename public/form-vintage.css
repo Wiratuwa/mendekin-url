@@ -41,6 +41,9 @@
 .slab .btn.danger{background:#fff;color:#9D2015;border-color:#9D2015}
 .slab .btn.danger:hover{background:#fff4f2}
 .slab .btn.danger[data-armed=true]{background:#9D2015;color:#fff}
+/* postcard result styling */
+.slab #result.postcard{position:relative;border-top:3px dashed var(--acc);padding-top:1.35rem}
+.slab #result.postcard::before{content:"";position:absolute;left:0;right:0;top:-9px;height:6px;background:radial-gradient(circle,var(--pri) 2.5px,#0000 3px) 0 0/12px 6px repeat-x;pointer-events:none}
 .slab label.check{display:flex;align-items:center;gap:.6rem;min-height:44px;font:700 1rem HG,system-ui,sans-serif}
 .slab .check input{width:24px;min-height:24px;height:24px;flex:none;box-shadow:none}
 @media(max-width:420px){.slab .tabs button{padding:0 .7rem;font-size:1.15rem}}
