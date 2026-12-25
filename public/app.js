@@ -1,5 +1,5 @@
 import { animate } from "./vendor/motion.js";
-import { countTo as animateCount, flyEnvelope, initMotion, reduce, slideTabPill } from "./motion-kit.js";
+import { countTo as animateCount, flyEnvelope, initMotion, pulse, reduce, slideTabPill } from "./motion-kit.js";
 
 import { t, apply, lang, names, dict } from "./i18n.js";
 import { busy } from "./busy.js";
@@ -157,6 +157,7 @@ $("#copy").addEventListener("click", async () => {
   $("#copy-note").hidden = true;
   say("#copy-label", "copied");
   swapIcon(true);
+  pulse($("#copy"));
   copyTimer = setTimeout(resetCopy, 1800);
 });
 
@@ -256,6 +257,23 @@ const toggle = (open) => {
   langBtn.setAttribute("aria-expanded", String(open));
   if (open) { if (!reduce) animate(menu, { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.2, ease }); menu.querySelector("[aria-checked=true]").focus(); }
 };
+// Fit the caveman statement banner strictly onto one single line in every language and viewport.
+function fitBang() {
+  const b = $(".marquee-lights .bang");
+  const box = $(".marquee-lights");
+  if (!b || !box) return;
+  const probe = document.createElement("span");
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-family:LS,'Noto Sans JP',system-ui,sans-serif;font-size:100px;text-transform:uppercase;letter-spacing:.01em";
+  probe.textContent = b.textContent;
+  box.append(probe);
+  const w = probe.offsetWidth;
+  probe.remove();
+  if (!w) return;
+  const avail = Math.max(200, b.clientWidth - 16);
+  const size = Math.max(15, Math.min(88, (avail * 94) / w));
+  b.style.fontSize = `${size}px`;
+}
+
 // Two headline lines, same size in every language: fit the longest one, capped by screen height.
 function fit() {
   const h = $("h1");
@@ -271,6 +289,7 @@ function fit() {
   // Japanese glyphs are full-width and look larger, so they get a slightly smaller size.
   if (document.documentElement.lang === "ja") size = Math.min(size * 0.85, (98 * h.clientWidth) / japanese);
   h.style.fontSize = `${size}px`;
+  fitBang();
 }
 addEventListener("resize", fit);
 document.fonts.ready.then(fit);
@@ -331,8 +350,16 @@ loadStars();
 setInterval(loadStars, 60000);
 document.addEventListener("visibilitychange", loadStars);
 
-// Developer preview curl copy button
+// Developer preview curl copy button (crossfade icon with blur + pulse to confirm)
 let devCopyTimer;
+function swapDevIcon(done) {
+  const on = $(done ? "#dev-i-check" : "#dev-i-copy");
+  const off = $(done ? "#dev-i-copy" : "#dev-i-check");
+  if (!on || !off) return;
+  if (reduce) { on.style.opacity = 1; on.style.filter = "none"; on.style.transform = "none"; off.style.opacity = 0; return; }
+  animate(off, { opacity: 0, transform: "scale(0.6)", filter: "blur(3px)" }, { duration: 0.18 });
+  animate(on, { opacity: 1, transform: "scale(1)", filter: "blur(0px)" }, { duration: 0.18 });
+}
 $("#dev-copy")?.addEventListener("click", async (e) => {
   const btn = e.currentTarget;
   const code = $("#dev-curl")?.textContent ?? "";
@@ -340,9 +367,12 @@ $("#dev-copy")?.addEventListener("click", async (e) => {
   if (!ok) return;
   clearTimeout(devCopyTimer);
   say("#dev-copy-label", "copied");
+  swapDevIcon(true);
+  pulse(btn);
   btn.dataset.done = "true";
   devCopyTimer = setTimeout(() => {
     delete btn.dataset.done;
+    swapDevIcon(false);
     say("#dev-copy-label", "copyCode");
   }, 1600);
 });
@@ -369,6 +399,7 @@ $("#report").addEventListener("click", async (e) => {
     if (res.ok) {
       say("#report-label", "repDone");
       $("#status").textContent = t("repDone");
+      pulse(btn);
       return;
     }
     const key = res.status === 429 ? "eRate" : "eGen";

@@ -49,7 +49,7 @@
 <div class="tick" aria-hidden="true"><div><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span></div></div>
 
 <section class="stats">
-  <h2 data-reveal="heading"><span data-i="checkH"></span></h2>
+  <h2><span data-i="checkH"></span></h2>
   <form id="lookup" novalidate><div class="row"><div class="grow"><label for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn" id="check" type="submit" data-i="check"></button></div>
     <p id="empty" data-i="empty"></p><p class="error" id="lookup-error" role="alert"></p></form>
   <img class="obj l obj-float d2" src="/objects/cassette.svg" width="120" height="120" alt=""><img class="obj r obj-float d3" src="/objects/hourglass.svg" width="120" height="120" alt="">
@@ -58,11 +58,11 @@
 <div class="dots"></div>
 
 <section class="sheet how-stage" id="how">
-  <h2 data-reveal="heading"><span data-i="howH"></span></h2>
+  <h2><span data-i="howH"></span></h2>
   <div class="stage-track" data-stage-track>
     <div class="stage-sticky">
       <div class="stage-steps">
-        <button type="button" class="stage-step" data-beat-btn="1">
+        <button type="button" class="stage-step" data-beat-btn="1" aria-current="step">
           <span class="step-num" aria-hidden="true">1</span>
           <span><strong data-i="how1T"></strong><small data-i="how1"></small></span>
           <span class="step-mini" aria-hidden="true">
@@ -103,7 +103,7 @@
           <img class="beat-mascot deliver" src="/mascot-deliver.webp" width="220" height="220" alt="" loading="lazy">
           <div class="sample-postcard">
             <b>mendekin.my.id/acara-saya</b>
-            <span class="stage-count-wrap"><span class="stage-count">12</span> <span data-i="clicks"></span></span>
+            <span class="stage-count-wrap"><span class="stage-count" id="stage-count">12</span> <span data-i="clicks"></span></span>
           </div>
           <p class="beat-cap" data-i="stage3Sub"></p>
         </div>
@@ -113,9 +113,8 @@
 </section>
 
 <section class="features-band" id="features">
-  <div class="wrap">
-    <h2 data-reveal="heading"><span data-i="featH"></span></h2>
-    <ul class="sticker-sheet" data-reveal="stagger">
+  <div class="wrap feat-grid">
+    <ul class="sticker-sheet">
       <li class="stk st-burst"><strong data-i="featQrT"></strong><span data-i="featQrD"></span></li>
       <li class="stk st-pill"><strong data-i="featBulkT"></strong><span data-i="featBulkD"></span></li>
       <li class="stk st-ticket"><strong data-i="featPassT"></strong><span data-i="featPassD"></span></li>
@@ -123,33 +122,50 @@
       <li class="stk st-ticket alt"><strong data-i="featHideT"></strong><span data-i="featHideD"></span></li>
       <li class="stk st-burst alt"><strong data-i="featRepT"></strong><span data-i="featRepD"></span></li>
     </ul>
+    <div class="feat-aside">
+      <h2><span data-i="featH"></span></h2>
+      <p class="feat-sub" data-i="featSub"></p>
+      <img class="feat-obj obj-float" src="/objects/stamp.svg" width="110" height="110" alt="" loading="lazy">
+    </div>
   </div>
 </section>
 
 <div class="dots"></div>
 
 <section class="sheet trust-sec" id="trust">
-  <div class="wrap trust-wrap">
-    <h2 data-reveal="heading"><span data-i="trustH"></span></h2>
-    <ul class="dash-list" data-reveal="stagger">
+  <div class="wrap trust-grid">
+    <div class="trust-aside">
+      <h2><span data-i="trustH"></span></h2>
+      <p class="trust-sub" data-i="trustSub"></p>
+      <img class="trust-obj obj-float d2" src="/objects/postbox.svg" width="104" height="104" alt="" loading="lazy">
+      <div class="trust-links">
+        <a class="chip trust-chip" href="privacy.html" data-i="privacy"></a>
+        <a class="chip trust-chip" href="terms.html" data-i="terms"></a>
+      </div>
+    </div>
+    <ul class="dash-list m-rows">
       <li><strong data-i="trust1T"></strong><p data-i="trust1D"></p></li>
       <li><strong data-i="trust2T"></strong><p data-i="trust2D"></p></li>
       <li><strong data-i="trust3T"></strong><p data-i="trust3D"></p></li>
       <li><strong data-i="trust4T"></strong><p data-i="trust4D"></p></li>
     </ul>
-    <div class="trust-links">
-      <a class="chip trust-chip" href="privacy.html" data-i="privacy"></a>
-      <a class="chip trust-chip" href="terms.html" data-i="terms"></a>
-    </div>
   </div>
 </section>
 
 <section class="dev-band" id="dev-preview">
-  <div class="wrap dev-band-wrap">
-    <h2 data-reveal="heading"><span data-i="devSecH"></span></h2>
-    <p class="dev-band-lead" data-i="devSecP"></p>
+  <div class="wrap dev-grid">
+    <div class="dev-aside">
+      <h2><span data-i="devSecH"></span></h2>
+      <p class="dev-band-lead" data-i="devSecP"></p>
+      <p class="dev-band-note" data-i="devSecHook"></p>
+      <a class="btn dev-band-btn" href="/developers.html" data-i="devSecBtn"></a>
+    </div>
     <div class="code-box dev-preview-box">
       <button type="button" class="copy-code" id="dev-copy">
+        <span class="ico copy-ico-sm" aria-hidden="true">
+          <svg id="dev-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 9h11v11H9zM5 15V4h10"/></svg>
+          <svg id="dev-i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </span>
         <span class="copy-stack">
           <span class="copy-ghost" aria-hidden="true" data-i="copyCode"></span>
           <span class="copy-ghost" aria-hidden="true" data-i="copied"></span>
@@ -161,15 +177,13 @@
   -H "Content-Type: application/json" \
   -d '{"url":"https://example.com/long-page","alias":"my-link"}'</code></pre>
     </div>
-    <p class="dev-band-note" data-i="devSecHook"></p>
-    <a class="btn dev-band-btn" href="/developers.html" data-i="devSecBtn"></a>
   </div>
 </section>
 
 <section class="oss-band" id="opensource">
   <div class="wrap oss-grid">
     <div>
-      <h2 data-reveal="heading"><span data-i="ossH"></span></h2>
+      <h2><span data-i="ossH"></span></h2>
       <p class="oss-lead" data-i="ossP"></p>
       <p class="oss-stars" id="oss-star-wrap" hidden><span class="icon star"></span><span class="oss-stars-num" id="oss-stars" data-reveal="count-once">0</span> <span data-i="stars"></span></p>
       <div class="oss-actions">

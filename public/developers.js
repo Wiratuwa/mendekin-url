@@ -1,6 +1,6 @@
 import { busy } from "./busy.js";
 import { apply } from "./i18n.js";
-import { initMotion, slideTabPill } from "./motion-kit.js";
+import { initMotion, pulse, slideTabPill } from "./motion-kit.js";
 
 const $ = (s) => document.querySelector(s);
 
@@ -280,7 +280,8 @@ async function copyText(text, labelEl, fallbackEl, btnEl) {
     return;
   }
   labelEl.textContent = d("copied");
-  if (btnEl) btnEl.dataset.done = "true";
+  if (btnEl) { btnEl.dataset.done = "true"; pulse(btnEl); }
+  else pulse(labelEl.closest("button"));
   setTimeout(() => {
     labelEl.textContent = d("copy");
     if (btnEl) delete btnEl.dataset.done;

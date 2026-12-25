@@ -15,7 +15,7 @@ Vintage enamel sign & postal ephemera identity for the open-source URL shortener
 | `--head` | `#23409A` | `#FFC94D` | Display & section heading ink |
 | `--bad` | `#9D2015` | `#FFB4A9` | Error stamp & destructive actions |
 
-Alternating grounds keep vertical pacing clear: sheet → marquee lights (blue) → check clicks (yellow) → held stage (sheet) → stickers (blue) → trust list (sheet) → developer preview (deep navy) → open source (yellow) → scalloped footer (blue).
+Alternating vintage dot-textured grounds keep vertical pacing dense and lively (no plain flat voids): sheet (`radial-gradient` fine dots) → single-line caveman marquee lights (deep navy + gold dots) → check clicks (yellow + blue dots) → compact interactive `#how` workbench (sheet, no scroll trap) → 2-col stickers & aside (blue + gold dots) → 2-col safe/private `.dash-list.m-rows` (sheet) → 2-col developer preview (deep navy + gold dots) → open source (yellow + blue dots) → scalloped footer (blue).
 
 ## Typography
 
@@ -40,8 +40,9 @@ Numbers in counters use `font-variant-numeric: tabular-nums`.
 
 - Engine: CSS + `public/vendor/motion.js` (Motion mini / WAAPI) + `public/motion-kit.js`.
 - Easing: `--m-out: cubic-bezier(.16, 1, .3, 1)` for entrances/reveals; `--e: cubic-bezier(.4, 0, .2, 1)` for controls.
-- Properties: `transform`, `opacity`, `clip-path` only. No bounce/overshoot on entrances.
-- One big authored moment: **"Perjalanan sebuah link"** held sticky stage in `#how` (3 beats: snip → stamp → deliver & count).
+- Properties: `transform`, `opacity`, `clip-path` only. No bounce/overshoot on entrances. Zero scroll-triggered section fade-ins (`opacity: 0`).
+- Craft rules (`avoid-ai-slop-design`): pulse-to-confirm on copy/report/beat switches, crossfade icons with blur on copy buttons, `clip-path` mask wipes on `#how` beats & QR code, and `.m-rows` focus staging on `.dash-list`.
+- Interactive **"Perjalanan sebuah link"** compact workbench in `#how` (3 beats: snip → stamp → deliver & count; zero empty vertical scroll space).
 - Lighter circular `clip-path` theme transition (`520ms`) and CSS cross-document `@view-transition { navigation: auto }`.
 - Every ambient loop pauses off-screen and in background tabs.
 - `prefers-reduced-motion: reduce`, no-JS, and print always show the final settled layout immediately.

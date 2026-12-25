@@ -4,6 +4,13 @@ export const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const outExpo = (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const activeCounts = new WeakMap();
 
+export function pulse(el) {
+  if (reduce || !el) return;
+  el.classList.remove("is-pulsing");
+  void el.offsetWidth;
+  el.classList.add("is-pulsing");
+}
+
 export function countTo(el, from, to, { duration = 700, format = String, onDone } = {}) {
   if (!el) return;
   const prev = activeCounts.get(el);
@@ -99,57 +106,66 @@ function typeCode(el) {
   requestAnimationFrame(step);
 }
 
+// Compact interactive workbench (no scroll-hijacking, no empty vertical space).
 function setupStage() {
   const track = document.querySelector("[data-stage-track]");
   if (!track) return;
   const stage = track.querySelector("[data-stage]");
+  const countEl = track.querySelector("#stage-count");
   const buttons = [...track.querySelectorAll("[data-beat-btn]")];
-  const desktop = matchMedia("(min-width: 1024px)");
-  const setBeat = (n) => {
-    const beat = String(n);
-    if (stage) stage.dataset.beat = beat;
-    buttons.forEach((b) => {
-      if (b.dataset.beatBtn === beat) b.setAttribute("aria-current", "step");
-      else b.removeAttribute("aria-current");
-    });
-  };
-  setBeat(1);
+  if (!buttons.length) return;
 
-  let raf = 0;
-  let lockUntil = 0;
-  const update = () => {
-    raf = 0;
-    if (!desktop.matches || reduce) {
-      track.style.removeProperty("--stage-p");
-      return;
-    }
-    if (performance.now() < lockUntil) return;
-    const rect = track.getBoundingClientRect();
-    const span = Math.max(1, rect.height - innerHeight * 0.85);
-    const p = Math.max(0, Math.min(1, (innerHeight * 0.12 - rect.top) / span));
-    track.style.setProperty("--stage-p", p.toFixed(3));
-    const beat = p < 0.34 ? 1 : p < 0.68 ? 2 : 3;
-    setBeat(beat);
+  let currentBeat = 1;
+  let userTookControl = false;
+  let autoTimer = 0;
+
+  const setBeat = (n, fromUser = false) => {
+    currentBeat = n;
+    const beat = String(n);
+    if (stage) stage.setAttribute("data-beat", beat);
+    buttons.forEach((b) => {
+      if (b.dataset.beatBtn === beat) {
+        b.setAttribute("aria-current", "step");
+        if (fromUser) pulse(b);
+      } else {
+        b.removeAttribute("aria-current");
+      }
+    });
+    if (n === 3 && countEl) countTo(countEl, 0, 12, { duration: 650 });
   };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-  addEventListener("scroll", onScroll, { passive: true });
-  addEventListener("resize", onScroll, { passive: true });
-  desktop.addEventListener("change", update);
-  update();
+
+  setBeat(1, false);
 
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      const idx = Number(btn.dataset.beatBtn) || 1;
-      const frac = idx === 1 ? 0.08 : idx === 2 ? 0.5 : 0.9;
-      lockUntil = performance.now() + 750;
-      track.style.setProperty("--stage-p", frac.toFixed(3));
-      setBeat(idx);
-      if (!desktop.matches || reduce) return;
-      const rect = track.getBoundingClientRect();
-      const span = Math.max(1, rect.height - innerHeight * 0.85);
-      scrollTo({ top: scrollY + rect.top - innerHeight * 0.12 + span * frac, behavior: "smooth" });
+      userTookControl = true;
+      clearInterval(autoTimer);
+      setBeat(Number(btn.dataset.beatBtn) || 1, true);
+    });
+    btn.addEventListener("pointerenter", () => {
+      if (!userTookControl && matchMedia("(hover: hover)").matches) {
+        clearInterval(autoTimer);
+        setBeat(Number(btn.dataset.beatBtn) || 1, false);
+      }
+    });
+    btn.addEventListener("focus", () => {
+      userTookControl = true;
+      clearInterval(autoTimer);
     });
   });
+
+  if (!reduce && "IntersectionObserver" in window) {
+    const sio = new IntersectionObserver(([entry]) => {
+      clearInterval(autoTimer);
+      if (entry.isIntersecting && !userTookControl && !document.hidden) {
+        autoTimer = setInterval(() => {
+          if (document.hidden || userTookControl) return clearInterval(autoTimer);
+          setBeat((currentBeat % 3) + 1, false);
+        }, 4500);
+      }
+    }, { threshold: 0.35 });
+    sio.observe(track);
+  }
 }
 
 export function initMotion() {
@@ -172,7 +188,6 @@ export function initMotion() {
         if (!e.isIntersecting) continue;
         const el = e.target;
         io.unobserve(el);
-        el.classList.add("is-in");
         const kind = el.dataset.reveal;
         if (kind === "type-code") typeCode(el);
         if (kind === "count-once") {
@@ -180,10 +195,8 @@ export function initMotion() {
           if (Number.isFinite(target) && target > 0) countTo(el, 0, target, { duration: 900, format: (v) => v.toLocaleString(document.documentElement.lang || "id") });
         }
       }
-    }, { threshold: 0.14, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.2 });
     revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-in"));
   }
 
   const loopEls = document.querySelectorAll(".tick, .marquee-lights, .obj-float, .mascot-breathe");

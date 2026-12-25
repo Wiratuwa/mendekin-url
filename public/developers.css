@@ -12,11 +12,11 @@
 .dev-panel .slab{max-width:100%;margin:2.25rem auto 0;padding:0 clamp(1.1rem,3.5vw,2.25rem) 1.75rem}
 .dev-inner{margin:0 auto;padding-block:2.25rem}
 .dev-sec.no-top{border-top:0;padding-top:0}
-.dev-band-yellow{background:var(--acc);color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
+.dev-band-yellow{background-color:var(--acc);background-image:radial-gradient(circle,var(--dot-yellow) 1.8px,#0000 2.2px);background-size:22px 22px;color:#0A0A0A;border-block:3px solid var(--k);margin-top:2rem}
 .dev-band-yellow h3{color:var(--pri)}
 .dev-band-yellow .code-box{background:#fff;color:#0A0A0A}
 .dev-band-yellow :not(pre)>code{background:#fff;border-color:#0003;color:#0A0A0A}
-.dev-band-deep{background:var(--deep);color:#E3E8F4}
+.dev-band-deep{background-color:var(--deep);background-image:radial-gradient(circle,var(--dot-bold) 2.5px,#0000 3px);background-size:26px 26px;color:#E3E8F4}
 .dev-band-deep h3{color:var(--acc)}
 .dev-band-deep .dev-sec{border-top-color:var(--acc)}
 .dev-band-deep .tbl-wrap{background:#091233;color:#E3E8F4}
