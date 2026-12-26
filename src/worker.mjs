@@ -75,7 +75,7 @@ const unlockPage = (method) => {
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/form-vintage.css"><script type="module" src="/busy.js"></script></head>
-<body><div class="sheet first fx-mesh-hero">
+<body class="unlock-body"><div class="sheet unlock-sheet fx-mesh-hero">
 <header class="top"><div class="wrap"><nav>
   <div class="pills"><a class="chip" href="/" data-i="home">Beranda</a></div>
   <a class="brand" href="/">Mendekin</a>
@@ -107,12 +107,7 @@ const unlockPage = (method) => {
   </div>
 </main>
 </div>
-<div class="dots"></div>
-<footer><div class="wrap"><div class="cols">
-<div><b data-i="prod">Produk</b><a href="/#form" data-i="tabL">Link pendek</a><a href="/#lookup" data-i="checkH">Cek jumlah klik</a><a href="/#how" data-i="howH">Cara kerja</a></div>
-<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a></div>
-<div><b data-i="legal">Legal</b><a href="/privacy.html" data-i="privacy">Privasi</a><a href="/terms.html" data-i="terms">Ketentuan</a></div></div>
-<span class="brand" aria-hidden="true">Mendekin</span></div></footer>
+<div class="unlock-awning" aria-hidden="true"></div>
 <script type="module" src="/unlock.js"></script></body></html>`;
   return new Response(method === "HEAD" ? null : html, {
     status: 200,
