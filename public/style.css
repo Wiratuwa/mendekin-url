@@ -425,7 +425,7 @@ html.m-live [data-enter="settle"].is-entered{opacity:1;transform:none;transition
 .fx-mesh-sheet{background:radial-gradient(ellipse 68% 58% at 10% 14%,rgba(255,201,77,.12) 0%,rgba(255,201,77,.04) 40%,rgba(255,201,77,0) 74%),radial-gradient(ellipse 66% 58% at 90% 86%,rgba(35,64,154,.08) 0%,rgba(35,64,154,.03) 40%,rgba(35,64,154,0) 74%),var(--sheet)}
 :root[data-theme=dark] .fx-mesh-sheet{background:radial-gradient(ellipse 68% 62% at 12% 16%,rgba(56,98,218,.16) 0%,rgba(56,98,218,.06) 42%,rgba(56,98,218,0) 76%),radial-gradient(ellipse 64% 58% at 88% 84%,rgba(255,201,77,.06) 0%,rgba(255,201,77,.02) 40%,rgba(255,201,77,0) 74%),var(--sheet)}
 .fx-mesh-yellow{background:radial-gradient(ellipse 68% 64% at 16% 18%,rgba(255,244,198,.44) 0%,rgba(255,244,198,.16) 40%,rgba(255,244,198,0) 74%),radial-gradient(ellipse 64% 66% at 86% 84%,rgba(217,130,24,.14) 0%,rgba(217,130,24,.05) 40%,rgba(217,130,24,0) 74%),var(--acc)}
-.fx-mesh-blue{background:radial-gradient(ellipse 68% 64% at 82% 20%,rgba(58,100,224,.28) 0%,rgba(58,100,224,.1) 42%,rgba(58,100,224,0) 76%),radial-gradient(ellipse 64% 62% at 14% 82%,rgba(255,201,77,.1) 0%,rgba(255,201,77,.03) 40%,rgba(255,201,77,0) 74%),var(--page)}
+.fx-mesh-blue{background:radial-gradient(ellipse 56% 44% at 82% 54%,rgba(58,100,224,.24) 0%,rgba(58,100,224,.08) 42%,rgba(58,100,224,0) 74%),radial-gradient(ellipse 54% 44% at 14% 58%,rgba(255,201,77,.09) 0%,rgba(255,201,77,.03) 40%,rgba(255,201,77,0) 74%),var(--page)}
 
 /* 2. Ambient Glow */
 .fx-glow-wrap{position:relative}

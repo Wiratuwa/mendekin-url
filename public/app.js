@@ -88,8 +88,8 @@ function scrollSheet(extra = 0) {
   const formWrap = $(".form-wrap");
   const tick = $(".sheet.first > .tick");
   if (!sheet || !formWrap || !tick) return;
-  const nextBottom = Math.max(sheet.getBoundingClientRect().bottom, formWrap.getBoundingClientRect().bottom + extra + tick.offsetHeight + 3);
-  const top = Math.max(0, window.scrollY + nextBottom - window.innerHeight);
+  const nextBottom = Math.max(sheet.getBoundingClientRect().bottom, formWrap.getBoundingClientRect().bottom + extra + tick.offsetHeight);
+  const top = Math.max(0, window.scrollY + nextBottom - window.innerHeight - 10);
   window.scrollTo({ top, behavior });
 }
 
@@ -200,7 +200,7 @@ $("#alias-toggle").addEventListener("click", (e) => {
   wrap.classList.toggle("open", open);
   inner.inert = !open;
   if (open) $(mode === "bulk" ? "#expiry" : "#alias").focus({ preventScroll: true });
-  const delta = open ? Math.max(0, inner.scrollHeight + 8 - currentH) : -currentH;
+  const delta = open ? Math.max(0, inner.scrollHeight - currentH) : -currentH;
   scrollSheet(delta);
 });
 
