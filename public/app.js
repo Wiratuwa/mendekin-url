@@ -186,11 +186,15 @@ $("#alias-toggle").addEventListener("click", (e) => {
   $("#alias-wrap .inner").inert = !open;
   optsAbort?.abort();
   optsAbort = null;
-  if (!open) return;
+  const behavior = reduce ? "auto" : "smooth";
+  if (!open) {
+    window.scrollTo({ top: 0, behavior });
+    return;
+  }
   const target = mode === "bulk" ? "#expiry" : "#alias";
   $(target).focus({ preventScroll: true });
   const scrollIn = () => {
-    if (wrap.classList.contains("open")) wrap.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    if (wrap.classList.contains("open")) ($(".agree") || wrap).scrollIntoView({ behavior, block: "nearest" });
   };
   if (reduce) return scrollIn();
   optsAbort = new AbortController();
