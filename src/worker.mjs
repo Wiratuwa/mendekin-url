@@ -55,7 +55,7 @@ function linkResponse(row, origin) {
 
 function page(method, status, body, script) {
   const html = `<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin</title>
-<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><main class="sheet nf">${body}</main><script type="module" src="${script}"></script></body></html>`;
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/theme.js" defer></script><link rel="stylesheet" href="/style.css"><script type="module" src="/busy.js"></script><body><main class="sheet nf">${body}</main><script type="module" src="${script}"></script></body></html>`;
   return new Response(method === "HEAD" ? null : html, {
     status,
     headers: {
@@ -74,7 +74,7 @@ const unlockPage = (method) => {
   const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · Link dikunci</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/form-vintage.css"><script type="module" src="/busy.js"></script></head>
+<script src="/theme.js" defer></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/form-vintage.css"><script type="module" src="/busy.js"></script></head>
 <body class="unlock-body"><div class="sheet unlock-sheet fx-mesh-hero">
 <header class="top"><div class="wrap"><nav>
   <div class="pills"><a class="chip" href="/" data-i="home">Beranda</a></div>

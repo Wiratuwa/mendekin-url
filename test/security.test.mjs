@@ -68,7 +68,7 @@ test("public HTML has no inline script or style, and footer links to developers"
     const html = readFileSync(`public/${name}`, "utf8");
     assert.ok(!/<script(?![^>]*src=)/.test(html), `inline script in ${name}`);
     assert.ok(!/\sstyle\s*=/.test(html), `inline style in ${name}`);
-    assert.match(html, /<footer>[\s\S]*href="\/developers\.html"[\s\S]*<\/footer>/, `footer developer link missing in ${name}`);
+    assert.match(html, /<footer>[\s\S]*href="\/developers"[\s\S]*<\/footer>/, `footer developer link missing in ${name}`);
   }
   const index = readFileSync("public/index.html", "utf8");
   assert.ok(!index.includes("dev-cta"), "old dev-cta button should be removed");

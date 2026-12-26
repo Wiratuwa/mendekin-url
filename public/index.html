@@ -2,16 +2,23 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mendekin</title>
+<title>Mendekin: pendekkan link gratis &amp; open source</title>
 <link rel="canonical" href="https://mendekin.my.id/"><meta property="og:title" content="Mendekin: pendekkan link gratis &amp; open source"><meta property="og:description" content="Pendekkan URL panjang, buat kode QR PNG/SVG, pasang password atau batas waktu, dan hitung klik gratis tanpa akun. Berlisensi MIT."><meta property="og:type" content="website"><meta property="og:url" content="https://mendekin.my.id/"><meta property="og:image" content="https://mendekin.my.id/apple-touch-icon.png"><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
+<script src="/theme.js" defer></script><link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/form-vintage.css">
 </head>
-<body data-home>
+<body data-home itemscope itemtype="https://schema.org/WebApplication">
+<meta itemprop="name" content="Mendekin">
+<meta itemprop="url" content="https://mendekin.my.id/">
+<meta itemprop="applicationCategory" content="UtilitiesApplication">
+<meta itemprop="operatingSystem" content="Web">
+<meta itemprop="license" content="https://github.com/Wiratuwa/mendekin-url/blob/main/LICENSE">
+<meta itemprop="description" content="Pemendek URL gratis dan open source dengan penghitung klik, kode QR PNG/SVG, alias kustom, kunci password, masa berlaku, REST API, dan webhook HMAC-SHA256.">
+<span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="USD"></span>
 <main>
 <div class="sheet first fx-mesh-hero">
-  <header class="top"><div class="wrap"><nav data-a="navL" aria-label="Navigasi utama"><div class="pills"><a class="chip" href="#how" data-i="howH">Cara kerja</a></div><a class="brand" href="/">Mendekin</a><div class="pills r"><a class="chip gh-btn" href="https://github.com/Wiratuwa/mendekin-url"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars">bintang</span></span></a><div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang" aria-label="Pilih bahasa"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div></nav></div></header>
+  <header class="top"><div class="wrap"><nav data-a="navL" aria-label="Navigasi utama"><div class="pills"><a class="chip" href="#how" data-i="howH">Cara kerja</a></div><a class="brand" href="/">Mendekin</a><div class="pills r"><a class="chip gh-btn" href="https://github.com/Wiratuwa/mendekin-url"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars">bintang</span></span></a><div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang" aria-label="Pilih bahasa"><span class="flag" id="flag"></span><span id="abbr">ID</span></button><ul id="menu" role="menu" hidden></ul></div><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div></nav></div></header>
   <div class="wrap hero"><div class="fx-sparkles hide-sm" aria-hidden="true"><svg class="fx-sp s1" viewBox="0 0 24 24" fill="#FFC94D" stroke="#000" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><svg class="fx-sp s2" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></svg><svg class="fx-sp s3" viewBox="0 0 24 24" fill="#23409A" stroke="#FFC94D" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg></div><div data-enter="rise"><h1><span class="line"><span data-i="h1a">Link panjang.</span></span> <span class="line"><span data-i="h1b">Jadi lebih ringkas.</span></span></h1></div><div class="art" data-enter="settle"><img class="mascot mascot-breathe" src="/mascot.webp" width="900" height="692" alt=""></div></div>
   <div class="wrap form-wrap fx-glow-wrap"><img class="obj l obj-float" src="/objects/scissors.svg" width="120" height="120" alt=""><img class="obj r obj-float d2" src="/objects/envelope.svg" width="120" height="120" alt=""><div class="slab">
     <form id="form" novalidate>
@@ -21,12 +28,12 @@
       <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd">Opsi link</button>
       <div id="alias-wrap"><div class="inner" inert><div data-single><label for="alias" data-i="aliasL">Alias kustom</label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" placeholder="acara-saya" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote">Alias gampang ditebak. Jangan dipakai untuk link rahasia.</small></div><div class="opt-pair"><div data-single><label for="password" data-i="passL">Password (opsional)</label><input id="password" type="password" maxlength="64" autocomplete="new-password"></div><div><label for="expiry" data-i="expL">Berlaku sampai</label><select id="expiry"><option value="" data-i="exp0">Selamanya</option><option value="1d" data-days="1">1 hari</option><option value="7d" data-days="7">7 hari</option><option value="30d" data-days="30">30 hari</option></select></div></div><label class="check"><input id="hide" type="checkbox"> <span data-i="hideL">Sembunyikan preview di chat</span></label></div></div>
       <p class="error" id="error" role="alert"></p>
-      <p class="agree"><span data-i="agree">Dengan memendekkan link, kamu menyetujui</span> <a class="chip" href="terms.html" data-i="terms">Ketentuan</a></p>
+      <p class="agree"><span data-i="agree">Dengan memendekkan link, kamu menyetujui</span> <a class="chip" href="/terms" data-i="terms">Ketentuan</a></p>
     </form>
     <div id="result" class="postcard" hidden>
       <div id="qr" hidden><div id="qr-img" role="img" aria-label="QR"></div><button class="btn ghost" type="button" id="png"><span data-i="dl">Unduh</span> PNG</button><button class="btn ghost" type="button" id="svg"><span data-i="dl">Unduh</span> SVG</button></div>
       <div id="postmark" aria-hidden="true"><b>Mendekin</b><span id="pm-date"></span></div>
-      <a id="short" href="#" target="_blank" rel="noopener"></a>
+      <a id="short" href="#result" target="_blank" rel="noopener" aria-label="Link pendek"></a>
       <p><span data-i="goes">Menuju</span> <span id="dest"></span></p>
       <div class="meta">
         <p class="count"><span id="count">0</span> <span id="unit"></span></p><p class="sr" id="status" aria-live="polite"></p>
@@ -195,8 +202,8 @@
       </article>
     </div>
     <div class="trust-links">
-      <a class="chip trust-chip" href="privacy.html" data-i="privacy">Privasi</a>
-      <a class="chip trust-chip" href="terms.html" data-i="terms">Ketentuan</a>
+      <a class="chip trust-chip" href="/privacy" data-i="privacy">Privasi</a>
+      <a class="chip trust-chip" href="/terms" data-i="terms">Ketentuan</a>
     </div>
   </div>
 </section>
@@ -206,7 +213,7 @@
     <div class="dev-aside">
       <h2><span data-i="devSecH">Untuk developer</span></h2>
       <p class="dev-band-lead" data-i="devSecP">REST API &amp; webhook HMAC-SHA256.</p>
-      <a class="btn dev-band-btn fx-glow-btn" href="/developers.html" data-i="devSecBtn">Buka halaman developer</a>
+      <a class="btn dev-band-btn fx-glow-btn" href="/developers" data-i="devSecBtn">Buka halaman developer</a>
     </div>
     <div class="code-box dev-preview-box fx-glow-card">
       <button type="button" class="copy-code" id="dev-copy">
@@ -256,8 +263,8 @@
 <div class="dots"></div>
 <footer><span class="fx-ht-layer" aria-hidden="true"></span><div class="wrap"><div class="cols">
 <div><b data-i="prod">Produk</b><a href="#form" data-i="tabL">Link pendek</a><a href="#lookup" data-i="checkH">Cek jumlah klik</a><a href="#how" data-i="howH">Cara kerja</a></div>
-<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a><a href="/bitly-alternatives.html">Bitly alternatives</a></div>
-<div><b data-i="legal">Legal</b><a href="privacy.html" data-i="privacy">Privasi</a><a href="terms.html" data-i="terms">Ketentuan</a></div></div>
+<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers">Are you a developer?</a><a href="/bitly-alternatives">Bitly alternatives</a></div>
+<div><b data-i="legal">Legal</b><a href="/privacy" data-i="privacy">Privasi</a><a href="/terms" data-i="terms">Ketentuan</a></div></div>
 <div class="footer-brand-row"><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4v10M22 30v10M4 22h10M30 22h10M10 10l6 6M28 28l6 6M34 10l-6 6M16 28l-6 6" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round"/></svg><span class="brand" aria-hidden="true">Mendekin</span><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="14" stroke="#FFC94D" stroke-width="3.5" stroke-dasharray="10 6"/></svg></div></div></footer>
 <a class="btn start fx-glow-btn" id="start" href="#form" data-i="start" hidden>Pendekkan link</a>
 <script src="vendor/qrcode.js"></script>

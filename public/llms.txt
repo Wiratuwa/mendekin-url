@@ -4,7 +4,7 @@
 
 ## Core Facts
 
-- **URL:** https://mendekin.my.id
+- **URL:** https://mendekin.my.id/
 - **Source code:** https://github.com/Wiratuwa/mendekin-url
 - **License:** MIT License (self-hostable on Cloudflare Workers and Neon Postgres)
 - **Pricing:** Free, no sign-up required
@@ -14,7 +14,7 @@
 ## Pages
 
 - [Home](https://mendekin.my.id/): Shorten links, generate QR codes, shorten up to 10 links in bulk, and check click counts.
-- [Best Bitly Alternatives for Link Management](https://mendekin.my.id/bitly-alternatives.html): Comparison of Mendekin, Rebrandly, Short.io, Dub, and TinyURL.
-- [Developer API & Webhooks](https://mendekin.my.id/developers.html): REST API documentation, API key creation, and HMAC-SHA256 webhook verification.
-- [Privacy Policy](https://mendekin.my.id/privacy.html): Minimal data storage details (no accounts, no ads, no analytics cookies).
-- [Terms of Service](https://mendekin.my.id/terms.html): Acceptable use and MIT license terms.
+- [Best Bitly Alternatives for Link Management](https://mendekin.my.id/bitly-alternatives): Comparison of Mendekin, Rebrandly, Short.io, Dub, and TinyURL.
+- [Developer API & Webhooks](https://mendekin.my.id/developers): REST API documentation, API key creation, and HMAC-SHA256 webhook verification.
+- [Privacy Policy](https://mendekin.my.id/privacy): Minimal data storage details (no accounts, no ads, no analytics cookies).
+- [Terms of Service](https://mendekin.my.id/terms): Acceptable use and MIT license terms.

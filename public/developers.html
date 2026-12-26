@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mendekin · Developers</title>
-<meta name="description" content="REST API dan webhook bertanda tangan HMAC-SHA256 untuk Mendekin. Buat API key gratis dan otomatisasi link pendek."><link rel="canonical" href="https://mendekin.my.id/developers.html"><meta property="og:title" content="Mendekin Developers · REST API &amp; Webhooks"><meta property="og:description" content="REST API dan webhook HMAC-SHA256 untuk Mendekin. 60 request/menit per API key, gratis dan open source."><meta property="og:type" content="website"><meta property="og:url" content="https://mendekin.my.id/developers.html"><meta property="og:image" content="https://mendekin.my.id/apple-touch-icon.png">
+<meta name="description" content="REST API dan webhook bertanda tangan HMAC-SHA256 untuk Mendekin. Buat API key gratis dan otomatisasi link pendek."><link rel="canonical" href="https://mendekin.my.id/developers"><meta property="og:title" content="Mendekin Developers · REST API &amp; Webhooks"><meta property="og:description" content="REST API dan webhook HMAC-SHA256 untuk Mendekin. 60 request/menit per API key, gratis dan open source."><meta property="og:type" content="website"><meta property="og:url" content="https://mendekin.my.id/developers"><meta property="og:image" content="https://mendekin.my.id/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/theme.js"></script>
+<script src="/theme.js" defer></script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/form-vintage.css">
 <link rel="stylesheet" href="/developers.css">
@@ -21,7 +21,9 @@
 <main class="docs">
   <img class="obj l" src="/objects/envelope.svg" width="120" height="120" alt="">
   <img class="obj r" src="/objects/scissors.svg" width="120" height="120" alt="">
-  <section class="doc dev-doc">
+  <section class="doc dev-doc" itemscope itemtype="https://schema.org/TechArticle">
+    <meta itemprop="headline" content="Mendekin Developer REST API &amp; Webhooks">
+    <meta itemprop="dateModified" content="2026-12-26">
     <h1 class="script"><span data-d="h1">Developers</span></h1>
     <svg class="doodle doodle-underline centered" viewBox="0 0 210 18" fill="none" aria-hidden="true"><path d="M4 11c38-6 84-6 128-2 26 2 52 2 74-3" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/></svg>
     <p class="dev-intro" data-d="intro">REST API &amp; webhook HMAC-SHA256 untuk Mendekin.</p>
@@ -229,8 +231,8 @@ function verifySignature(rawBody, header, secret) {
 <div class="dots"></div>
 <footer><div class="wrap"><div class="cols">
 <div><b data-i="prod">Produk</b><a href="/#form" data-i="tabL">Link pendek</a><a href="/#lookup" data-i="checkH">Cek jumlah klik</a><a href="/#how" data-i="howH">Cara kerja</a></div>
-<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a><a href="/bitly-alternatives.html">Bitly alternatives</a></div>
-<div><b data-i="legal">Legal</b><a href="privacy.html" data-i="privacy">Privasi</a><a href="terms.html" data-i="terms">Ketentuan</a></div></div>
+<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers">Are you a developer?</a><a href="/bitly-alternatives">Bitly alternatives</a></div>
+<div><b data-i="legal">Legal</b><a href="/privacy" data-i="privacy">Privasi</a><a href="/terms" data-i="terms">Ketentuan</a></div></div>
 <span class="brand" aria-hidden="true">Mendekin</span></div></footer>
 <script type="module" src="/developers.js"></script>
 </body>
