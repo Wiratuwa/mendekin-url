@@ -85,8 +85,11 @@ function scrollSheet(extra = 0) {
   const expanded = mode === "bulk" || $("#alias-wrap").classList.contains("open");
   if (!expanded) { window.scrollTo({ top: 0, behavior }); return; }
   const sheet = $(".sheet.first");
-  if (!sheet) return;
-  const top = Math.max(0, window.scrollY + sheet.getBoundingClientRect().bottom + extra - window.innerHeight + 12);
+  const formWrap = $(".form-wrap");
+  const tick = $(".sheet.first > .tick");
+  if (!sheet || !formWrap || !tick) return;
+  const nextBottom = Math.max(sheet.getBoundingClientRect().bottom, formWrap.getBoundingClientRect().bottom + extra + tick.offsetHeight + 3);
+  const top = Math.max(0, window.scrollY + nextBottom - window.innerHeight);
   window.scrollTo({ top, behavior });
 }
 

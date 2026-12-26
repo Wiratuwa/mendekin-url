@@ -419,17 +419,18 @@ html.m-live [data-enter="settle"].is-entered{opacity:1;transform:none;transition
    ===================================================================== */
 
 /* 1. Gradient Mesh */
-.fx-mesh-hero{background:radial-gradient(ellipse 62% 54% at 86% 16%,rgba(255,201,77,.24),#0000 68%),radial-gradient(ellipse 56% 52% at 10% 82%,rgba(35,64,154,.12),#0000 68%),var(--sheet)}
-:root[data-theme=dark] .fx-mesh-hero{background:radial-gradient(ellipse 58% 54% at 84% 18%,rgba(255,201,77,.14),#0000 65%),radial-gradient(ellipse 64% 58% at 16% 24%,rgba(56,98,218,.34),#0000 70%),var(--sheet)}
-.fx-mesh-deep{background:radial-gradient(ellipse 60% 62% at 84% 20%,rgba(255,201,77,.14),#0000 66%),radial-gradient(ellipse 64% 64% at 14% 82%,rgba(44,82,196,.46),#0000 70%),var(--deep)}
-.fx-mesh-sheet{background:radial-gradient(ellipse 60% 50% at 10% 14%,rgba(255,201,77,.12),#0000 65%),radial-gradient(ellipse 56% 52% at 90% 86%,rgba(35,64,154,.08),#0000 68%),var(--sheet)}
-:root[data-theme=dark] .fx-mesh-sheet{background:radial-gradient(ellipse 58% 54% at 12% 16%,rgba(56,98,218,.18),#0000 68%),radial-gradient(ellipse 52% 48% at 88% 84%,rgba(255,201,77,.07),#0000 66%),var(--sheet)}
-.fx-mesh-yellow{background:radial-gradient(ellipse 60% 58% at 16% 18%,rgba(255,244,198,.48),#0000 66%),radial-gradient(ellipse 56% 60% at 86% 84%,rgba(217,130,24,.16),#0000 68%),var(--acc)}
-.fx-mesh-blue{background:radial-gradient(ellipse 60% 58% at 82% 20%,rgba(58,100,224,.32),#0000 68%),radial-gradient(ellipse 54% 56% at 14% 82%,rgba(255,201,77,.12),#0000 66%),var(--page)}
+.fx-mesh-hero{background:radial-gradient(ellipse 70% 62% at 86% 16%,rgba(255,201,77,.22) 0%,rgba(255,201,77,.08) 38%,rgba(255,201,77,0) 74%),radial-gradient(ellipse 68% 60% at 10% 82%,rgba(35,64,154,.11) 0%,rgba(35,64,154,.04) 40%,rgba(35,64,154,0) 74%),var(--sheet)}
+:root[data-theme=dark] .fx-mesh-hero{background:radial-gradient(ellipse 70% 64% at 84% 18%,rgba(255,201,77,.12) 0%,rgba(255,201,77,.04) 38%,rgba(255,201,77,0) 74%),radial-gradient(ellipse 74% 68% at 16% 24%,rgba(56,98,218,.28) 0%,rgba(56,98,218,.1) 42%,rgba(56,98,218,0) 76%),var(--sheet)}
+.fx-mesh-deep{background:radial-gradient(ellipse 68% 66% at 84% 20%,rgba(255,201,77,.12) 0%,rgba(255,201,77,.04) 40%,rgba(255,201,77,0) 74%),radial-gradient(ellipse 72% 70% at 14% 82%,rgba(44,82,196,.4) 0%,rgba(44,82,196,.14) 42%,rgba(44,82,196,0) 76%),var(--deep)}
+.fx-mesh-sheet{background:radial-gradient(ellipse 68% 58% at 10% 14%,rgba(255,201,77,.12) 0%,rgba(255,201,77,.04) 40%,rgba(255,201,77,0) 74%),radial-gradient(ellipse 66% 58% at 90% 86%,rgba(35,64,154,.08) 0%,rgba(35,64,154,.03) 40%,rgba(35,64,154,0) 74%),var(--sheet)}
+:root[data-theme=dark] .fx-mesh-sheet{background:radial-gradient(ellipse 68% 62% at 12% 16%,rgba(56,98,218,.16) 0%,rgba(56,98,218,.06) 42%,rgba(56,98,218,0) 76%),radial-gradient(ellipse 64% 58% at 88% 84%,rgba(255,201,77,.06) 0%,rgba(255,201,77,.02) 40%,rgba(255,201,77,0) 74%),var(--sheet)}
+.fx-mesh-yellow{background:radial-gradient(ellipse 68% 64% at 16% 18%,rgba(255,244,198,.44) 0%,rgba(255,244,198,.16) 40%,rgba(255,244,198,0) 74%),radial-gradient(ellipse 64% 66% at 86% 84%,rgba(217,130,24,.14) 0%,rgba(217,130,24,.05) 40%,rgba(217,130,24,0) 74%),var(--acc)}
+.fx-mesh-blue{background:radial-gradient(ellipse 68% 64% at 82% 20%,rgba(58,100,224,.28) 0%,rgba(58,100,224,.1) 42%,rgba(58,100,224,0) 76%),radial-gradient(ellipse 64% 62% at 14% 82%,rgba(255,201,77,.1) 0%,rgba(255,201,77,.03) 40%,rgba(255,201,77,0) 74%),var(--page)}
 
 /* 2. Ambient Glow */
 .fx-glow-wrap{position:relative}
-.fx-glow-wrap::before{content:"";position:absolute;inset:-28px -16px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 64% 52% at 50% 52%,rgba(255,201,77,.22),rgba(35,64,154,.08) 56%,#0000 74%)}
+.fx-glow-wrap::before{content:"";position:absolute;inset:-60px -40px;z-index:0;pointer-events:none;background:radial-gradient(ellipse 58% 48% at 50% 52%,rgba(255,201,77,.16) 0%,rgba(255,201,77,.06) 36%,rgba(255,201,77,0) 68%)}
+:root[data-theme=dark] .fx-glow-wrap::before{background:radial-gradient(ellipse 58% 48% at 50% 52%,rgba(255,201,77,.1) 0%,rgba(255,201,77,.035) 38%,rgba(255,201,77,0) 68%)}
 .fx-glow-wrap>.slab{position:relative;z-index:1}
 .fx-glow-wrap>.obj{z-index:1}
 .fx-glow-card{box-shadow:8px 8px 0 var(--acc),8px 8px 0 3px var(--k),0 18px 42px -14px rgba(255,201,77,.28)}
