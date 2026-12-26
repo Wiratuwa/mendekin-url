@@ -194,7 +194,7 @@ $("#alias-toggle").addEventListener("click", (e) => {
   const target = mode === "bulk" ? "#expiry" : "#alias";
   $(target).focus({ preventScroll: true });
   const scrollIn = () => {
-    if (wrap.classList.contains("open")) ($(".agree") || wrap).scrollIntoView({ behavior, block: "nearest" });
+    if (wrap.classList.contains("open")) ($(".sheet.first") || wrap).scrollIntoView({ behavior, block: "end" });
   };
   if (reduce) return scrollIn();
   optsAbort = new AbortController();

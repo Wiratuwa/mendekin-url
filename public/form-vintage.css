@@ -16,7 +16,7 @@
 /* alias: domain printed on a ticket stub, joined to the field */
 .slab .alias{gap:0;border:3px solid var(--k);border-radius:99px;background:#fff}
 .slab .alias:focus-within{outline:4px solid var(--acc);outline-offset:3px}
-.slab #prefix{display:block;align-self:stretch;max-width:55%;padding:0 .8rem 0 1.1rem;line-height:50px;font-weight:700;background:var(--acc);color:#000;border-right:3px dashed var(--k);border-radius:99px 0 0 99px}
+.slab #prefix{display:block;align-self:stretch;max-width:55%;padding:0 .8rem 0 1.1rem;line-height:50px;font-weight:400;background:var(--acc);color:#000;border-right:3px dashed var(--k);border-radius:99px 0 0 99px}
 .slab .alias input{border:0;box-shadow:none;background:none;min-height:50px;padding-inline:.8rem}
 .slab .alias input:focus-visible{outline:0}
 .slab .alias-note{color:var(--light);font-size:.9rem;margin:.7rem 0 0}
