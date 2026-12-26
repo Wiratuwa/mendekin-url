@@ -11,7 +11,6 @@ let shown = 0;
 let copyTimer;
 let reportTimer;
 let lastRefresh = 0;
-let optsAbort;
 
 const say = (sel, key) => { const e = $(sel); if (key) { e.dataset.i = key; e.textContent = t(key); } else { delete e.dataset.i; e.textContent = ""; } };
 const ERR = [["Enter a URL","eEmpty"],["URL must be","eLong"],["valid URL","eInvalid"],["Only http","eProto"],["already points","eSelf"],["Alias must","eAlias"],["reserved","eReserved"],["already taken","eTaken"],["not found","eNotFound"],["Wrong password","eWrong"],["Password must","ePass"],["flagged as unsafe","eUnsafe"],["blocked address","eBlocked"],["another short link","eShort"],["Too many requests","eRate"]];
@@ -81,6 +80,16 @@ const savePng = () => {
   img.src = svgUrl();
 };
 $("#png").addEventListener("click", (e) => download(e.currentTarget, savePng));
+function scrollSheet(extra = 0) {
+  const behavior = reduce ? "auto" : "smooth";
+  const expanded = mode === "bulk" || $("#alias-wrap").classList.contains("open");
+  if (!expanded) { window.scrollTo({ top: 0, behavior }); return; }
+  const sheet = $(".sheet.first");
+  if (!sheet) return;
+  const top = Math.max(0, window.scrollY + sheet.getBoundingClientRect().bottom + extra - window.innerHeight + 12);
+  window.scrollTo({ top, behavior });
+}
+
 document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => {
   mode = btn.dataset.mode;
   document.querySelectorAll("[data-mode]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
@@ -90,6 +99,7 @@ document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("
   document.querySelectorAll("[data-single]").forEach((el) => (el.hidden = many));
   drawQr();
   if (current && mode === "qr" && !reduce) animate($("#qr-img"), { clipPath: ["inset(0 0 100% 0)", "inset(0 0 0% 0)"] }, { duration: 0.4, ease });
+  scrollSheet(0);
 }));
 
 new IntersectionObserver(([e]) => { $("#start").hidden = e.isIntersecting || e.boundingClientRect.top > 0; }).observe($("#form"));
@@ -180,27 +190,15 @@ document.addEventListener("visibilitychange", refreshCount);
 
 $("#alias-toggle").addEventListener("click", (e) => {
   const wrap = $("#alias-wrap");
+  const inner = $("#alias-wrap .inner");
   const open = e.currentTarget.getAttribute("aria-expanded") !== "true";
+  const currentH = wrap.offsetHeight;
   e.currentTarget.setAttribute("aria-expanded", String(open));
   wrap.classList.toggle("open", open);
-  $("#alias-wrap .inner").inert = !open;
-  optsAbort?.abort();
-  optsAbort = null;
-  const behavior = reduce ? "auto" : "smooth";
-  if (!open) {
-    window.scrollTo({ top: 0, behavior });
-    return;
-  }
-  const target = mode === "bulk" ? "#expiry" : "#alias";
-  $(target).focus({ preventScroll: true });
-  const scrollIn = () => {
-    if (wrap.classList.contains("open")) ($(".sheet.first") || wrap).scrollIntoView({ behavior, block: "end" });
-  };
-  if (reduce) return scrollIn();
-  optsAbort = new AbortController();
-  wrap.addEventListener("transitionend", (ev) => {
-    if (ev.target === wrap && ev.propertyName === "grid-template-rows") scrollIn();
-  }, { signal: optsAbort.signal });
+  inner.inert = !open;
+  if (open) $(mode === "bulk" ? "#expiry" : "#alias").focus({ preventScroll: true });
+  const delta = open ? Math.max(0, inner.scrollHeight + 8 - currentH) : -currentH;
+  scrollSheet(delta);
 });
 
 $("#form").addEventListener("submit", async (e) => {
