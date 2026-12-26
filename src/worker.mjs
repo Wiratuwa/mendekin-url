@@ -70,8 +70,60 @@ function page(method, status, body, script) {
 const notFound = (method = "GET", key = "eNotFound", status = 404) =>
   page(method, status, `<img class="nf-mascot" src="/mascot-stamp.webp" width="180" height="180" alt=""><span class="nf-stamp" aria-hidden="true">${status}</span><h1 data-i="${key}">Link tidak ditemukan.</h1><a class="btn" href="/" data-i="nfA">Buat link baru</a>`, "/404.js");
 
-const unlockPage = (method) =>
-  page(method, 200, `<img class="nf-mascot" src="/mascot-stamp.webp" width="180" height="180" alt=""><span class="nf-stamp" data-i="stLocked" aria-hidden="true">KUNCI</span><h1 data-i="unlockH"></h1><form id="unlock"><label for="pw" data-i="passL"></label><input id="pw" type="password" maxlength="64" required><p class="error" id="error" role="alert"></p><button class="btn" data-i="unlockB"></button></form>`, "/unlock.js");
+const unlockPage = (method) => {
+  const html = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mendekin · Link dikunci</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/theme.js"></script><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/form-vintage.css"><script type="module" src="/busy.js"></script></head>
+<body><div class="sheet first fx-mesh-hero">
+<header class="top"><div class="wrap"><nav>
+  <div class="pills"><a class="chip" href="/" data-i="home">Beranda</a></div>
+  <a class="brand" href="/">Mendekin</a>
+  <div class="pills r"><button class="chip" type="button" data-l="id">ID</button><button class="chip" type="button" data-l="en">EN</button><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div>
+</nav></div></header>
+<main class="unlock-main">
+  <div class="wrap unlock-head">
+    <div class="art"><img class="nf-mascot mascot-breathe" src="/mascot-stamp.webp" width="704" height="892" alt=""></div>
+    <span class="nf-stamp" data-i="stLocked" aria-hidden="true">KUNCI</span>
+    <h1 data-i="unlockH">Link ini dikunci</h1>
+    <p class="unlock-sub" data-i="unlockP">Masukkan password untuk membuka tautan tujuan.</p>
+  </div>
+  <div class="wrap form-wrap unlock-wrap fx-glow-wrap">
+    <img class="obj l obj-float" src="/objects/scissors.svg" width="120" height="120" alt="">
+    <img class="obj r obj-float d2" src="/objects/envelope.svg" width="120" height="120" alt="">
+    <div class="slab">
+      <div class="unlock-pill-row"><span class="unlock-pill" id="unlock-code">mendekin.my.id</span></div>
+      <form id="unlock" novalidate>
+        <label for="pw" data-i="passReq">Password</label>
+        <div class="unlock-field">
+          <input id="pw" type="password" maxlength="64" autocomplete="current-password" required>
+          <button class="unlock-eye" id="pw-eye" type="button" aria-pressed="false" data-i="pwShow">Tampil</button>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <div class="unlock-actions"><button class="btn fx-glow-btn" id="unlock-btn" type="submit" data-i="unlockB">Buka link</button></div>
+        <p class="agree"><a class="chip" href="/" data-i="nfA">Buat link baru</a></p>
+      </form>
+    </div>
+  </div>
+</main>
+</div>
+<div class="dots"></div>
+<footer><div class="wrap"><div class="cols">
+<div><b data-i="prod">Produk</b><a href="/#form" data-i="tabL">Link pendek</a><a href="/#lookup" data-i="checkH">Cek jumlah klik</a><a href="/#how" data-i="howH">Cara kerja</a></div>
+<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a></div>
+<div><b data-i="legal">Legal</b><a href="/privacy.html" data-i="privacy">Privasi</a><a href="/terms.html" data-i="terms">Ketentuan</a></div></div>
+<span class="brand" aria-hidden="true">Mendekin</span></div></footer>
+<script type="module" src="/unlock.js"></script></body></html>`;
+  return new Response(method === "HEAD" ? null : html, {
+    status: 200,
+    headers: {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+    },
+  });
+};
 
 const previewCard = (origin) =>
   new Response(`<!doctype html><meta charset="utf-8"><title>Link pendek Mendekin</title><meta property="og:title" content="Link pendek Mendekin"><meta property="og:image" content="${origin}/apple-touch-icon.png">`, {

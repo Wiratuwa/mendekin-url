@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mendekin · Developers</title>
+<meta name="description" content="REST API dan webhook bertanda tangan HMAC-SHA256 untuk Mendekin. Buat API key gratis dan otomatisasi link pendek."><link rel="canonical" href="https://mendekin.my.id/developers.html"><meta property="og:title" content="Mendekin Developers · REST API &amp; Webhooks"><meta property="og:description" content="REST API dan webhook HMAC-SHA256 untuk Mendekin. 60 request/menit per API key, gratis dan open source."><meta property="og:type" content="website"><meta property="og:url" content="https://mendekin.my.id/developers.html"><meta property="og:image" content="https://mendekin.my.id/apple-touch-icon.png">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/theme.js"></script>
 <link rel="stylesheet" href="/style.css">
@@ -23,69 +24,69 @@
   <section class="doc dev-doc">
     <h1 class="script"><span data-d="h1">Developers</span></h1>
     <svg class="doodle doodle-underline centered" viewBox="0 0 210 18" fill="none" aria-hidden="true"><path d="M4 11c38-6 84-6 128-2 26 2 52 2 74-3" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/></svg>
-    <p class="dev-intro" data-d="intro"></p>
+    <p class="dev-intro" data-d="intro">REST API &amp; webhook HMAC-SHA256 untuk Mendekin.</p>
 
     <ol class="quickstart" aria-label="Quickstart">
-      <li><div><b data-d="qs1t"></b><span data-d="qs1d"></span></div></li>
-      <li><div><b data-d="qs2t"></b><span data-d="qs2d"></span></div></li>
-      <li><div><b data-d="qs3t"></b><span data-d="qs3d"></span></div></li>
+      <li><div><b data-d="qs1t">Buat API key</b><span data-d="qs1d">Simpan di server, jangan di browser.</span></div></li>
+      <li><div><b data-d="qs2t">Kirim request</b><span data-d="qs2d">Pakai Authorization: Bearer mk_...</span></div></li>
+      <li><div><b data-d="qs3t">Pasang webhook</b><span data-d="qs3d">Terima event link.created &amp; link.clicked.</span></div></li>
     </ol>
 
     <div class="form-wrap dev-panel fx-glow-wrap">
       <div class="slab">
         <div class="panel-body">
           <div class="tabs">
-            <button type="button" data-dev-tab="key" aria-pressed="true" data-d="tabKey"></button>
-            <button type="button" data-dev-tab="webhooks" aria-pressed="false" data-d="tabHooks"></button>
+            <button type="button" data-dev-tab="key" aria-pressed="true" data-d="tabKey">API Key</button>
+            <button type="button" data-dev-tab="webhooks" aria-pressed="false" data-d="tabHooks">Webhooks</button>
           </div>
 
           <div id="panel-key">
-            <label for="key" data-d="keyLabel"></label>
+            <label for="key" data-d="keyLabel">API key kamu</label>
             <div class="key-field">
-              <input id="key" type="password" autocomplete="off" spellcheck="false" data-dp="keyPh">
-              <button class="icon-btn" id="key-eye" type="button" aria-pressed="false" data-d="show"></button>
+              <input id="key" type="password" autocomplete="off" spellcheck="false" data-dp="keyPh" placeholder="Tempel mk_... atau buat key baru">
+              <button class="icon-btn" id="key-eye" type="button" aria-pressed="false" data-d="show">Tampil</button>
               <button class="icon-btn" id="key-copy" type="button" hidden>
                 <span class="copy-stack">
-                  <span class="copy-ghost" aria-hidden="true" data-d="copy"></span>
-                  <span class="copy-ghost" aria-hidden="true" data-d="copied"></span>
-                  <span id="key-copy-label" data-d="copy"></span>
+                  <span class="copy-ghost" aria-hidden="true" data-d="copy">Salin</span>
+                  <span class="copy-ghost" aria-hidden="true" data-d="copied">Tersalin</span>
+                  <span id="key-copy-label" data-d="copy">Salin</span>
                 </span>
               </button>
             </div>
             <div class="once-box" id="key-once" hidden>
-              <p data-d="keyOnce"></p>
+              <p data-d="keyOnce">Simpan key ini sekarang. Hanya tampil sekali dan tidak bisa ditampilkan ulang.</p>
             </div>
             <div class="key-actions">
-              <button class="btn fx-glow-btn" id="make" type="button" data-d="makeBtn"></button>
-              <button class="btn danger" id="revoke" type="button" hidden data-d="revokeBtn"></button>
+              <button class="btn fx-glow-btn" id="make" type="button" data-d="makeBtn">Buat API key</button>
+              <button class="btn danger" id="revoke" type="button" hidden data-d="revokeBtn">Cabut key</button>
             </div>
             <p class="panel-msg" id="key-msg" role="status" aria-live="polite"></p>
             <p class="error" id="key-err" role="alert"></p>
-            <p class="fine" data-d="keyNoStore"></p>
+            <p class="fine" data-d="keyNoStore">Hanya di memori halaman, tidak disimpan di browser.</p>
           </div>
 
           <div id="panel-hooks" hidden>
             <div class="hook-need" id="hooks-need-key">
-              <p data-d="hooksNeedKey"></p>
-              <button class="btn fx-glow-btn" id="go-key" type="button" data-d="goKeyTab"></button>
+              <p data-d="hooksNeedKey">Masukkan atau buat API key terlebih dulu untuk mengelola webhook.</p>
+              <button class="btn fx-glow-btn" id="go-key" type="button" data-d="goKeyTab">Ke tab API Key</button>
             </div>
             <div id="hooks-body" hidden>
               <form id="hook-form" novalidate>
-                <label for="hook" data-d="hookUrlL"></label>
+                <label for="hook" data-d="hookUrlL">URL endpoint webhook (https://)</label>
                 <div class="row">
                   <div class="grow"><input id="hook" type="url" placeholder="https://example.com/hook" autocomplete="off"></div>
-                  <button class="btn fx-glow-btn" id="hook-add" type="submit" data-d="hookAddBtn"></button>
+                  <button class="btn fx-glow-btn" id="hook-add" type="submit" data-d="hookAddBtn">Tambah webhook</button>
                 </div>
               </form>
               <div class="once-box" id="hook-secret-box" hidden>
-                <p data-d="secretOnce"></p>
+                <p data-d="secretOnce">Signing secret (hanya tampil sekali). Simpan di server untuk verifikasi signature.</p>
                 <div class="once-secret">
                   <code id="hook-secret"></code>
                   <button class="icon-btn" id="secret-copy" type="button">
                     <span class="copy-stack">
-                      <span class="copy-ghost" aria-hidden="true" data-d="copy"></span>
-                      <span class="copy-ghost" aria-hidden="true" data-d="copied"></span>
-                      <span id="secret-copy-label" data-d="copy"></span>
+                      <span class="copy-ghost" aria-hidden="true" data-d="copy">Salin</span>
+                      <span class="copy-ghost" aria-hidden="true" data-d="copied">Tersalin</span>
+                      <span id="secret-copy-label" data-d="copy">Salin</span>
                     </span>
                   </button>
                 </div>
@@ -93,11 +94,11 @@
               <p class="panel-msg" id="hook-msg" role="status" aria-live="polite"></p>
               <p class="error" id="hook-err" role="alert"></p>
               <div class="hook-head">
-                <strong data-d="hooksListH"></strong>
-                <button class="icon-btn" id="hook-refresh" type="button" data-d="reload"></button>
+                <strong data-d="hooksListH">Webhook aktif</strong>
+                <button class="icon-btn" id="hook-refresh" type="button" data-d="reload">Muat ulang</button>
               </div>
               <ul class="hook-list" id="hook-list"></ul>
-              <p class="hook-empty" id="hook-empty" hidden data-d="hooksEmpty"></p>
+              <p class="hook-empty" id="hook-empty" hidden data-d="hooksEmpty">Belum ada webhook terdaftar.</p>
             </div>
           </div>
         </div>
@@ -105,64 +106,64 @@
     </div>
 
     <section class="dev-sec">
-      <h3 aria-level="2" data-d="epH"></h3>
-      <p data-d="epIntro"></p>
+      <h3 aria-level="2" data-d="epH">Daftar endpoint</h3>
+      <p data-d="epIntro">Header wajib (kecuali POST /api/v1/keys): Authorization: Bearer mk_...</p>
       <ul class="ep-list">
         <li class="ep-item">
           <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/keys</code></div>
-          <p class="ep-desc" data-d="epKeysPost"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/keys</code></pre></div></details>
+          <p class="ep-desc" data-d="epKeysPost">Membuat API key baru. Batas 3 key per menit per IP.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X POST https://mendekin.my.id/api/v1/keys</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/keys</code></div>
-          <p class="ep-desc" data-d="epKeysDel"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/keys \
+          <p class="ep-desc" data-d="epKeysDel">Mencabut API key aktif sekaligus menghapus semua webhook miliknya.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/keys \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/links</code></div>
-          <p class="ep-desc" data-d="epLinksPost"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/links \
+          <p class="ep-desc" data-d="epLinksPost">Membuat link pendek. Field opsional: alias, expires_in (1d, 7d, 30d), password (4–64 karakter), hide_preview.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X POST https://mendekin.my.id/api/v1/links \
   -H "Authorization: Bearer mk_YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://example.com/long-page","alias":"my-link","expires_in":"7d"}'</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/links</code></div>
-          <p class="ep-desc" data-d="epLinksGet"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/links \
+          <p class="ep-desc" data-d="epLinksGet">Menampilkan maksimal 50 link aktif terbaru milik API key ini.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl https://mendekin.my.id/api/v1/links \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/links/:code</code></div>
-          <p class="ep-desc" data-d="epLinkOne"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/links/my-link \
+          <p class="ep-desc" data-d="epLinkOne">Menampilkan detail dan jumlah klik satu link milik API key ini.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl https://mendekin.my.id/api/v1/links/my-link \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/links/:code</code></div>
-          <p class="ep-desc" data-d="epLinkDel"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/links/my-link \
+          <p class="ep-desc" data-d="epLinkDel">Menonaktifkan satu link milik API key ini.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/links/my-link \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-post">POST</span><code class="ep-path">/api/v1/webhooks</code></div>
-          <p class="ep-desc" data-d="epHooksPost"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X POST https://mendekin.my.id/api/v1/webhooks \
+          <p class="ep-desc" data-d="epHooksPost">Mendaftarkan webhook https:// (maksimal 3 per key). Endpoint harus membalas challenge saat didaftarkan.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X POST https://mendekin.my.id/api/v1/webhooks \
   -H "Authorization: Bearer mk_YOUR_KEY" \
   -H "Content-Type: application/json" \
   -d '{"url":"https://your-site.example/webhook"}'</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-get">GET</span><code class="ep-path">/api/v1/webhooks</code></div>
-          <p class="ep-desc" data-d="epHooksGet"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl https://mendekin.my.id/api/v1/webhooks \
+          <p class="ep-desc" data-d="epHooksGet">Menampilkan daftar webhook milik API key ini.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl https://mendekin.my.id/api/v1/webhooks \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
         <li class="ep-item">
           <div class="ep-top"><span class="method m-delete">DELETE</span><code class="ep-path">/api/v1/webhooks/:id</code></div>
-          <p class="ep-desc" data-d="epHooksDel"></p>
-          <details class="ep-ex"><summary data-d="exToggle"></summary><div class="code-box"><button type="button" class="copy-code" data-d="copy"></button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/webhooks/1 \
+          <p class="ep-desc" data-d="epHooksDel">Menghapus webhook berdasarkan ID numeriknya.</p>
+          <details class="ep-ex"><summary data-d="exToggle">Contoh curl</summary><div class="code-box"><button type="button" class="copy-code" data-d="copy">Salin</button><pre><code>curl -X DELETE https://mendekin.my.id/api/v1/webhooks/1 \
   -H "Authorization: Bearer mk_YOUR_KEY"</code></pre></div></details>
         </li>
       </ul>
@@ -174,11 +175,11 @@
 <section class="dev-band-yellow fx-halftone fx-halftone-dark fx-mesh-yellow">
   <div class="wrap dev-doc dev-inner">
     <section class="dev-sec no-top">
-      <h3 aria-level="2" data-d="sigH"></h3>
-      <p data-d="sigChallenge"></p>
-      <p data-d="sigVerify"></p>
+      <h3 aria-level="2" data-d="sigH">Verifikasi signature webhook</h3>
+      <p data-d="sigChallenge">Saat webhook didaftarkan, server mengirim {&quot;event&quot;:&quot;ping&quot;,&quot;challenge&quot;:&quot;…&quot;} dan endpoint harus membalas teks yang memuat nilai challenge tersebut (status 2xx).</p>
+      <p data-d="sigVerify">Setiap pengiriman menyertakan header x-mendekin-signature: sha256=HMAC_SHA256(secret, body). Bandingkan secara constant-time:</p>
       <div class="code-box">
-        <button type="button" class="copy-code" data-d="copy"></button>
+        <button type="button" class="copy-code" data-d="copy">Salin</button>
         <pre><code>import { createHmac, timingSafeEqual } from "node:crypto";
 
 function verifySignature(rawBody, header, secret) {
@@ -195,30 +196,30 @@ function verifySignature(rawBody, header, secret) {
 <section class="dev-band-deep fx-mesh-deep">
   <div class="wrap dev-doc dev-inner">
     <section class="dev-sec no-top">
-      <h3 aria-level="2" data-d="limH"></h3>
+      <h3 aria-level="2" data-d="limH">Batas request</h3>
       <ul class="limits-list">
-        <li data-d="lim1"></li>
-        <li data-d="lim2"></li>
-        <li data-d="lim3"></li>
-        <li data-d="lim4"></li>
+        <li data-d="lim1">60 request per menit per API key.</li>
+        <li data-d="lim2">10 link baru per menit per alamat IP.</li>
+        <li data-d="lim3">3 API key baru per menit per alamat IP.</li>
+        <li data-d="lim4">Maksimal 3 webhook per API key dan 60 pengiriman webhook per menit per key.</li>
       </ul>
     </section>
 
     <section class="dev-sec">
-      <h3 aria-level="2" data-d="errH"></h3>
+      <h3 aria-level="2" data-d="errH">Kode error</h3>
       <div class="tbl-wrap">
         <table class="err-tbl">
-          <thead><tr><th data-d="errCode"></th><th data-d="errMean"></th></tr></thead>
+          <thead><tr><th data-d="errCode">Status</th><th data-d="errMean">Arti</th></tr></thead>
           <tbody>
-            <tr><td>400</td><td data-d="e400"></td></tr>
-            <tr><td>401</td><td data-d="e401"></td></tr>
-            <tr><td>404</td><td data-d="e404"></td></tr>
-            <tr><td>409</td><td data-d="e409"></td></tr>
-            <tr><td>413</td><td data-d="e413"></td></tr>
-            <tr><td>415</td><td data-d="e415"></td></tr>
-            <tr><td>422</td><td data-d="e422"></td></tr>
-            <tr><td>429</td><td data-d="e429"></td></tr>
-            <tr><td>503</td><td data-d="e503"></td></tr>
+            <tr><td>400</td><td data-d="e400">Input tidak valid (URL, alias, masa berlaku, password, atau JSON rusak).</td></tr>
+            <tr><td>401</td><td data-d="e401">API key tidak ada, salah format, atau sudah dicabut.</td></tr>
+            <tr><td>404</td><td data-d="e404">Endpoint atau link tidak ditemukan.</td></tr>
+            <tr><td>409</td><td data-d="e409">Konflik: alias sudah dipakai, webhook sudah terdaftar, atau batas 3 webhook tercapai.</td></tr>
+            <tr><td>413</td><td data-d="e413">Body request melebihi batas 8 KB.</td></tr>
+            <tr><td>415</td><td data-d="e415">Header Content-Type harus application/json.</td></tr>
+            <tr><td>422</td><td data-d="e422">URL ditandai berbahaya atau endpoint webhook gagal membalas challenge.</td></tr>
+            <tr><td>429</td><td data-d="e429">Terlalu banyak permintaan (kena rate limit). Tunggu 1 menit lalu coba lagi.</td></tr>
+            <tr><td>503</td><td data-d="e503">Layanan sementara tidak tersedia atau gagal membuat kode unik.</td></tr>
           </tbody>
         </table>
       </div>
@@ -227,9 +228,9 @@ function verifySignature(rawBody, header, secret) {
 </section>
 <div class="dots"></div>
 <footer><div class="wrap"><div class="cols">
-<div><b data-i="prod"></b><a href="/#form" data-i="tabL"></a><a href="/#lookup" data-i="checkH"></a><a href="/#how" data-i="howH"></a></div>
-<div><b data-i="proj"></b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a><a href="/developers.html">Are you a developer?</a></div>
-<div><b data-i="legal"></b><a href="privacy.html" data-i="privacy"></a><a href="terms.html" data-i="terms"></a></div></div>
+<div><b data-i="prod">Produk</b><a href="/#form" data-i="tabL">Link pendek</a><a href="/#lookup" data-i="checkH">Cek jumlah klik</a><a href="/#how" data-i="howH">Cara kerja</a></div>
+<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a><a href="/bitly-alternatives.html">Bitly alternatives</a></div>
+<div><b data-i="legal">Legal</b><a href="privacy.html" data-i="privacy">Privasi</a><a href="terms.html" data-i="terms">Ketentuan</a></div></div>
 <span class="brand" aria-hidden="true">Mendekin</span></div></footer>
 <script type="module" src="/developers.js"></script>
 </body>

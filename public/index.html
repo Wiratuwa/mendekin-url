@@ -2,7 +2,8 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mendekin</title><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
+<title>Mendekin</title>
+<link rel="canonical" href="https://mendekin.my.id/"><meta property="og:title" content="Mendekin: pendekkan link gratis &amp; open source"><meta property="og:description" content="Pendekkan URL panjang, buat kode QR PNG/SVG, pasang password atau batas waktu, dan hitung klik gratis tanpa akun. Berlisensi MIT."><meta property="og:type" content="website"><meta property="og:url" content="https://mendekin.my.id/"><meta property="og:image" content="https://mendekin.my.id/apple-touch-icon.png"><meta name="description" content="Pendekkan link dan hitung kunjungannya. Gratis dan open source.">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/theme.js"></script><link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/form-vintage.css">
@@ -10,48 +11,48 @@
 <body data-home>
 <main>
 <div class="sheet first fx-mesh-hero">
-  <header class="top"><div class="wrap"><nav data-a="navL"><div class="pills"><a class="chip" href="#how" data-i="howH"></a></div><a class="brand" href="/">Mendekin</a><div class="pills r"><a class="chip gh-btn" href="https://github.com/Wiratuwa/mendekin-url"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars"></span></span></a><div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div></nav></div></header>
-  <div class="wrap hero"><div class="fx-sparkles hide-sm" aria-hidden="true"><svg class="fx-sp s1" viewBox="0 0 24 24" fill="#FFC94D" stroke="#000" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><svg class="fx-sp s2" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></svg><svg class="fx-sp s3" viewBox="0 0 24 24" fill="#23409A" stroke="#FFC94D" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg></div><div data-enter="rise"><h1><span class="line"><span data-i="h1a"></span></span> <span class="line"><span data-i="h1b"></span></span></h1></div><div class="art" data-enter="settle"><img class="mascot mascot-breathe" src="/mascot.webp" width="900" height="692" alt=""></div></div>
+  <header class="top"><div class="wrap"><nav data-a="navL" aria-label="Navigasi utama"><div class="pills"><a class="chip" href="#how" data-i="howH">Cara kerja</a></div><a class="brand" href="/">Mendekin</a><div class="pills r"><a class="chip gh-btn" href="https://github.com/Wiratuwa/mendekin-url"><span class="icon gh"></span><span class="gh-text">GitHub</span><span id="star-wrap" hidden><span class="icon star"></span><span id="stars"></span><span class="sr" data-i="stars">bintang</span></span></a><div class="lang"><button type="button" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-a="lang" aria-label="Pilih bahasa"><span class="flag" id="flag"></span><span id="abbr"></span></button><ul id="menu" role="menu" hidden></ul></div><button class="theme" type="button" role="switch" aria-checked="false" data-theme-toggle data-a="dark" aria-label="Mode gelap"><span></span></button></div></nav></div></header>
+  <div class="wrap hero"><div class="fx-sparkles hide-sm" aria-hidden="true"><svg class="fx-sp s1" viewBox="0 0 24 24" fill="#FFC94D" stroke="#000" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><svg class="fx-sp s2" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></svg><svg class="fx-sp s3" viewBox="0 0 24 24" fill="#23409A" stroke="#FFC94D" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2Z"/></svg></div><div data-enter="rise"><h1><span class="line"><span data-i="h1a">Link panjang.</span></span> <span class="line"><span data-i="h1b">Jadi lebih ringkas.</span></span></h1></div><div class="art" data-enter="settle"><img class="mascot mascot-breathe" src="/mascot.webp" width="900" height="692" alt=""></div></div>
   <div class="wrap form-wrap fx-glow-wrap"><img class="obj l obj-float" src="/objects/scissors.svg" width="120" height="120" alt=""><img class="obj r obj-float d2" src="/objects/envelope.svg" width="120" height="120" alt=""><div class="slab">
     <form id="form" novalidate>
-      <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button><button type="button" data-mode="bulk" aria-pressed="false" data-i="tabB"></button></div>
-      <div id="bulk-wrap" hidden><label for="bulk" data-i="bulkL"></label><textarea id="bulk" rows="4"></textarea></div>
-      <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn fx-glow-btn" id="submit" type="submit" data-i="go"></button></div>
-      <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd"></button>
-      <div id="alias-wrap"><div class="inner" inert><div data-single><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote"></small></div><div class="opt-pair"><div data-single><label for="password" data-i="passL"></label><input id="password" type="password" maxlength="64" autocomplete="new-password"></div><div><label for="expiry" data-i="expL"></label><select id="expiry"><option value="" data-i="exp0"></option><option value="1d" data-days="1"></option><option value="7d" data-days="7"></option><option value="30d" data-days="30"></option></select></div></div><label class="check"><input id="hide" type="checkbox"> <span data-i="hideL"></span></label></div></div>
+      <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL">Link pendek</button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ">Kode QR</button><button type="button" data-mode="bulk" aria-pressed="false" data-i="tabB">Banyak link</button></div>
+      <div id="bulk-wrap" hidden><label for="bulk" data-i="bulkL">Satu URL per baris, maksimal 10</label><textarea id="bulk" rows="4"></textarea></div>
+      <div class="row"><div class="grow"><label for="url" data-i="urlL">URL panjang</label><input id="url" type="url" inputmode="url" data-p="urlPh" placeholder="https://contoh.com/halaman/yang/panjang" autocomplete="off" required></div><button class="btn fx-glow-btn" id="submit" type="submit" data-i="go">Pendekkan link</button></div>
+      <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd">Opsi link</button>
+      <div id="alias-wrap"><div class="inner" inert><div data-single><label for="alias" data-i="aliasL">Alias kustom</label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" placeholder="acara-saya" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote">Alias gampang ditebak. Jangan dipakai untuk link rahasia.</small></div><div class="opt-pair"><div data-single><label for="password" data-i="passL">Password (opsional)</label><input id="password" type="password" maxlength="64" autocomplete="new-password"></div><div><label for="expiry" data-i="expL">Berlaku sampai</label><select id="expiry"><option value="" data-i="exp0">Selamanya</option><option value="1d" data-days="1">1 hari</option><option value="7d" data-days="7">7 hari</option><option value="30d" data-days="30">30 hari</option></select></div></div><label class="check"><input id="hide" type="checkbox"> <span data-i="hideL">Sembunyikan preview di chat</span></label></div></div>
       <p class="error" id="error" role="alert"></p>
-      <p class="agree"><span data-i="agree"></span> <a class="chip" href="terms.html" data-i="terms"></a></p>
+      <p class="agree"><span data-i="agree">Dengan memendekkan link, kamu menyetujui</span> <a class="chip" href="terms.html" data-i="terms">Ketentuan</a></p>
     </form>
     <div id="result" class="postcard" hidden>
-      <div id="qr" hidden><div id="qr-img" role="img" aria-label="QR"></div><button class="btn ghost" type="button" id="png"><span data-i="dl"></span> PNG</button><button class="btn ghost" type="button" id="svg"><span data-i="dl"></span> SVG</button></div>
+      <div id="qr" hidden><div id="qr-img" role="img" aria-label="QR"></div><button class="btn ghost" type="button" id="png"><span data-i="dl">Unduh</span> PNG</button><button class="btn ghost" type="button" id="svg"><span data-i="dl">Unduh</span> SVG</button></div>
       <div id="postmark" aria-hidden="true"><b>Mendekin</b><span id="pm-date"></span></div>
       <a id="short" href="#" target="_blank" rel="noopener"></a>
-      <p><span data-i="goes"></span> <span id="dest"></span></p>
+      <p><span data-i="goes">Menuju</span> <span id="dest"></span></p>
       <div class="meta">
         <p class="count"><span id="count">0</span> <span id="unit"></span></p><p class="sr" id="status" aria-live="polite"></p>
-        <button class="btn fx-glow-btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="copy-stack"><span class="copy-ghost" aria-hidden="true" data-i="copy"></span><span class="copy-ghost" aria-hidden="true" data-i="copied"></span><span id="copy-label" data-i="copy"></span></span></button>
+        <button class="btn fx-glow-btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="copy-stack"><span class="copy-ghost" aria-hidden="true" data-i="copy">Salin link</span><span class="copy-ghost" aria-hidden="true" data-i="copied">Tersalin</span><span id="copy-label" data-i="copy">Salin link</span></span></button>
       </div>
       <p class="copy-note" id="copy-note" role="status" hidden></p>
-      <div class="report-row" id="report-row" hidden><button class="btn danger" id="report" type="button"><svg class="tri" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.5" r=".7" fill="currentColor" stroke="none"/></svg><span id="report-label" data-i="repL"></span></button></div>
+      <div class="report-row" id="report-row" hidden><button class="btn danger" id="report" type="button"><svg class="tri" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.5" r=".7" fill="currentColor" stroke="none"/></svg><span id="report-label" data-i="repL">Laporkan link</span></button></div>
     </div>
   </div></div>
-  <div class="tick" aria-hidden="true"><div><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span></div></div>
+  <div class="tick" aria-hidden="true"><div><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span></div></div>
 </div>
 
 <section class="statement fx-mesh-blue">
   <img class="obj l obj-float d3" src="/objects/stamp.svg" width="110" height="110" alt="">
   <img class="obj r obj-float" src="/objects/postbox.svg" width="110" height="110" alt="">
   <div class="marquee-lights">
-    <p class="bang" data-i="bang"></p>
+    <p class="bang" data-i="bang">LINK PANJANG? PENDEKIN!</p>
   </div>
 </section>
 
-<div class="tick" aria-hidden="true"><div><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span><span data-i="tabL"></span><span data-i="tabQ"></span><span data-i="checkH"></span></div></div>
+<div class="tick" aria-hidden="true"><div><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span><span data-i="tabL">Link pendek</span><span data-i="tabQ">Kode QR</span><span data-i="checkH">Cek jumlah klik</span></div></div>
 
 <section class="stats fx-mesh-yellow">
-  <h2><span data-i="checkH"></span></h2>
+  <h2><span data-i="checkH">Cek jumlah klik</span></h2>
   <svg class="doodle doodle-pointer" viewBox="0 0 90 70" fill="none" aria-hidden="true"><path d="M80 8C58 10 34 24 18 54" stroke="#23409A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 0"/><path d="M12 40l5 16 16-6" stroke="#23409A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <form id="lookup" novalidate><div class="row"><div class="grow"><label class="sr" for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn fx-glow-btn" id="check" type="submit" data-i="check"></button></div>
+  <form id="lookup" novalidate><div class="row"><div class="grow"><label class="sr" for="code" data-i="codeL">Link pendek atau kode</label><input id="code" data-p="codePh" placeholder="Tempel link atau kode" autocomplete="off"></div><button class="btn fx-glow-btn" id="check" type="submit" data-i="check">Cek klik</button></div>
     <p class="error" id="lookup-error" role="alert"></p></form>
   <img class="obj l obj-float d2" src="/objects/cassette.svg" width="120" height="120" alt=""><img class="obj r obj-float d3" src="/objects/hourglass.svg" width="120" height="120" alt="">
 </section>
@@ -59,13 +60,13 @@
 <div class="dots"></div>
 
 <section class="sheet how-stage fx-mesh-sheet" id="how">
-  <h2><span data-i="howH"></span></h2>
+  <h2><span data-i="howH">Cara kerja</span></h2>
   <div class="stage-track" data-stage-track>
     <div class="stage-sticky">
       <div class="stage-steps">
         <button type="button" class="stage-step" data-beat-btn="1" aria-current="step">
           <span class="step-num" aria-hidden="true">1</span>
-          <span><strong data-i="how1T"></strong><small data-i="how1"></small></span>
+          <span><strong data-i="how1T">Tempel</strong><small data-i="how1">Tempel URL panjang, langsung jadi pendek.</small></span>
           <span class="step-mini" aria-hidden="true">
             <img src="/objects/scissors.svg" width="56" height="56" alt="" loading="lazy">
             <code>contoh.com/acara/komunitas/2026</code>
@@ -73,7 +74,7 @@
         </button>
         <button type="button" class="stage-step" data-beat-btn="2">
           <span class="step-num" aria-hidden="true">2</span>
-          <span><strong data-i="how2T"></strong><small data-i="how2"></small></span>
+          <span><strong data-i="how2T">Cap &amp; alias</strong><small data-i="how2">Pilih alias sendiri lalu cap.</small></span>
           <span class="step-mini" aria-hidden="true">
             <img src="/mascot-stamp.webp" width="68" height="68" alt="" loading="lazy">
             <code>mendekin.my.id/acara-saya</code>
@@ -81,15 +82,15 @@
         </button>
         <button type="button" class="stage-step" data-beat-btn="3">
           <span class="step-num" aria-hidden="true">3</span>
-          <span><strong data-i="how3T"></strong><small data-i="how3"></small></span>
+          <span><strong data-i="how3T">Antar &amp; hitung</strong><small data-i="how3">Tiap klik terhitung otomatis.</small></span>
           <span class="step-mini" aria-hidden="true">
             <img src="/mascot-deliver.webp" width="68" height="68" alt="" loading="lazy">
-            <code>12</code> <em data-i="clicks"></em>
+            <code>12</code> <em data-i="clicks">klik</em>
           </span>
         </button>
       </div>
       <div class="stage-view fx-glow-card fx-halftone" data-stage data-beat="1" aria-hidden="true">
-        <span class="ex-badge" data-i="exBadge"></span>
+        <span class="ex-badge" data-i="exBadge">Contoh</span>
         <div class="beat beat-1">
           <img class="beat-scissors" src="/objects/scissors.svg" width="96" height="96" alt="" loading="lazy">
           <div class="sample-ticket long-url">https://contoh.com/acara/komunitas/2026?utm_source=chat</div>
@@ -102,7 +103,7 @@
           <img class="beat-mascot deliver" src="/mascot-deliver.webp" width="220" height="220" alt="" loading="lazy">
           <div class="sample-postcard">
             <b>mendekin.my.id/acara-saya</b>
-            <span class="stage-count-wrap"><span class="stage-count" id="stage-count">12</span> <span data-i="clicks"></span></span>
+            <span class="stage-count-wrap"><span class="stage-count" id="stage-count">12</span> <span data-i="clicks">klik</span></span>
           </div>
         </div>
       </div>
@@ -113,15 +114,15 @@
 <section class="features-band fx-halftone fx-mesh-blue" id="features">
   <div class="wrap feat-grid">
     <ul class="sticker-sheet">
-      <li class="stk st-burst"><strong data-i="featQrT"></strong></li>
-      <li class="stk st-pill"><strong data-i="featBulkT"></strong></li>
-      <li class="stk st-ticket"><strong data-i="featPassT"></strong></li>
-      <li class="stk st-pill alt"><strong data-i="featExpT"></strong></li>
-      <li class="stk st-ticket alt"><strong data-i="featHideT"></strong></li>
-      <li class="stk st-burst alt"><strong data-i="featRepT"></strong></li>
+      <li class="stk st-burst"><strong data-i="featQrT">QR PNG &amp; SVG</strong></li>
+      <li class="stk st-pill"><strong data-i="featBulkT">10 link sekaligus</strong></li>
+      <li class="stk st-ticket"><strong data-i="featPassT">Kunci password</strong></li>
+      <li class="stk st-pill alt"><strong data-i="featExpT">Aktif 1–30 hari</strong></li>
+      <li class="stk st-ticket alt"><strong data-i="featHideT">Tanpa preview chat</strong></li>
+      <li class="stk st-burst alt"><strong data-i="featRepT">Lapor link bahaya</strong></li>
     </ul>
     <div class="feat-aside">
-      <h2><span data-i="featH"></span></h2>
+      <h2><span data-i="featH">Bawaan tiap link</span></h2>
       <svg class="doodle doodle-underline" viewBox="0 0 210 18" fill="none" aria-hidden="true"><path d="M4 11c34-6 78-7 118-3 28 3 58 2 84-3" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/><path d="M18 16c42-4 102-4 156 0" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
       <div class="doodle-burst-row"><img class="feat-obj obj-float" src="/objects/stamp.svg" width="110" height="110" alt="" loading="lazy"><svg class="doodle doodle-burst" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 3v9M22 32v9M3 22h9M32 22h9M9 9l6 6M29 29l6 6M35 9l-6 6M15 29l-6 6" stroke="#FFC94D" stroke-width="3.2" stroke-linecap="round"/></svg></div>
     </div>
@@ -132,7 +133,7 @@
 
 <section class="sheet trust-sec fx-mesh-sheet" id="trust">
   <div class="wrap trust-wrap">
-    <h2 class="trust-head"><span data-i="trustH"></span></h2>
+    <h2 class="trust-head"><span data-i="trustH">Aman &amp; privat</span></h2>
     <div class="trust-objects">
       <article class="tobj plaque-arch">
         <svg class="tobj-svg anim-lens" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true">
@@ -145,8 +146,8 @@
             <path d="M67 55l17 17" stroke="#FFC94D" stroke-width="5" stroke-linecap="round"/>
           </g>
         </svg>
-        <strong data-i="trust1T"></strong>
-        <small data-i="trust1D"></small>
+        <strong data-i="trust1T">Filter bahaya</strong>
+        <small data-i="trust1D">Google Safe Browsing</small>
       </article>
       <article class="tobj plaque-ticket">
         <svg class="tobj-svg anim-gauge" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true">
@@ -159,8 +160,8 @@
           <circle cx="60" cy="70" r="8" fill="#000"/>
           <circle cx="60" cy="70" r="3.5" fill="#FFC94D"/>
         </svg>
-        <strong data-i="trust2T"></strong>
-        <small data-i="trust2D"></small>
+        <strong data-i="trust2T">Maks 10 / menit</strong>
+        <small data-i="trust2D">Batas wajar per IP</small>
       </article>
       <article class="tobj plaque-pill">
         <svg class="tobj-svg anim-eyes" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true">
@@ -177,8 +178,8 @@
           </g>
           <path d="M52 72h16" stroke="#FFC94D" stroke-width="4" stroke-linecap="round"/>
         </svg>
-        <strong data-i="trust3T"></strong>
-        <small data-i="trust3D"></small>
+        <strong data-i="trust3T">Tanpa akun &amp; iklan</strong>
+        <small data-i="trust3D">Nol daftar, nol tracker</small>
       </article>
       <article class="tobj plaque-stamp">
         <svg class="tobj-svg anim-pocket" viewBox="0 0 120 90" width="120" height="90" aria-hidden="true">
@@ -189,13 +190,13 @@
           <path d="M14 42h32l8 10h12l8-10h32v38a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6Z" fill="#23409A" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
           <rect x="44" y="64" width="32" height="8" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/>
         </svg>
-        <strong data-i="trust4T"></strong>
-        <small data-i="trust4D"></small>
+        <strong data-i="trust4T">Data minimal</strong>
+        <small data-i="trust4D">URL, kode, klik &amp; opsi</small>
       </article>
     </div>
     <div class="trust-links">
-      <a class="chip trust-chip" href="privacy.html" data-i="privacy"></a>
-      <a class="chip trust-chip" href="terms.html" data-i="terms"></a>
+      <a class="chip trust-chip" href="privacy.html" data-i="privacy">Privasi</a>
+      <a class="chip trust-chip" href="terms.html" data-i="terms">Ketentuan</a>
     </div>
   </div>
 </section>
@@ -203,9 +204,9 @@
 <section class="dev-band fx-mesh-deep" id="dev-preview">
   <div class="wrap dev-grid">
     <div class="dev-aside">
-      <h2><span data-i="devSecH"></span></h2>
-      <p class="dev-band-lead" data-i="devSecP"></p>
-      <a class="btn dev-band-btn fx-glow-btn" href="/developers.html" data-i="devSecBtn"></a>
+      <h2><span data-i="devSecH">Untuk developer</span></h2>
+      <p class="dev-band-lead" data-i="devSecP">REST API &amp; webhook HMAC-SHA256.</p>
+      <a class="btn dev-band-btn fx-glow-btn" href="/developers.html" data-i="devSecBtn">Buka halaman developer</a>
     </div>
     <div class="code-box dev-preview-box fx-glow-card">
       <button type="button" class="copy-code" id="dev-copy">
@@ -214,9 +215,9 @@
           <svg id="dev-i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
         </span>
         <span class="copy-stack">
-          <span class="copy-ghost" aria-hidden="true" data-i="copyCode"></span>
-          <span class="copy-ghost" aria-hidden="true" data-i="copied"></span>
-          <span id="dev-copy-label" data-i="copyCode"></span>
+          <span class="copy-ghost" aria-hidden="true" data-i="copyCode">Salin kode</span>
+          <span class="copy-ghost" aria-hidden="true" data-i="copied">Tersalin</span>
+          <span id="dev-copy-label" data-i="copyCode">Salin kode</span>
         </span>
       </button>
       <pre><code id="dev-curl" data-reveal="type-code">curl -X POST https://mendekin.my.id/api/v1/links \
@@ -231,13 +232,13 @@
   <div class="fx-sparkles hide-sm" aria-hidden="true"><svg class="fx-sp o1" viewBox="0 0 24 24" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><svg class="fx-sp o2" viewBox="0 0 24 24" fill="#23409A" stroke="#000" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2Z"/></svg></div>
   <div class="wrap oss-grid">
     <div>
-      <h2><span data-i="ossH"></span></h2>
+      <h2><span data-i="ossH">Open source</span></h2>
       <svg class="doodle doodle-underline" viewBox="0 0 210 18" fill="none" aria-hidden="true"><path d="M4 11c38-6 84-6 128-2 26 2 52 2 74-3" stroke="#23409A" stroke-width="5" stroke-linecap="round"/></svg>
-      <p class="oss-lead" data-i="ossP"></p>
-      <p class="oss-stars" id="oss-star-wrap" hidden><span class="icon star"></span><span class="oss-stars-num" id="oss-stars" data-reveal="count-once">0</span> <span data-i="stars"></span></p>
+      <p class="oss-lead" data-i="ossP">Kode terbuka berlisensi MIT.</p>
+      <p class="oss-stars" id="oss-star-wrap" hidden><span class="icon star"></span><span class="oss-stars-num" id="oss-stars" data-reveal="count-once">0</span> <span data-i="stars">bintang</span></p>
       <div class="oss-actions">
-        <a class="btn fx-glow-btn" href="https://github.com/Wiratuwa/mendekin-url" data-i="ossGh"></a>
-        <a class="btn ghost" href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a>
+        <a class="btn fx-glow-btn" href="https://github.com/Wiratuwa/mendekin-url" data-i="ossGh">Lihat di GitHub</a>
+        <a class="btn ghost" href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a>
       </div>
       <div id="gh-slot"></div>
     </div>
@@ -254,11 +255,11 @@
 </main>
 <div class="dots"></div>
 <footer><span class="fx-ht-layer" aria-hidden="true"></span><div class="wrap"><div class="cols">
-<div><b data-i="prod"></b><a href="#form" data-i="tabL"></a><a href="#lookup" data-i="checkH"></a><a href="#how" data-i="howH"></a></div>
-<div><b data-i="proj"></b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a><a href="/developers.html">Are you a developer?</a></div>
-<div><b data-i="legal"></b><a href="privacy.html" data-i="privacy"></a><a href="terms.html" data-i="terms"></a></div></div>
+<div><b data-i="prod">Produk</b><a href="#form" data-i="tabL">Link pendek</a><a href="#lookup" data-i="checkH">Cek jumlah klik</a><a href="#how" data-i="howH">Cara kerja</a></div>
+<div><b data-i="proj">Proyek</b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report">Laporkan masalah</a><a href="/developers.html">Are you a developer?</a><a href="/bitly-alternatives.html">Bitly alternatives</a></div>
+<div><b data-i="legal">Legal</b><a href="privacy.html" data-i="privacy">Privasi</a><a href="terms.html" data-i="terms">Ketentuan</a></div></div>
 <div class="footer-brand-row"><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4v10M22 30v10M4 22h10M30 22h10M10 10l6 6M28 28l6 6M34 10l-6 6M16 28l-6 6" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round"/></svg><span class="brand" aria-hidden="true">Mendekin</span><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="14" stroke="#FFC94D" stroke-width="3.5" stroke-dasharray="10 6"/></svg></div></div></footer>
-<a class="btn start fx-glow-btn" id="start" href="#form" data-i="start" hidden></a>
+<a class="btn start fx-glow-btn" id="start" href="#form" data-i="start" hidden>Pendekkan link</a>
 <script src="vendor/qrcode.js"></script>
 <script type="module" src="app.js"></script>
 </body>
