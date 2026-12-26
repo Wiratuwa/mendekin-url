@@ -168,31 +168,6 @@ function setupStage() {
   }
 }
 
-function initMagnetic() {
-  if (reduce || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const targets = document.querySelectorAll("[data-magnetic]");
-  targets.forEach((el) => {
-    const reset = () => {
-      el.classList.add("mag-settle");
-      el.style.transform = "";
-    };
-    el.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const r = el.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const ox = (e.clientX - (r.left + r.width / 2)) * 0.2;
-      const oy = (e.clientY - (r.top + r.height / 2)) * 0.22;
-      const dx = Math.max(-6, Math.min(6, ox));
-      const dy = Math.max(-5, Math.min(5, oy));
-      el.classList.remove("mag-settle");
-      el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-    });
-    el.addEventListener("pointerleave", reset);
-    el.addEventListener("pointercancel", reset);
-    el.addEventListener("blur", reset);
-  });
-}
-
 function initMascotCycle() {
   if (reduce) return;
   document.querySelectorAll("[data-mascot-cycle]").forEach((wrap) => {
@@ -266,7 +241,6 @@ export function initMotion() {
     loopEls.forEach((el) => lio.observe(el));
   }
 
-  initMagnetic();
   initMascotCycle();
   setupStage();
 }

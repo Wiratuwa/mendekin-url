@@ -16,7 +16,7 @@
     <form id="form" novalidate>
       <div class="tabs"><button type="button" data-mode="link" aria-pressed="true" data-i="tabL"></button><button type="button" data-mode="qr" aria-pressed="false" data-i="tabQ"></button><button type="button" data-mode="bulk" aria-pressed="false" data-i="tabB"></button></div>
       <div id="bulk-wrap" hidden><label for="bulk" data-i="bulkL"></label><textarea id="bulk" rows="4"></textarea></div>
-      <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn fx-glow-btn" id="submit" type="submit" data-magnetic data-i="go"></button></div>
+      <div class="row"><div class="grow"><label for="url" data-i="urlL"></label><input id="url" type="url" inputmode="url" data-p="urlPh" autocomplete="off" required></div><button class="btn fx-glow-btn" id="submit" type="submit" data-i="go"></button></div>
       <button class="link-btn" id="alias-toggle" type="button" aria-expanded="false" aria-controls="alias-wrap" data-i="aliasAdd"></button>
       <div id="alias-wrap"><div class="inner" inert><div data-single><label for="alias" data-i="aliasL"></label><div class="alias"><span id="prefix"></span><input id="alias" data-p="aliasPh" autocomplete="off" maxlength="32"></div><small class="alias-note" data-i="aliasNote"></small></div><div class="opt-pair"><div data-single><label for="password" data-i="passL"></label><input id="password" type="password" maxlength="64" autocomplete="new-password"></div><div><label for="expiry" data-i="expL"></label><select id="expiry"><option value="" data-i="exp0"></option><option value="1d" data-days="1"></option><option value="7d" data-days="7"></option><option value="30d" data-days="30"></option></select></div></div><label class="check"><input id="hide" type="checkbox"> <span data-i="hideL"></span></label></div></div>
       <p class="error" id="error" role="alert"></p>
@@ -29,7 +29,7 @@
       <p><span data-i="goes"></span> <span id="dest"></span></p>
       <div class="meta">
         <p class="count"><span id="count">0</span> <span id="unit"></span></p><p class="sr" id="status" aria-live="polite"></p>
-        <button class="btn fx-glow-btn" id="copy" type="button" data-magnetic><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="copy-stack"><span class="copy-ghost" aria-hidden="true" data-i="copy"></span><span class="copy-ghost" aria-hidden="true" data-i="copied"></span><span id="copy-label" data-i="copy"></span></span></button>
+        <button class="btn fx-glow-btn" id="copy" type="button"><span class="ico"><svg id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9h11v11H9zM5 15V4h10"/></svg><svg id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="copy-stack"><span class="copy-ghost" aria-hidden="true" data-i="copy"></span><span class="copy-ghost" aria-hidden="true" data-i="copied"></span><span id="copy-label" data-i="copy"></span></span></button>
       </div>
       <p class="copy-note" id="copy-note" role="status" hidden></p>
       <div class="report-row" id="report-row" hidden><button class="btn danger" id="report" type="button"><svg class="tri" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.5" r=".7" fill="currentColor" stroke="none"/></svg><span id="report-label" data-i="repL"></span></button></div>
@@ -51,7 +51,7 @@
 <section class="stats fx-mesh-yellow">
   <h2><span data-i="checkH"></span></h2>
   <svg class="doodle doodle-pointer" viewBox="0 0 90 70" fill="none" aria-hidden="true"><path d="M80 8C58 10 34 24 18 54" stroke="#23409A" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 0"/><path d="M12 40l5 16 16-6" stroke="#23409A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <form id="lookup" novalidate><div class="row"><div class="grow"><label class="sr" for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn fx-glow-btn" id="check" type="submit" data-magnetic data-i="check"></button></div>
+  <form id="lookup" novalidate><div class="row"><div class="grow"><label class="sr" for="code" data-i="codeL"></label><input id="code" data-p="codePh" autocomplete="off"></div><button class="btn fx-glow-btn" id="check" type="submit" data-i="check"></button></div>
     <p class="error" id="lookup-error" role="alert"></p></form>
   <img class="obj l obj-float d2" src="/objects/cassette.svg" width="120" height="120" alt=""><img class="obj r obj-float d3" src="/objects/hourglass.svg" width="120" height="120" alt="">
 </section>
@@ -205,7 +205,7 @@
     <div class="dev-aside">
       <h2><span data-i="devSecH"></span></h2>
       <p class="dev-band-lead" data-i="devSecP"></p>
-      <a class="btn dev-band-btn fx-glow-btn" href="/developers.html" data-magnetic data-i="devSecBtn"></a>
+      <a class="btn dev-band-btn fx-glow-btn" href="/developers.html" data-i="devSecBtn"></a>
     </div>
     <div class="code-box dev-preview-box fx-glow-card">
       <button type="button" class="copy-code" id="dev-copy">
@@ -236,16 +236,16 @@
       <p class="oss-lead" data-i="ossP"></p>
       <p class="oss-stars" id="oss-star-wrap" hidden><span class="icon star"></span><span class="oss-stars-num" id="oss-stars" data-reveal="count-once">0</span> <span data-i="stars"></span></p>
       <div class="oss-actions">
-        <a class="btn fx-glow-btn" href="https://github.com/Wiratuwa/mendekin-url" data-magnetic data-i="ossGh"></a>
+        <a class="btn fx-glow-btn" href="https://github.com/Wiratuwa/mendekin-url" data-i="ossGh"></a>
         <a class="btn ghost" href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a>
       </div>
       <div id="gh-slot"></div>
     </div>
     <div class="oss-art fx-glow-oss">
       <div class="oss-mascot-cycle" data-mascot-cycle aria-hidden="true">
-        <img class="oss-pose is-active" src="/mascot-deliver.webp" width="320" height="320" alt="" loading="lazy">
-        <img class="oss-pose" src="/mascot-stamp.webp" width="320" height="320" alt="" loading="lazy">
-        <img class="oss-pose" src="/mascot.webp" width="320" height="320" alt="" loading="lazy">
+        <img class="oss-pose is-active" src="/mascot-deliver.webp" width="720" height="737" alt="" loading="lazy">
+        <img class="oss-pose" src="/mascot-stamp.webp" width="704" height="892" alt="" loading="lazy">
+        <img class="oss-pose" src="/mascot.webp" width="900" height="679" alt="" loading="lazy">
       </div>
     </div>
   </div>
@@ -258,7 +258,7 @@
 <div><b data-i="proj"></b><a href="https://github.com/Wiratuwa/mendekin-url">GitHub</a><a href="https://github.com/Wiratuwa/mendekin-url/issues" data-i="report"></a><a href="/developers.html">Are you a developer?</a></div>
 <div><b data-i="legal"></b><a href="privacy.html" data-i="privacy"></a><a href="terms.html" data-i="terms"></a></div></div>
 <div class="footer-brand-row"><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M22 4v10M22 30v10M4 22h10M30 22h10M10 10l6 6M28 28l6 6M34 10l-6 6M16 28l-6 6" stroke="#FFC94D" stroke-width="3.5" stroke-linecap="round"/></svg><span class="brand" aria-hidden="true">Mendekin</span><svg class="doodle footer-doodle" viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="14" stroke="#FFC94D" stroke-width="3.5" stroke-dasharray="10 6"/></svg></div></div></footer>
-<a class="btn start fx-glow-btn" id="start" href="#form" data-magnetic data-i="start" hidden></a>
+<a class="btn start fx-glow-btn" id="start" href="#form" data-i="start" hidden></a>
 <script src="vendor/qrcode.js"></script>
 <script type="module" src="app.js"></script>
 </body>
